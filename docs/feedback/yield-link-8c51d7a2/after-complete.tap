@@ -1,0 +1,45 @@
+HOSTILE_PURSUIT {"foeHp":0,"actorX":28.755000000000003,"yielding":null,"penetration":0}
+✔ 相反朝向但正在遠離時，不應被視為迎面來車而無故偏航 (3.420142ms)
+✔ 真正互相靠近的友軍仍由高ID讓行，沒有取消交通規則 (0.386297ms)
+✔ 正在交戰的對手不獲交通通行權，仍保留硬碰撞 (0.237321ms)
+✔ 沒有合法靜態路段時仍拒絕移動 (0.192887ms)
+✔ actual selected manual damage is reported; overkill clamps to remaining HP (32.256977ms)
+✔ a command or projectile launch alone is not a damage result (30.359808ms)
+✔ unselected, automatic, hidden, friendly and zero-HP-loss events do not claim success (71.867016ms)
+✔ observer preserves native snapshot, RNG and return value (30.243819ms)
+✔ readback expires in simulation time and clears on selection/world replacement (50.563167ms)
+✔ all four locales describe observed hits and kills without command-success wording (0.796499ms)
+✔ native damage return values and exceptions are preserved, with one dispatch (9.20434ms)
+✔ guard does not repeatedly reacquire a visible enemy outside the existing eight-tile leash (8.503128ms)
+✔ guard can still acquire an enemy at the exact existing leash boundary (7.812165ms)
+✔ guard filters an outside candidate without suppressing an eligible nearby enemy (5.164186ms)
+✔ saved guard retains its leash after restore; manual attack remains unrestricted by it (8.264447ms)
+✔ all automatic scans during a guard engagement obey the same existing leash (3.920214ms)
+✔ hostile melee pursuit at60Hz reaches native damage instead of yielding away as traffic (39.06738ms)
+✔ 已停止並在射程內射擊的友軍不保留舊移動朝向，使後方單位誤讓行倒退 (4.756192ms)
+✔ 真正在移動的單位仍保留朝向與合法交通讓行資料 (4.288528ms)
+✔ 正式西班牙暈眩清除停止單位的過期朝向，後方同隊不再錯誤倒退讓行 (4.096404ms)
+✔ 暈眩完整維持正式0.5秒並於到期恢復攻擊，不改村民八秒冷卻 (8.458275ms)
+✔ 未暈眩的真實迎面行軍仍維持原讓行優先，不以清除全部交通規則通過 (3.845317ms)
+✔ 暫停不推進暈眩、位置或交通狀態 (3.365683ms)
+✔ Save／Load與現場暈眩後首步及模擬RNG等效 (9.619166ms)
+✔ 對向單位轉向離開後，不繼續執行已失效的讓行 (0.338284ms)
+✔ 對向單位停下後，舊讓行不讓本單位持續倒退 (0.127805ms)
+✔ 真正迎面尚未通過時仍讓行，原四秒最大租約不變 (0.119287ms)
+✔ 附近車隊傳遞仍在接近的來源讓行時，不取消合法傳遞 (0.254884ms)
+✔ 靜態或身體無法通行時，取消過期讓行也不能穿越 (0.137551ms)
+✔ 傳遞者死亡且遠端錨點不在近鄰時，解除失效讓路而向目標前進 (0.256036ms)
+✔ 傳遞者轉向／離開後，沒有有效前方連結便不沿舊方向倒退 (0.244943ms)
+✔ 前方近距離車隊仍傳遞有效遠端租約，不取消合法讓路 (0.086682ms)
+✔ 失去傳遞連結不繞過靜態碰撞 (0.07316ms)
+✔ 已分離到迎面讓路範圍外，舊租約不再令攻擊者倒退 (0.188671ms)
+✔ 尚在迎面範圍內仍正常讓路，不縮短四秒上限 (0.127506ms)
+✔ 釋放租約不允許越過靜態障礙 (0.147628ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3743.479823

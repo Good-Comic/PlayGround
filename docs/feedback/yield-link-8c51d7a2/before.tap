@@ -1,0 +1,99 @@
+✖ 傳遞者死亡且遠端錨點不在近鄰時，解除失效讓路而向目標前進 (3.23898ms)
+✖ 傳遞者轉向／離開後，沒有有效前方連結便不沿舊方向倒退 (0.859186ms)
+✔ 前方近距離車隊仍傳遞有效遠端租約，不取消合法讓路 (0.478053ms)
+✖ 失去傳遞連結不繞過靜態碰撞 (0.551362ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 32.729133
+
+✖ failing tests:
+
+test at tests/yield-link.test.mjs:4:1
+✖ 傳遞者死亡且遠端錨點不在近鄰時，解除失效讓路而向目標前進 (3.23898ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + {
+  +   dx: -1,
+  +   dy: 0,
+  +   id: 1,
+  +   priority: 1,
+  +   until: 4
+  + }
+  - null
+  
+      at TestContext.<anonymous> (file:///workspace/riftwatch-vector-native-b-5d82a1c7/worktree/tests/yield-link.test.mjs:4:154)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/yield-link.test.mjs:5:1
+✖ 傳遞者轉向／離開後，沒有有效前方連結便不沿舊方向倒退 (0.859186ms)
+  AssertionError [ERR_ASSERTION]: turn
+  + actual - expected
+  
+  + {
+  +   dx: -1,
+  +   dy: 0,
+  +   id: 1,
+  +   priority: 1,
+  +   until: 4
+  + }
+  - null
+  
+      at TestContext.<anonymous> (file:///workspace/riftwatch-vector-native-b-5d82a1c7/worktree/tests/yield-link.test.mjs:5:314)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/yield-link.test.mjs:7:1
+✖ 失去傳遞連結不繞過靜態碰撞 (0.551362ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + {
+  +   dx: -1,
+  +   dy: 0,
+  +   id: 1,
+  +   priority: 1,
+  +   until: 4
+  + }
+  - null
+  
+      at TestContext.<anonymous> (file:///workspace/riftwatch-vector-native-b-5d82a1c7/worktree/tests/yield-link.test.mjs:7:151)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
