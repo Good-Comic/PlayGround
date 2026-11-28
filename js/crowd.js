@@ -70,6 +70,12 @@ export class Crowd {
           && (v.x-u.x)**2+(v.y-u.y)**2<3.24 && (v.x-u.x)*dx+(v.y-u.y)*dy>0
           && v._heading && v._heading.x*dx+v._heading.y*dy>.5);
         if(fighting(anchor)||!ahead||!approaching||(separated&&!convoy))u._yieldTo=null;
+      } else {
+        // 遠端錨點僅可透過仍有效的前方近鄰連結維持租約；斷鏈不沿舊方向倒退。
+        const linked=neighbours.some(v=>v._yieldTo?.id===u._yieldTo.id && v._yieldTo.until>time
+          && (v.x-u.x)**2+(v.y-u.y)**2<3.24 && (v.x-u.x)*dx+(v.y-u.y)*dy>0
+          && v._heading && v._heading.x*dx+v._heading.y*dy>.5);
+        if(!linked)u._yieldTo=null;
       }
     }
     const yielding = u._yieldTo && u._yieldTo.until > time ? u._yieldTo : null;
