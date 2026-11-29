@@ -1786,8 +1786,6 @@ export class Game {
 
   stepToward(u, tx, ty, dt, range = 0, entity = null) {
     u._movementAttempted = true;
-    // 舊朝向不代表本次真的行進；取得有效步進後才重新設定。
-    u._heading = null;
     const walkable = (x, y) => this.isWalkable(x, y, u);
     walkable.segment = (a,b) => this.segmentWalkable(a,b,u);
     const target = { x: tx, y: ty };
@@ -1799,6 +1797,8 @@ export class Game {
     if (entity ? this.distanceTo(u,entity)<=range : range && dist(u.x,u.y,tx,ty)<=range) return 'arrived';
     if (!range && walkable(tx, ty) && dist(u.x,u.y,tx,ty)<.08) return 'arrived';
     if (!range && nav.status === 'ready' && nav.goal && dist(u.x,u.y,nav.goal.x,nav.goal.y)<.08) return 'arrived';
+    // 等待既定重試時間時不會嘗試步進，舊朝向不應令友軍誤讓路。
+    if (nav.status==='pending' && this.time < nav.retryAt) u._heading = null;
     if (nav.status==='ready' && nav.points.length && this.navigationStats) this.navigationStats.routeReuses++;
     if ((!nav.points.length || nav.status !== 'ready') && this.time >= nav.retryAt) {
       // Sweep the complete segment first. A legal straight route does not need A*.
