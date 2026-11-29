@@ -1786,6 +1786,8 @@ export class Game {
 
   stepToward(u, tx, ty, dt, range = 0, entity = null) {
     u._movementAttempted = true;
+    // 舊朝向不代表本次真的行進；取得有效步進後才重新設定。
+    u._heading = null;
     const walkable = (x, y) => this.isWalkable(x, y, u);
     walkable.segment = (a,b) => this.segmentWalkable(a,b,u);
     const target = { x: tx, y: ty };
