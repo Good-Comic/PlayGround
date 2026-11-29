@@ -1773,6 +1773,8 @@ export class Game {
   }
 
   waitForPathBudget(u, dt) {
+    // 尚未取得移動路線時沒有有效行進朝向，不能讓友軍依舊交通意圖倒退。
+    u._heading = null;
     const progress = u._progress;
     // CPU queue time is not a failed collision step; count it once per update.
     if (progress && dt > 0 && progress.waitedAt !== this.time) {
