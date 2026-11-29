@@ -23,8 +23,10 @@ export function productionReadback(game, building) {
         const stock = game.resources[resource] || 0, fee = cost[resource] || 0;
         const global = globalFloor[resource] || 0, producer = producerFloor[resource] || 0;
         const floor = Math.max(global, producer), after = stock - fee, checked = cost[resource] > 0;
+        const shortage = checked ? Math.max(0, floor - after) : 0;
+        const feeShortage = checked ? Math.max(0, fee - stock) : 0;
         return [resource, { stock, cost: fee, globalFloor: global, producerFloor: producer, floor, after, checked,
-          shortage: checked ? Math.max(0, floor - after) : 0 }];
+          shortage, feeShortage, reserveShortage: Math.max(0, shortage - feeShortage) }];
       }));
       return { type, cost, resources, resourceReady: canSpend(game, cost, producerFloor),
         canTrainNow: game.canTrainNow(type), restriction: game.trainingRestriction(type), populationRoom: game.hasPopulationRoom(type) };
@@ -58,13 +60,17 @@ export function productionReadbackHTML(view) {
       const summary = (resources, field) => resources.map(resource => t('resourceType.' + resource) + ' ' + productionNumber(unit.resources[resource][field], true)).join(' · ');
       const cost = charged.length ? summary(charged, 'cost') : tr('noCost');
       const missing = charged.filter(resource => unit.resources[resource].shortage > 0);
-      const condition = unit.resourceReady ? tr('resourcePassShort') : missing.length ? tr('missing', { resources: summary(missing, 'shortage') }) : tr('resourceWait');
+      const condition = unit.resourceReady ? tr('resourcePassShort') : missing.length ? tr(missing.every(resource => unit.resources[resource].feeShortage === 0) ? 'reserveMissing' : 'missing', { resources: summary(missing, 'shortage') }) : tr('resourceWait');
       const restriction = unit.restriction === 'age' ? t('training.ageRequired', { age: t('age.' + (UNIT_TYPES[unit.type]?.minAge || 3)) })
         : unit.restriction ? tr('restricted') : !unit.populationRoom ? t('steward.producer.population') : '';
       return `<details class="production-unit" data-production-unit="${escape(unit.type)}" data-resources-ready="${unit.resourceReady}" data-can-train="${unit.canTrainNow}">
         <summary><strong>${escape(t('unit.' + unit.type + '.name'))}</strong> · ${escape(tr('fee', { cost }))} · <span class="${unit.resourceReady ? 'production-pass' : 'production-shortage'}">${escape(condition)}</span></summary>
         ${restriction ? `<p class="production-restriction">${escape(restriction)}</p>` : ''}
         <p>${escape(tr(unit.resourceReady ? 'resourcePass' : 'resourceWait'))}</p>
+        ${missing.map(resource => {
+          const row = unit.resources[resource];
+          return `<p data-production-gap="${resource}" data-fee-gap="${row.feeShortage}" data-reserve-gap="${row.reserveShortage}" title="${escape(tr('floorSource', { global: productionNumber(row.globalFloor, true), producer: productionNumber(row.producerFloor, true) }))}">${escape(tr('gapDetail', { resource: t('resourceType.' + resource), total: productionNumber(row.shortage, true), fee: productionNumber(row.feeShortage, true), reserve: productionNumber(row.reserveShortage, true), floor: productionNumber(row.floor, true) }))}</p>`;
+        }).join('')}
         <div class="steward-scroll"><table class="production-resource-table"><caption>${escape(tr('rawHelp'))}</caption><thead><tr><th scope="col">${escape(tr('resource'))}</th>${columns.map(column => `<th scope="col">${escape(tr(column))}</th>`).join('')}</tr></thead><tbody>
         ${RESOURCES.map(resource => {
           const row = unit.resources[resource];

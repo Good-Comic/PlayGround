@@ -817,3 +817,11 @@ for (const [locale, labels] of Object.entries({
  en: ['Next army check in about {seconds} simulation seconds', 'Paused: close the planner and resume play to advance', 'Each check queues at most one order, subject to building rotation, population and budget. This building is not guaranteed to queue next.'],
  ja: ['次の全軍チェックまで約{seconds}シミュレーション秒', '一時停止中：総管を閉じてゲームを再開すると進行', '1回のチェックで追加する注文は最大1件です。建物の順番・人口・予算に従うため、この建物で次に必ず生産するとは限りません。']
 })) ['nextCheck','pausedCheck','checkHelp'].forEach((key,i)=>STRINGS[locale]['production.'+key]=labels[i]);
+
+// 補兵缺口拆解僅供閱讀，沿用正式扣款與保留規則。
+for (const [locale, values] of Object.entries({
+  'zh-Hant': ['兵費足夠，付款後保留尚缺{resources}', '{resource}：總缺{total}（兵費{fee}／保留{reserve}；付款後底線{floor}）', '全域／時代預留{global}、本建築{producer}，取較大值'],
+  'zh-Hans': ['兵费足够，付款后保留尚缺{resources}', '{resource}：总缺{total}（兵费{fee}／保留{reserve}；付款后底线{floor}）', '全局／时代预留{global}、本建筑{producer}，取较大值'],
+  en: ['Unit cost covered; post-payment reserve short by {resources}', '{resource}: total shortfall {total} (unit cost {fee} / reserve {reserve}; post-payment floor {floor})', 'Global / age reserve {global}, this building {producer}; uses the larger value'],
+  ja: ['兵費は充足、支払い後の備蓄不足：{resources}', '{resource}：不足合計{total}（兵費{fee}／備蓄{reserve}；支払い後の下限{floor}）', '全体／時代の備蓄{global}、この建物{producer}の大きい方を使用'],
+})) ['reserveMissing', 'gapDetail', 'floorSource'].forEach((key, i) => STRINGS[locale]['production.' + key] = values[i]);
