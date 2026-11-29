@@ -1,0 +1,57 @@
+✔ 原生兩次尋路已用完時，等待者不保留舊朝向令後方友軍倒退 (35.310012ms)
+✔ 等待結束後仍保留人工目標並能正常取得路線前進 (19.362419ms)
+✔ 單純等待不消耗RNG或改變位置、碰撞、預算及排隊順序 (8.165346ms)
+✔ guard does not repeatedly reacquire a visible enemy outside the existing eight-tile leash (11.136988ms)
+✔ guard can still acquire an enemy at the exact existing leash boundary (9.606751ms)
+✔ guard filters an outside candidate without suppressing an eligible nearby enemy (8.815915ms)
+✔ saved guard retains its leash after restore; manual attack remains unrestricted by it (17.998993ms)
+✔ all automatic scans during a guard engagement obey the same existing leash (8.670507ms)
+✔ guard接敵路徑不可達後，保留原命令並恢復合法路線 (78.593527ms)
+✔ patrol接敵路徑不可達後，保留原命令並恢復合法路線 (103.389968ms)
+✔ attackMove接敵路徑不可達後，保留原命令並恢復合法路線 (82.307164ms)
+✔ 真正的戰術目的地不可達仍可失敗，不把所有失敗吞掉 (37.660327ms)
+✔ 接敵失敗當刻Save／Load仍可恢復護衛，暫停不推進命令 (36.249374ms)
+✔ 正式兩次A*預算與十個先到請求不讓排隊CPU時間誤取消人工目標 (71.146436ms)
+✖ 排隊預算不足只暫停等待時間，不清除既有讓行意圖或優先序 (6.524087ms)
+✔ 持續真實碰撞失敗仍在原六秒門檻回報壅塞 (33.524605ms)
+✔ 同一更新重複排隊查詢不重複扣時；零dt不造進度或未來時間 (3.297674ms)
+✔ 因物理阻擋等待重試不是CPU佇列，不延長原失敗時間 (3.032665ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 17
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3965.757101
+
+✖ failing tests:
+
+test at tests/path-wait-progress.test.mjs:4:1
+✖ 排隊預算不足只暫停等待時間，不清除既有讓行意圖或優先序 (6.524087ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + null
+  - {
+  -   dx: -1,
+  -   dy: 0,
+  -   id: 777,
+  -   priority: 1,
+  -   until: 20
+  - }
+  
+      at TestContext.<anonymous> (file:///workspace/riftwatch-vector-native-b-5d82a1c7/worktree/tests/path-wait-progress.test.mjs:4:416)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: [Object],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
