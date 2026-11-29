@@ -1829,7 +1829,7 @@ export class Game {
         if(occupiedAttackGoal && v.team===u.team)return true;
         if(['idle','hold','gather'].includes(v.state))return true;
         // 射程內原地交戰的友軍也佔據身體空間；追擊中的單位不當成靜態障礙。
-        if(!u._crowdBlockedBy?.includes(v) || v.team!==u.team || v.state!=='attack' || !v.target?.alive || v.target.team===v.team)return false;
+        if(v.team!==u.team || v.state!=='attack' || !v.target?.alive || v.target.team===v.team)return false;
         const range=this.unitRange(v)+(v.target.w?(v.team==='player'?-.1:0):(v.target.typeDef.radius||.2));
         return this.distanceTo(v,v.target)<=range;
       });
