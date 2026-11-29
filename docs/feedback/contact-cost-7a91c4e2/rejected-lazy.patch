@@ -1,0 +1,27 @@
+--- 原版/js/game.js
++++ 未採用候選/js/game.js
+@@ -1841,10 +1841,20 @@
+         const i=iy*side+ix;if(!mask[i])mask[i]=walkable(x,y)?1:-1;return mask[i]>0;
+       };
+       cachedWalkable.segment=(a,b)=>this.segmentWalkable(a,b,u,cachedWalkable);
+-      const planWalkable=(x,y)=>cachedWalkable(x,y) && occupied.every(v=>{
+-        const r=(u.typeDef.radius||.24)+(v.typeDef.radius||.24)-(occupiedAttackGoal ? .015 : 0);
+-        return Math.abs(x-v.x)>=r || Math.abs(y-v.y)>=r || dist(x,y,v.x,v.y)>=r;
+-      });
++      // 同步 A* 會反覆查詢同一半格；友軍占位在搜尋期間不變，可沿用精確布林結果。
++      const occupiedMask = new Int8Array(side*side);
++      const planWalkable=(x,y)=>{
++        const ix=x*2,iy=y*2;
++        const grid=Number.isInteger(ix)&&Number.isInteger(iy)&&ix>=0&&iy>=0&&ix<side&&iy<side;
++        const i=grid?iy*side+ix:-1;
++        if(grid&&occupiedMask[i])return occupiedMask[i]>0;
++        const legal=cachedWalkable(x,y) && occupied.every(v=>{
++          const r=(u.typeDef.radius||.24)+(v.typeDef.radius||.24)-(occupiedAttackGoal ? .015 : 0);
++          return Math.abs(x-v.x)>=r || Math.abs(y-v.y)>=r || dist(x,y,v.x,v.y)>=r;
++        });
++        if(grid)occupiedMask[i]=legal?1:-1;
++        return legal;
++      };
+       planWalkable.segment=(a,b)=>{
+         const dx=b.x-a.x,dy=b.y-a.y,len=dx*dx+dy*dy,step=Math.sqrt(len);
+         return occupied.every(v=>{

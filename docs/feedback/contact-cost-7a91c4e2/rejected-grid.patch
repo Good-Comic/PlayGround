@@ -1,0 +1,28 @@
+--- 原版/js/game.js
++++ 未採用候選/js/game.js
+@@ -1841,10 +1841,23 @@
+         const i=iy*side+ix;if(!mask[i])mask[i]=walkable(x,y)?1:-1;return mask[i]>0;
+       };
+       cachedWalkable.segment=(a,b)=>this.segmentWalkable(a,b,u,cachedWalkable);
+-      const planWalkable=(x,y)=>cachedWalkable(x,y) && occupied.every(v=>{
++      // 一次同步搜尋內，把原有友軍圓形占位預算至半格查詢；不改半徑或邊界。
++      const occupiedMask = occupied.length >= 4 ? new Uint8Array(side*side) : null;
++      if (occupiedMask) for (const v of occupied) {
++        const r=(u.typeDef.radius||.24)+(v.typeDef.radius||.24)-(occupiedAttackGoal ? .015 : 0);
++        for(let iy=Math.max(0,Math.ceil((v.y-r)*2));iy<=Math.min(side-1,Math.floor((v.y+r)*2));iy++)
++          for(let ix=Math.max(0,Math.ceil((v.x-r)*2));ix<=Math.min(side-1,Math.floor((v.x+r)*2));ix++)
++            if(Math.abs(ix/2-v.x)<r && Math.abs(iy/2-v.y)<r && dist(ix/2,iy/2,v.x,v.y)<r)occupiedMask[iy*side+ix]=1;
++      }
++      const planWalkable=(x,y)=>{
++        const ix=x*2,iy=y*2;
++        if(occupiedMask && Number.isInteger(ix)&&Number.isInteger(iy)&&ix>=0&&iy>=0&&ix<side&&iy<side)
++          return !occupiedMask[iy*side+ix] && cachedWalkable(x,y);
++        return cachedWalkable(x,y) && occupied.every(v=>{
+         const r=(u.typeDef.radius||.24)+(v.typeDef.radius||.24)-(occupiedAttackGoal ? .015 : 0);
+         return Math.abs(x-v.x)>=r || Math.abs(y-v.y)>=r || dist(x,y,v.x,v.y)>=r;
+-      });
++        });
++      };
+       planWalkable.segment=(a,b)=>{
+         const dx=b.x-a.x,dy=b.y-a.y,len=dx*dx+dy*dy,step=Math.sqrt(len);
+         return occupied.every(v=>{

@@ -1,0 +1,17 @@
+--- 原版/js/game.js
++++ 未採用候選/js/game.js
+@@ -1846,10 +1846,12 @@
+         return Math.abs(x-v.x)>=r || Math.abs(y-v.y)>=r || dist(x,y,v.x,v.y)>=r;
+       });
+       planWalkable.segment=(a,b)=>{
+-        const dx=b.x-a.x,dy=b.y-a.y,len=dx*dx+dy*dy,step=Math.sqrt(len);
++        const dx=b.x-a.x,dy=b.y-a.y,len=dx*dx+dy*dy;
++        const left=dx<0?b.x:a.x,right=dx<0?a.x:b.x,top=dy<0?b.y:a.y,bottom=dy<0?a.y:b.y;
+         return occupied.every(v=>{
+           const r=(u.typeDef.radius||.24)+(v.typeDef.radius||.24)-.015;
+-          if(Math.abs(v.x-a.x)>r+step || Math.abs(v.y-a.y)>r+step)return true;
++          // 線段外框之外的圓不可能相交；只略過必定安全的精確距離計算。
++          if(v.x<left-r || v.x>right+r || v.y<top-r || v.y>bottom+r)return true;
+           const t=len?clamp(((v.x-a.x)*dx+(v.y-a.y)*dy)/len,0,1):0;
+           return dist(v.x,v.y,a.x+t*dx,a.y+t*dy)>=r;
+         }) && cachedWalkable.segment(a,b);
