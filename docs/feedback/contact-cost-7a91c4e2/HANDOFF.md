@@ -46,3 +46,5 @@ Task CONTACT-COST-7A91C4E2；agent contact-cost-7a91c4e2；execution contact-cos
 
 STOP_REASON：AGENT_EARLY_STOP，完成定位與三候選否決後保存；沒有宣稱環境或額度阻塞。EXECUTION_DURATION：UNKNOWN（完整回合起始未封存）。CHECKPOINT_SHA：0496c9d39a2bc6492fb4c60ab440f34ae370a7ed。AUTO_RESUME_AVAILABLE：UNVERIFIED；QUOTA_PERCENT_UNKNOWN。
 NEXT_AUTHORIZED_TASK：針對24秒仍未命中的盾衛id29，從current／extended事件與當前位置建立最小重現，分離仍移動、占位、終點重算與壅塞；先證明缺陷再修，不重新測整套三角色、不放寬碰撞或加傷害。
+
+已核實遠端診斷提交cdd12877a5f054fb5303fa0df3816ba08a9026bf。Ownership已釋放v439，收據4c3b5570a0db990e47587eff5d583e703e64459f。
