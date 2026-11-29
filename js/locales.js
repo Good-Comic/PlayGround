@@ -810,3 +810,10 @@ for (const [locale, values] of Object.entries({
  en: ['Recent hit: {name} −{damage} HP', 'Recent kill: {name}'],
  ja: ['直近の命中：{name} −{damage} HP', '直近の撃破：{name}']
 })) { STRINGS[locale]['readback.effectHit'] = values[0]; STRINGS[locale]['readback.effectKill'] = values[1]; }
+
+for (const [locale, labels] of Object.entries({
+ 'zh-Hant': ['距下次全軍檢查約{seconds}模擬秒', '目前暫停，關閉總管並恢復遊戲後才會前進', '每次檢查最多安排一筆訂單，仍依建築輪替、人口與預算判定；不保證此建築下次立即排兵。'],
+ 'zh-Hans': ['距下次全军检查约{seconds}模拟秒', '目前暂停，关闭总管并恢复游戏后才会推进', '每次检查最多安排一笔订单，仍依建筑轮换、人口与预算判断；不保证此建筑下次立即排兵。'],
+ en: ['Next army check in about {seconds} simulation seconds', 'Paused: close the planner and resume play to advance', 'Each check queues at most one order, subject to building rotation, population and budget. This building is not guaranteed to queue next.'],
+ ja: ['次の全軍チェックまで約{seconds}シミュレーション秒', '一時停止中：総管を閉じてゲームを再開すると進行', '1回のチェックで追加する注文は最大1件です。建物の順番・人口・予算に従うため、この建物で次に必ず生産するとは限りません。']
+})) ['nextCheck','pausedCheck','checkHelp'].forEach((key,i)=>STRINGS[locale]['production.'+key]=labels[i]);

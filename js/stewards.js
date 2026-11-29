@@ -3,6 +3,7 @@ import { findPath } from './navigation.js';
 import { pointSegmentDist } from './utils.js';
 import { BUILD_OPTIONS, UNIT_TYPES, BUILDING_TYPES } from './data.js';
 
+export const MILITARY_CHECK_INTERVAL = 13;
 export const RESOURCES = ['food', 'wood', 'gold', 'stone'];
 const weights = { balanced:[34,32,22,12], food:[64,16,12,8], wood:[20,56,16,8], gold:[24,20,48,8], stone:[24,24,16,36] };
 export function defaultStewards() {

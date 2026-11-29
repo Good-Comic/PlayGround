@@ -1,7 +1,7 @@
 import { updateWorkshop } from './workshop-expedition.js';
 import { updateRescue } from './expeditions.js';
 import { scoredTarget } from './targeting.js';
-import { defaultStewards, restoreStewards, assignWorkers, updatePlans, trainArmy, canSpend } from './stewards.js';
+import { defaultStewards, restoreStewards, assignWorkers, updatePlans, trainArmy, canSpend, MILITARY_CHECK_INTERVAL } from './stewards.js';
 import { sightRadius, canSee, teamSees } from './visibility.js';
 import { difficultyId, preparationSeconds, applyDifficulty, applyCycle } from './campaign.js';
 import { Crowd } from './crowd.js';
@@ -1259,7 +1259,7 @@ export class Game {
     }
     if (this.autoMilitary) {
       timers.military += dt;
-      if (timers.military >= 13) {
+      if (timers.military >= MILITARY_CHECK_INTERVAL) {
         timers.military = 0;
         this.autoTrainSoldier();
       }

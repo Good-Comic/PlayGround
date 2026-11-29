@@ -1,6 +1,6 @@
 import { t } from './i18n.js';
 import { UNIT_TYPES } from './data.js';
-import { RESOURCES, reserveCost, canSpend, productionStatus } from './stewards.js';
+import { RESOURCES, reserveCost, canSpend, productionStatus, MILITARY_CHECK_INTERVAL } from './stewards.js';
 
 // 只讀已套用方案；不替換總管、資源或生產游標來預覽草稿。
 // Read applied plans only; never substitute draft stewards, stock or production state.
@@ -10,10 +10,12 @@ export function productionReadback(game, building) {
   const usesFallback = !plan?.units?.length;
   const types = (usesFallback ? legal.filter(type => !UNIT_TYPES[type].noAttack) : plan.units).filter(type => legal.includes(type));
   const globalFloor = reserveCost(game);
+  const elapsed = game.autoTimers?.military;
+  const nextCheckIn = game.autoMilitary ? Math.max(0, MILITARY_CHECK_INTERVAL - (Number.isFinite(elapsed) && elapsed >= 0 ? elapsed : 0)) : null;
   const producerFloor = Object.fromEntries(RESOURCES.map((resource, i) => [resource, Number(plan?.budget?.[i]) || 0]));
   return {
     producerId: building.id, producerType: building.type, at: game.runTime,
-    agePolicy: game.stewards.age, usesFallback, status: productionStatus(game, building),
+    nextCheckIn, paused: !!game.paused, agePolicy: game.stewards.age, usesFallback, status: productionStatus(game, building),
     globalFloor, producerFloor,
     units: types.map(type => {
       const cost = game.unitCost(type);
@@ -45,8 +47,10 @@ export function productionNumber(value, compact = false) {
 export function productionReadbackHTML(view) {
   if (!view) return `<p>${escape(t('steward.producer.unavailable'))}</p>`;
   const clock = Math.floor(view.at / 60) + ':' + String(Math.floor(view.at % 60)).padStart(2, '0');
+  const check = view.status === 'ready' && Number.isFinite(view.nextCheckIn)
+    ? `<p class="production-check" data-production-check="${view.nextCheckIn}" title="${escape(tr('checkHelp'))}">${escape(tr('nextCheck', { seconds: Math.ceil(view.nextCheckIn) }))}${view.paused ? ' · '+escape(tr('pausedCheck')) : ''}</p>` : '';
   const columns = ['stock', 'cost', 'globalFloor', 'producerFloor', 'floor', 'after', 'shortage'];
-  return `<p class="production-snapshot">${escape(tr('snapshot', { time: clock }))}</p>
+  return `<p class="production-snapshot">${escape(tr('snapshot', { time: clock }))}</p>${check}
     <p class="production-rule">${escape(tr('rule'))} ${escape(tr('agePolicy', { policy: t('steward.' + view.agePolicy) }))}</p>
     ${view.usesFallback ? `<p>${escape(tr('fallback'))}</p>` : ''}
     ${view.units.length ? view.units.map(unit => {
