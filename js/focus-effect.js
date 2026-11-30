@@ -1,14 +1,14 @@
 import { t } from './i18n.js';
 
-// 只回報目前選兵對人工目標的實扣HP；不將接令、彈道或盾傷當作命中。
+// 回報目前選兵的人工集火或有效護衛交戰實扣HP；不將接令、彈道或盾傷當作命中。
 export function observeFocusEffect(g) {
   let last = null;
   const native = g.applyDamage;
   g.applyDamage = function(target, amount, source, kind, ...rest) {
     let before = null;
     try {
-      if (['melee','projectile'].includes(kind) && source?.alive && source.team === 'player' && !source.w && !source.hero && source.type !== 'commander' && source.type !== 'villager' && !source.typeDef?.noAttack && g.selection.includes(source) && g.units.includes(source) && source.manualAttack && source.target === target && target?.alive && target.team === 'enemy' && g.isVisible(target)) {
-        before = { hp: target.hp, world: g.world, wave: g.waveIndex, source, key: `${target.w ? 'building' : 'unit'}.${target.type}.name` };
+      if (['melee','projectile'].includes(kind) && source?.alive && source.team === 'player' && !source.w && !source.hero && source.type !== 'commander' && source.type !== 'villager' && !source.typeDef?.noAttack && g.selection.includes(source) && g.units.includes(source) && (source.manualAttack || (source.tacticalOrder?.type === 'guard' && source.state === 'attack' && [g.buildings,g.units].some(list => list.some(ally => ally.id === source.tacticalOrder.protectedId && ally.alive && ally.team === 'player')))) && source.target === target && target?.alive && target.team === 'enemy' && g.isVisible(target)) {
+        before = { hp: target.hp, world: g.world, wave: g.waveIndex, source, guard: !source.manualAttack, key: `${target.w ? 'building' : 'unit'}.${target.type}.name` };
       }
     } catch { /* 回讀失敗不得阻斷正式傷害。 */ }
     const result = native.call(this, target, amount, source, kind, ...rest);
@@ -24,12 +24,12 @@ export function observeFocusEffect(g) {
     view() {
       if (!last) return null;
       if (last.world !== g.world || last.wave !== g.waveIndex || !['prep','wave'].includes(g.phase) || g.inMenu || g.time < last.at || g.time-last.at > 2.5 || !g.selection.includes(last.source)) { last = null; return null; }
-      return { name: t(last.key), loss: last.loss, killed: last.killed };
+      return { name: t(last.key), loss: last.loss, killed: last.killed, ...(last.guard ? { guard: true } : {}) };
     },
   };
 }
 export function focusEffectText(effect) {
   if (!effect) return '';
   const loss = effect.loss < .01 ? '<0.01' : Number(effect.loss.toFixed(2));
-  return t(effect.killed ? 'readback.effectKill' : 'readback.effectHit', { name: effect.name, damage: loss });
+  return t(effect.guard ? (effect.killed ? 'readback.guardKill' : 'readback.guardHit') : (effect.killed ? 'readback.effectKill' : 'readback.effectHit'), { name: effect.name, damage: loss });
 }

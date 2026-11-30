@@ -839,3 +839,10 @@ for (const [locale, text] of Object.entries({
  en:'{count} will resume guarding after focus fire',
  ja:'{count} 人は集中攻撃後に護衛を再開',
 })) STRINGS[locale]['readback.returnGuard'] = text;
+
+for (const [locale, values] of Object.entries({
+ 'zh-Hant':['護衛命中 −{damage}HP · {name}','護衛擊破 · {name}'],
+ 'zh-Hans':['护卫命中 −{damage}HP · {name}','护卫击破 · {name}'],
+ en:['Guard hit −{damage}HP · {name}','Guard kill · {name}'],
+ ja:['護衛が命中 −{damage}HP · {name}','護衛が撃破 · {name}'],
+})) { STRINGS[locale]['readback.guardHit'] = values[0]; STRINGS[locale]['readback.guardKill'] = values[1]; }
