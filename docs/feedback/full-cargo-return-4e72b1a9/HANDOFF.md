@@ -42,3 +42,5 @@ NOT_TESTED：完整自然十波、真人趣味、長期穩定、NG+、Windows硬
 下一步：直接從新417.2668秒checkpoint驗證礦工與反制兵後續補充，保留多路防守；不要再用仍有受困工人的舊417秒存檔冒稱入庫功能已生效，也不重做本輪建造與四語門檻。probe.mjs的SOURCE_FILE可指定不同來源；BUILD_ROOT／BUILD_BEFORE_ROOT與perf的AFTER_ROOT／BEFORE_ROOT指定明確版本。verify.cjs核對實扣、資源、真到位與舊存檔限制。
 
 STOP_REASON：AGENT_EARLY_STOP，兩項修正與必要自然鏈封存，仍有P1後續，不虛構額度／環境阻塞。EXECUTION_DURATION：見RECOVERY中CAS認領至交接生成的量測範圍，非整輪全部時間。CHECKPOINT_SHA：b40c496c49dfbfb3481d0c313a96dceea4e3d6a2。AUTO_RESUME_AVAILABLE：UNVERIFIED；QUOTA_PERCENT_UNKNOWN。
+
+遠端交付已核實dc2f73b57cef93eae5ce9f50d67382365aee9517。Ownership v455 RELEASED，收據e20632b0e8a1c9ee76fc7705e125a478314b6905；最終僅保存交接收據，不更改應用或公開部署。
