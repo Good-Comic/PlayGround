@@ -62,3 +62,7 @@ NEXT_AUTHORIZED_TASK：直接從combat-checkpoint.json.gz接續，檢查投石�
 STOP_REASON：AGENT_EARLY_STOP；本切片功能與必要驗證完成後保存，仍有其他P1授權工作，不虛構環境／額度阻塞。
 EXECUTION_DURATION：認領至本交接檔生成約2432秒，僅量測此範圍。
 CHECKPOINT_SHA：b09ccc4f519d098861fb122c702d5cfe754d78cd。AUTO_RESUME_AVAILABLE：UNVERIFIED；QUOTA_PERCENT_UNKNOWN。
+
+## 遠端與所有權核實
+
+成果提交 `18b0f557d8a38f352be5f73c7fbb9ee95b038433` 已與遠端獨立分支一致。Ownership v445：本任務 RELEASED，收據 `4ea6249f926606bb8c15ee2d4caf6f1e29ecd73c`；未宣稱公開部署。
