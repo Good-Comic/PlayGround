@@ -1,0 +1,22 @@
+✔ guard接敵路徑不可達後，保留原命令並恢復合法路線 (235.838889ms)
+✔ patrol接敵路徑不可達後，保留原命令並恢復合法路線 (187.942021ms)
+✔ attackMove接敵路徑不可達後，保留原命令並恢復合法路線 (91.254525ms)
+✔ 真正的戰術目的地不可達仍可失敗，不把所有失敗吞掉 (36.348703ms)
+✔ 接敵失敗當刻Save／Load仍可恢復護衛，暫停不推進命令 (35.113495ms)
+✔ 密集混兵集火：後排盾衛不反覆規劃穿越原地交戰友軍，實際進入射程造成傷害 (238.381382ms)
+✔ Attack-Move interrupts route to fight, kills natively and resumes destination (72.959802ms)
+✔ Patrol completes both legs using native navigation (52.035594ms)
+✔ Guard follows a living ally then recovers when ally dies (38.575206ms)
+✔ manual movement, Hold and Stop replace pending tactical routes (78.279154ms)
+✔ passive order does not silently enable automatic combat; villagers cannot arm tactical commands (23.938631ms)
+✔ SaveLoad clones patrol/group state, prunes dead group units and preserves plain movement formation (28.004494ms)
+✔ malformed optional tactical save fields are discarded and Stop cancels armed mode (31.427156ms)
+✔ normal-health prolonged combat resumes destination without inheriting pre-combat congestion timer (31.347843ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3492.661363

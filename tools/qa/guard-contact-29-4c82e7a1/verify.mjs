@@ -1,0 +1,4 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';
+const root=process.argv[2],read=n=>JSON.parse(fs.readFileSync(root+'/'+n));
+const short=read('before.json').rows[0],long=read('resolve-before.json').rows[0],candidate=read('resolve-candidate.json').rows[0],browser=read('browser-final/REPORT.json');
+assert.equal(short.hits.some(h=>h.id===29),false);const hits=long.hits.filter(h=>h.id===29);assert.equal(hits.length,8);assert.ok(Math.abs(hits[0].time-26.933333333333085)<1e-6);assert.equal(candidate.hits.some(h=>h.id===29),false);assert.equal(browser.pass,true);const r=browser.rows[0].result,actor=r.first.find(u=>u.id===29);assert.equal(actor.type,'guard');assert.equal(actor.time,hits[0].time);assert.equal(r.targetAlive,false);assert.equal(r.lastHit.id,80);assert.equal(r.effectiveDamage,3000);assert.equal(r.commands,1);assert.equal(r.accepted,true);console.log('PASS：24秒未命中不等於永久失效；延長原生觀察與Node一致；候選未改善id29，不採用。');
