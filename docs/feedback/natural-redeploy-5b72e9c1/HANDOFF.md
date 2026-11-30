@@ -46,3 +46,5 @@ NEXT_AUTHORIZED_TASK：從此自然準備期的合法存檔，檢查既有反衝
 STOP_REASON：AGENT_EARLY_STOP；本輪回饋實作與定向交付完成，仍有其他P1授權工作，未虛構環境或額度阻塞。
 EXECUTION_DURATION：認領至此交接檔生成約1253秒，僅量測該範圍。
 CHECKPOINT_SHA：b766a93cf223ec376c9b738ae288afead897f62b。AUTO_RESUME_AVAILABLE：UNVERIFIED；QUOTA_PERCENT_UNKNOWN。
+
+已核實遠端交付20fa131b5d48d0bab2163442fd6f34b0c66abc6e；Ownership已釋放v443，收據afca5d7f6f5240cfeb4a5fcf74050957d94e74e9。BUILD.json保留正式構建完整資源雜湊清單。
