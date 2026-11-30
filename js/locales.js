@@ -860,3 +860,10 @@ for (const [locale, values] of Object.entries({
  en:['{kind} population including queues: {used}/{cap}; cannot add another','Economy','Military'],
  ja:['{kind}人口（待機列含む）{used}/{cap}：追加できません','経済','軍事'],
 })) ['population','economy','military'].forEach((key,i)=>STRINGS[locale]['trainingFlow.'+key]=values[i]);
+
+for(const [locale,text]of Object.entries({
+ 'zh-Hant':'先將施工範圍內的己方單位移開，再放置建築。',
+ 'zh-Hans':'先将施工范围内的己方单位移开，再放置建筑。',
+ en:'Move your units out of the construction area before placing the building.',
+ ja:'建設予定地から味方ユニットを移動させてください。',
+}))STRINGS[locale]['toast.unitOccupiesSite']=text;

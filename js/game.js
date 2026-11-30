@@ -780,7 +780,7 @@ export class Game {
   orderGather(u, node) {
     if (!u || !node || !node.alive) return;
     u._nav = null; u._progress = null; u._goalProgress=null; u._yieldTo = null; u._trafficPriority=u.id; u.orderFailure=null;
-    if (u.carry > 0 && u.carryType && u.carryType !== node.resource) {
+    if (u.carry > 0 && ((u.carryType && u.carryType !== node.resource) || u.carry >= 10 + this.effects.carryBonus)) {
       u.gatherTarget = node; this.beginReturn(u); return;
     }
     u.state = 'gather';
@@ -970,6 +970,7 @@ export class Game {
     this.updateHeroLife(dt);
     this.updateBuildings(dt);
     this.updateUnits(dt);
+    if (this.placement && this.time >= (this._placementCheckAt || 0)) { this.updatePlacementValidity(); this._placementCheckAt = this.time + .1; }
     this.updateForestRegrowth();
     this.updateProjectiles(dt);
     this.updateZones(dt);
@@ -2940,6 +2941,7 @@ export class Game {
       return;
     }
     const worldPos = this.mouseWorld();
+    this._placementCheckAt = 0;
     this.placement = { type, x: Math.round(worldPos.x - BUILDING_TYPES[type].w / 2), y: Math.round(worldPos.y - BUILDING_TYPES[type].h / 2), valid: false };
     this.updatePlacementValidity();
     this.hooks.placement?.(this.placement);
@@ -2977,6 +2979,15 @@ export class Game {
         if (n.x > x - 0.35 && n.x < x + def.w + 0.35 && n.y > y - 0.35 && n.y < y + def.h + 0.35) valid = false;
       }
     }
+    this.placement.blockedByUnits = false;
+    if (valid) {
+      this.placement.blockedByUnits = this.units.some(u => {
+        if (!u.alive || u.team !== 'player') return false;
+        const r = u.typeDef?.radius ?? .24;
+        return u.x > x-r-.02 && u.x < x+def.w+r+.02 && u.y > y-r-.02 && u.y < y+def.h+r+.02;
+      });
+      if (this.placement.blockedByUnits) valid = false;
+    }
     if (valid && def.requiresWater && !(this.placement.type === 'fishing_hut' && this.effects.fishingHutAnywhere)) {
       let coast = false;
       for (let ty = y - 2; ty <= y + def.h + 1 && !coast; ty++) {
@@ -3000,7 +3011,7 @@ export class Game {
     this.updatePlacementValidity();
     if (!this.placement.valid) {
       this.sound?.error();
-      this.toast(t('toast.cannotPlace'), 'bad', 1900);
+      this.toast(t(this.placement.blockedByUnits ? 'toast.unitOccupiesSite' : 'toast.cannotPlace'), 'bad', 2200);
       return false;
     }
     const type = this.placement.type;
