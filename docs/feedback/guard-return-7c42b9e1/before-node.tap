@@ -1,0 +1,321 @@
+✖ native lethal hit ends manual interception and unit physically returns to protected ally (46.927145ms)
+✖ subsequent focus replaces enemy but preserves original guard destination (33.553305ms)
+✖ lost visibility resumes guard without pursuing hidden target (8.516381ms)
+✖ stop explicitly cancels suspended guard (9.829472ms)
+✖ hold explicitly cancels suspended guard (9.229517ms)
+✖ stance:passive explicitly cancels suspended guard (7.425965ms)
+✖ move explicitly cancels suspended guard (6.372653ms)
+✖ patrol explicitly cancels suspended guard (14.950237ms)
+✖ guard explicitly cancels suspended guard (7.223621ms)
+✖ attackMove explicitly cancels suspended guard (10.153153ms)
+✖ dead protected ally cannot be resurrected or replaced by return order (22.976928ms)
+✖ Save Load preserves suspended guard without aliasing and resumes current-world ally (41.979983ms)
+✖ malformed optional saved guard is discarded and old saves remain valid (14.106459ms)
+✖ patrol is replaced by manual focus rather than silently becoming a guard return (7.432646ms)
+✖ existing order readback exposes pending return without changing orders or RNG (5.588816ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 0
+ℹ fail 15
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 261.838429
+
+✖ failing tests:
+
+test at ../../riftwatch-guard-return-7c42b9e1/before/tests/guard-return.test.mjs:6:1
+✖ native lethal hit ends manual interception and unit physically returns to protected ally (46.927145ms)
+  TypeError: Cannot read properties of undefined (reading 'protectedId')
+      at TestContext.<anonymous> (file:///workspace/riftwatch-guard-return-7c42b9e1/before/tests/guard-return.test.mjs:6:190)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+
+test at ../../riftwatch-guard-return-7c42b9e1/before/tests/guard-return.test.mjs:7:1
+✖ subsequent focus replaces enemy but preserves original guard destination (33.553305ms)
+  TypeError: Cannot read properties of null (reading 'protectedId')
+      at TestContext.<anonymous> (file:///workspace/riftwatch-guard-return-7c42b9e1/before/tests/guard-return.test.mjs:7:394)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at ../../riftwatch-guard-return-7c42b9e1/before/tests/guard-return.test.mjs:8:1
+✖ lost visibility resumes guard without pursuing hidden target (8.516381ms)
+  TypeError: Cannot read properties of null (reading 'protectedId')
+      at TestContext.<anonymous> (file:///workspace/riftwatch-guard-return-7c42b9e1/before/tests/guard-return.test.mjs:8:227)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at ../../riftwatch-guard-return-7c42b9e1/before/tests/guard-return.test.mjs:9:92
+✖ stop explicitly cancels suspended guard (9.829472ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - null
+  
+      at TestContext.<anonymous> (file:///workspace/riftwatch-guard-return-7c42b9e1/before/tests/guard-return.test.mjs:9:407)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../../riftwatch-guard-return-7c42b9e1/before/tests/guard-return.test.mjs:9:92
+✖ hold explicitly cancels suspended guard (9.229517ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - null
+  
+      at TestContext.<anonymous> (file:///workspace/riftwatch-guard-return-7c42b9e1/before/tests/guard-return.test.mjs:9:407)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../../riftwatch-guard-return-7c42b9e1/before/tests/guard-return.test.mjs:9:92
+✖ stance:passive explicitly cancels suspended guard (7.425965ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - null
+  
+      at TestContext.<anonymous> (file:///workspace/riftwatch-guard-return-7c42b9e1/before/tests/guard-return.test.mjs:9:407)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../../riftwatch-guard-return-7c42b9e1/before/tests/guard-return.test.mjs:9:92
+✖ move explicitly cancels suspended guard (6.372653ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - null
+  
+      at TestContext.<anonymous> (file:///workspace/riftwatch-guard-return-7c42b9e1/before/tests/guard-return.test.mjs:9:407)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../../riftwatch-guard-return-7c42b9e1/before/tests/guard-return.test.mjs:9:92
+✖ patrol explicitly cancels suspended guard (14.950237ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - null
+  
+      at TestContext.<anonymous> (file:///workspace/riftwatch-guard-return-7c42b9e1/before/tests/guard-return.test.mjs:9:407)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../../riftwatch-guard-return-7c42b9e1/before/tests/guard-return.test.mjs:9:92
+✖ guard explicitly cancels suspended guard (7.223621ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - null
+  
+      at TestContext.<anonymous> (file:///workspace/riftwatch-guard-return-7c42b9e1/before/tests/guard-return.test.mjs:9:407)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../../riftwatch-guard-return-7c42b9e1/before/tests/guard-return.test.mjs:9:92
+✖ attackMove explicitly cancels suspended guard (10.153153ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - null
+  
+      at TestContext.<anonymous> (file:///workspace/riftwatch-guard-return-7c42b9e1/before/tests/guard-return.test.mjs:9:407)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../../riftwatch-guard-return-7c42b9e1/before/tests/guard-return.test.mjs:10:1
+✖ dead protected ally cannot be resurrected or replaced by return order (22.976928ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - null
+  
+      at TestContext.<anonymous> (file:///workspace/riftwatch-guard-return-7c42b9e1/before/tests/guard-return.test.mjs:10:199)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../../riftwatch-guard-return-7c42b9e1/before/tests/guard-return.test.mjs:11:1
+✖ Save Load preserves suspended guard without aliasing and resumes current-world ally (41.979983ms)
+  TypeError: Cannot read properties of undefined (reading 'protectedId')
+      at TestContext.<anonymous> (file:///workspace/riftwatch-guard-return-7c42b9e1/before/tests/guard-return.test.mjs:11:285)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at ../../riftwatch-guard-return-7c42b9e1/before/tests/guard-return.test.mjs:12:1
+✖ malformed optional saved guard is discarded and old saves remain valid (14.106459ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + {
+  +   protectedId: 1,
+  +   type: 'guard'
+  + }
+  - null
+  
+      at TestContext.<anonymous> (file:///workspace/riftwatch-guard-return-7c42b9e1/before/tests/guard-return.test.mjs:12:253)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../../riftwatch-guard-return-7c42b9e1/before/tests/guard-return.test.mjs:13:1
+✖ patrol is replaced by manual focus rather than silently becoming a guard return (7.432646ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - null
+  
+      at TestContext.<anonymous> (file:///workspace/riftwatch-guard-return-7c42b9e1/before/tests/guard-return.test.mjs:13:216)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../../riftwatch-guard-return-7c42b9e1/before/tests/guard-return.test.mjs:14:1
+✖ existing order readback exposes pending return without changing orders or RNG (5.588816ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== 1
+  
+      at TestContext.<anonymous> (file:///workspace/riftwatch-guard-return-7c42b9e1/before/tests/guard-return.test.mjs:14:228)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
