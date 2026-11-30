@@ -1,0 +1,66 @@
+✖ 重甲最低傷害在原生扣HP後發出金屬回饋，普通命中不誤判 (41.920478ms)
+✔ 護盾全吸收、無甲低傷、法術及未選來源不冒稱重甲命中聲 (32.161995ms)
+✔ 金屬回饋不新增粒子抽樣、不改戰鬥RNG (14.432551ms)
+✖ 靜音或無音訊環境不播放；節流阻止密集命中聲堆積 (0.781959ms)
+✖ 附加音效失敗仍完成原生傷害、吸血與擊殺 (13.16913ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 2
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3407.635674
+
+✖ failing tests:
+
+test at tests/armor-hit-feedback.test.mjs:3:1
+✖ 重甲最低傷害在原生扣HP後發出金屬回饋，普通命中不誤判 (41.920478ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///workspace/riftwatch-vector-native-b-5d82a1c7/worktree/tests/armor-hit-feedback.test.mjs:3:148)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/armor-hit-feedback.test.mjs:6:1
+✖ 靜音或無音訊環境不播放；節流阻止密集命中聲堆積 (0.781959ms)
+  TypeError: s.armorHit is not a function
+      at TestContext.<anonymous> (file:///workspace/riftwatch-vector-native-b-5d82a1c7/worktree/tests/armor-hit-feedback.test.mjs:6:97)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at tests/armor-hit-feedback.test.mjs:8:1
+✖ 附加音效失敗仍完成原生傷害、吸血與擊殺 (13.16913ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///workspace/riftwatch-vector-native-b-5d82a1c7/worktree/tests/armor-hit-feedback.test.mjs:8:294)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

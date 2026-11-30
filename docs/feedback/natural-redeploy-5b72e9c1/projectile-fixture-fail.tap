@@ -1,0 +1,28 @@
+✔ 重甲最低傷害在原生扣HP後發出金屬回饋，普通命中不誤判 (44.217456ms)
+✔ 護盾全吸收、無甲低傷、法術及未選來源不冒稱重甲命中聲 (36.526095ms)
+✔ 金屬回饋不新增粒子抽樣、不改戰鬥RNG (10.209279ms)
+✔ 靜音或無音訊環境不播放；節流阻止密集命中聲堆積 (0.430028ms)
+✔ 附加音效失敗仍完成原生傷害、吸血與擊殺 (8.392551ms)
+✖ 箭矢發射時不冒稱命中，原生投射物抵達後才出現重甲回饋 (22.118281ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3427.057658
+
+✖ failing tests:
+
+test at tests/armor-hit-feedback.test.mjs:9:1
+✖ 箭矢發射時不冒稱命中，原生投射物抵達後才出現重甲回饋 (22.118281ms)
+  TypeError: this.sound?.hit is not a function
+      at Game.updateProjectiles (file:///workspace/riftwatch-vector-native-b-5d82a1c7/worktree/js/game.js:2116:21)
+      at TestContext.<anonymous> (file:///workspace/riftwatch-vector-native-b-5d82a1c7/worktree/tests/armor-hit-feedback.test.mjs:9:298)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
