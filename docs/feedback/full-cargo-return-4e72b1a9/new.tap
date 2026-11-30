@@ -1,0 +1,71 @@
+✔ full same-resource worker deposits before visiting newly assigned mine and resumes it (52.268362ms)
+✔ partial same-kind cargo keeps gathering, different-kind partial cargo still unloads first (34.275922ms)
+✔ capacity bonus is respected and a full wood load applies native yield only once (7.181888ms)
+✖ Save Load retains return cargo and intended mine without inventing resources (19.004248ms)
+✔ without a dropoff full cargo stays on the worker; no free income (13.15019ms)
+✖ construction cannot cover a friendly worker or soldier including body clearance; no charge or RNG (12.55441ms)
+✖ moving friendly obstruction out restores legal placement; dead units do not block (7.262553ms)
+✔ unseen enemy positions are not leaked by the new friendly-unit placement check (22.633285ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 5
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 183.057853
+
+✖ failing tests:
+
+test at tests/full-cargo-return.test.mjs:6:1
+✖ Save Load retains return cargo and intended mine without inventing resources (19.004248ms)
+  TypeError: Cannot read properties of null (reading 'id')
+      at TestContext.<anonymous> (file:///workspace/riftwatch-vector-native-b-5d82a1c7/worktree/tests/full-cargo-return.test.mjs:6:297)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+
+test at tests/full-cargo-return.test.mjs:8:1
+✖ construction cannot cover a friendly worker or soldier including body clearance; no charge or RNG (12.55441ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(g.placement.blockedByUnits)
+  
+      at TestContext.<anonymous> (file:///workspace/riftwatch-vector-native-b-5d82a1c7/worktree/tests/full-cargo-return.test.mjs:8:355)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/full-cargo-return.test.mjs:9:1
+✖ moving friendly obstruction out restores legal placement; dead units do not block (7.262553ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///workspace/riftwatch-vector-native-b-5d82a1c7/worktree/tests/full-cargo-return.test.mjs:9:293)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

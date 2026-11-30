@@ -1,0 +1,52 @@
+✖ natural full gold carrier is sent to dropoff before the mine (63.285927ms)
+✖ natural occupied workshop footprint is rejected without payment (31.359769ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 110.534329
+
+✖ failing tests:
+
+test at ../../riftwatch-full-cargo-return-4e72b1a9/baseline.mjs:1:541
+✖ natural full gold carrier is sent to dropoff before the mine (63.285927ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'gather' !== 'return'
+  
+      at TestContext.<anonymous> (file:///workspace/riftwatch-full-cargo-return-4e72b1a9/baseline.mjs:1:730)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'gather',
+    expected: 'return',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../../riftwatch-full-cargo-return-4e72b1a9/baseline.mjs:1:757
+✖ natural occupied workshop footprint is rejected without payment (31.359769ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///workspace/riftwatch-full-cargo-return-4e72b1a9/baseline.mjs:1:965)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
