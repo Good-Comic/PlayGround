@@ -187,6 +187,11 @@ export class Sound {
     } else this.noise(.13, .035, 2700, 0, 'highpass');
   }
   hit() { if (this.throttle('hit', 70)) this.noise(0.07, 0.04, 950, 0, 'bandpass'); }
+  armorHit() {
+    if (!this.ctx || !this.enabled || !this.throttle('armor-hit', 120)) return;
+    this.tone(1500, .065, 'sine', .025, 850);
+    this.tone(2400, .04, 'sine', .012, 1700, .008);
+  }
   bossImpact() {
     if (!this.ctx || !this.enabled || !this.throttle('boss-impact', 180)) return;
     this.tone(145, .28, 'triangle', .055, 48);

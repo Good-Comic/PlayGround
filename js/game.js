@@ -2201,7 +2201,12 @@ export class Game {
     target.hp -= damage;
     target.hitFlash = 1;
     if(source && (source.typeDef?.category==='siege'||source.typeDef?.boss||['brute','elephant'].includes(source.type))) this.hooks.combatVfx?.({kind:'blunt-hit',x:target.x+(target.w||0)/2,y:target.y+(target.h||0)/2,angle:0,scale:.6*Math.min(1.5,target.typeDef?.scale||1),layer:'front',priority:source.typeDef?.boss||target===this.hero?4:2,opacity:.82});
-    this.addParticles(target.x + (target.w ? target.w / 2 : 0), target.y + (target.h ? target.h / 2 : 0), 'spark', 'rgba(178,64,49,ALPHA)', 1, 4, 0.5);
+    // 實際穿過護盾與格擋後才呈現重甲最低傷害；沿用粒子數與隨機抽樣。
+    const armorLimited = source?.team === 'player' && target.team === 'enemy' && !target.w
+      && (damageKind === 'melee' || damageKind === 'projectile')
+      && amount > 1 && (target.armor || 0) > 0 && amount - target.armor * .6 <= 1;
+    this.addParticles(target.x + (target.w ? target.w / 2 : 0), target.y + (target.h ? target.h / 2 : 0), 'spark', armorLimited ? 'rgba(179,211,225,ALPHA)' : 'rgba(178,64,49,ALPHA)', 1, 4, 0.5);
+    if (armorLimited && this.selection.includes(source) && this.isVisible(target)) this.sound?.armorHit?.();
     if (source?.team === 'player' && source.kind === 'unit' && source.typeDef?.category !== 'villager' && source.alive && this.effects.lifesteal > 0) {
       source.hp = Math.min(source.maxHp, source.hp + damage * this.effects.lifesteal);
     }
