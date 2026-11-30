@@ -47,3 +47,5 @@
 下一個最高價值工作：用本輪原生存檔檢查保留多路阻擋時，能否透過既有分兵／英雄操作避免守城崩潰；只有找到可重現程式缺陷才修。勿再把128擊破當守城成功。
 
 STOP_REASON：AGENT_EARLY_STOP；本輪定向診斷封存，仍有合法P1後續，沒有虛構額度／環境阻塞。EXECUTION_DURATION：未知（未可靠量測整輪）。CHECKPOINT_SHA：8144ed4f91b55ddcbeea47dd5c6bce80ead2ac6a。AUTO_RESUME_AVAILABLE：UNVERIFIED。QUOTA_PERCENT_UNKNOWN。
+
+遠端交付核實：b6eb788ff2de45e78f542f50d1a61b87000e5161。Ownership v447 RELEASED，收據439acdec1c5cebbc4ffb36c112cf90b2fa53d774。MANIFEST只涵蓋不可變原始證據，排除交接與Recovery，避免循環更新雜湊。
