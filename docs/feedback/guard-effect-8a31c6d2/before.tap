@@ -1,0 +1,85 @@
+✖ selected guarding actual hit reports the exact low HP loss, not command acceptance (39.206526ms)
+✖ guard projectile dispatch alone is not a hit; impact and native kill are clamped (27.625681ms)
+✔ unselected cannot be claimed as a guarding hit (7.766463ms)
+✔ automatic cannot be claimed as a guarding hit (6.582026ms)
+✔ hidden cannot be claimed as a guarding hit (11.146294ms)
+✔ wrong-target cannot be claimed as a guarding hit (6.942188ms)
+✔ dead-ally cannot be claimed as a guarding hit (6.329148ms)
+✔ foreign-ally cannot be claimed as a guarding hit (20.255897ms)
+✔ shield cannot be claimed as a guarding hit (20.288984ms)
+✔ worker cannot be claimed as a guarding hit (18.176728ms)
+✔ hero cannot be claimed as a guarding hit (5.870566ms)
+✔ guard observer does not alter native snapshot, RNG or order (26.26008ms)
+✖ guard result expires and clears after selection changes (22.519296ms)
+✖ four locales distinguish guard hits and kills from manual focus (0.745638ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 10
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3517.365756
+
+✖ failing tests:
+
+test at ../../riftwatch-defense-followup-8a31c6d2/tests/guard-effect.test.mjs:3:1
+✖ selected guarding actual hit reports the exact low HP loss, not command acceptance (39.206526ms)
+  TypeError: Cannot read properties of null (reading 'guard')
+      at TestContext.<anonymous> (file:///workspace/riftwatch-defense-followup-8a31c6d2/tests/guard-effect.test.mjs:3:223)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+
+test at ../../riftwatch-defense-followup-8a31c6d2/tests/guard-effect.test.mjs:4:1
+✖ guard projectile dispatch alone is not a hit; impact and native kill are clamped (27.625681ms)
+  TypeError: Cannot read properties of null (reading 'loss')
+      at TestContext.<anonymous> (file:///workspace/riftwatch-defense-followup-8a31c6d2/tests/guard-effect.test.mjs:4:262)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at ../../riftwatch-defense-followup-8a31c6d2/tests/guard-effect.test.mjs:7:1
+✖ guard result expires and clears after selection changes (22.519296ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(o.view())
+  
+      at TestContext.<anonymous> (file:///workspace/riftwatch-defense-followup-8a31c6d2/tests/guard-effect.test.mjs:7:168)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at ../../riftwatch-defense-followup-8a31c6d2/tests/guard-effect.test.mjs:8:1
+✖ four locales distinguish guard hits and kills from manual focus (0.745638ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to:
+  
+  '最近命中：TARGET −1 HP'
+      at TestContext.<anonymous> (file:///workspace/riftwatch-defense-followup-8a31c6d2/tests/guard-effect.test.mjs:8:338)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '最近命中：TARGET −1 HP',
+    expected: '最近命中：TARGET −1 HP',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
