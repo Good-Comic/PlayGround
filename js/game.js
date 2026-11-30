@@ -2206,7 +2206,10 @@ export class Game {
       && (damageKind === 'melee' || damageKind === 'projectile')
       && amount > 1 && (target.armor || 0) > 0 && amount - target.armor * .6 <= 1;
     this.addParticles(target.x + (target.w ? target.w / 2 : 0), target.y + (target.h ? target.h / 2 : 0), 'spark', armorLimited ? 'rgba(179,211,225,ALPHA)' : 'rgba(178,64,49,ALPHA)', 1, 4, 0.5);
-    if (armorLimited && this.selection.includes(source) && this.isVisible(target)) this.sound?.armorHit?.();
+    if (armorLimited && this.selection.includes(source) && this.isVisible(target)) {
+      // 附加音效失敗不能打斷原本的吸血、死亡與戰鬥結算。
+      try { this.sound?.armorHit?.(); } catch {}
+    }
     if (source?.team === 'player' && source.kind === 'unit' && source.typeDef?.category !== 'villager' && source.alive && this.effects.lifesteal > 0) {
       source.hp = Math.min(source.maxHp, source.hp + damage * this.effects.lifesteal);
     }
