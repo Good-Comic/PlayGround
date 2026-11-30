@@ -846,3 +846,17 @@ for (const [locale, values] of Object.entries({
  en:['Guard hit −{damage}HP · {name}','Guard kill · {name}'],
  ja:['護衛が命中 −{damage}HP · {name}','護衛が撃破 · {name}'],
 })) { STRINGS[locale]['readback.guardHit'] = values[0]; STRINGS[locale]['readback.guardKill'] = values[1]; }
+
+for (const [locale, values] of Object.entries({
+ 'zh-Hant':['還缺 {resources}','佇列 {count}/5','接續：{units}','全列至少 {seconds} 秒','Shift＋點擊／數字快捷鍵：最多排入5名','目前規則不允許訓練此單位'],
+ 'zh-Hans':['还缺 {resources}','队列 {count}/5','接续：{units}','全列至少 {seconds} 秒','Shift＋点击／数字快捷键：最多排入5名','当前规则不允许训练此单位'],
+ en:['Needs {resources}','Queue {count}/5','Next: {units}','Whole queue: at least {seconds}s','Shift+click / number shortcut: queue up to 5','Current rules prevent training this unit'],
+ ja:['不足：{resources}','待機列 {count}/5','次：{units}','全体で最低 {seconds} 秒','Shift＋クリック／数字キー：最大5体を予約','現在のルールでは訓練できません'],
+})) ['missing','capacity','next','total','batch','restricted'].forEach((key,i)=>STRINGS[locale]['trainingFlow.'+key]=values[i]);
+
+for (const [locale, values] of Object.entries({
+ 'zh-Hant':['{kind}人口（含佇列）{used}/{cap}，無法再排入','經濟','軍事'],
+ 'zh-Hans':['{kind}人口（含队列）{used}/{cap}，无法再排入','经济','军事'],
+ en:['{kind} population including queues: {used}/{cap}; cannot add another','Economy','Military'],
+ ja:['{kind}人口（待機列含む）{used}/{cap}：追加できません','経済','軍事'],
+})) ['population','economy','military'].forEach((key,i)=>STRINGS[locale]['trainingFlow.'+key]=values[i]);

@@ -163,7 +163,7 @@ ui = new UI(game, {
   pause: togglePauseGame,
   resume: resumeGame,
   idle: () => game.selectIdleVillager(),
-  command: id => game.command(id),
+  command: (id, options) => game.command(id, options),
   minimap: (x, y) => game.focusAt(x, y),
   toggleSound: () => {
     sound.init();
@@ -262,10 +262,14 @@ window.addEventListener('keydown', e => {
     ui.setSound(sound.enabled);
     return;
   }
-  if (/^[1-6]$/.test(e.key)) {
+  const commandKey = e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey && /^Digit[1-6]$/.test(e.code) && game.selection.length===1 && game.selection[0].w ? e.code.slice(5) : e.key;
+  if (/^[1-6]$/.test(commandKey)) {
     const commands = ui.getCommands(game);
-    const cmd = commands[Number(e.key) - 1];
-    if (cmd) game.command(cmd.id);
+    const cmd = commands[Number(commandKey) - 1];
+    const batch=!!e.shiftKey&&cmd?.id.startsWith('train:')&&cmd.id!=='train:page';
+    if (commandKey!==e.key&&!batch) return;
+    if (batch&&e.repeat) return;
+    if (cmd) { e.preventDefault(); game.command(cmd.id,{batch}); }
   }
 });
 

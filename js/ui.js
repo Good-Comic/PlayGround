@@ -1,3 +1,4 @@
+import { trainingHelp, manualTrainingState, trainingQueueText } from './training-feedback.js';
 import { BUILDING_TYPES, UNIT_TYPES, BUILD_OPTIONS, BOONS, MAX_BOONS, WAVES, CIVILIZATIONS, BIOMES, PLAYER_COLORS, ENEMY_COLORS } from './data.js';
 import { difficultyId, DIFFICULTIES } from './campaign.js';
 import { formatNumber, formatTime, roman, clamp, createSeedText, formatRepairHp } from './utils.js';
@@ -863,7 +864,7 @@ export class UI {
       b.dataset.command = cmd.id;
       b.title = cmd.tooltip || cmd.label;
       b.innerHTML = `<span class="hotkey">${i + 1}</span>${cmd.tag ? `<span class="cmd-tag">${cmd.tag}</span>` : ''}<svg><use href="#i-${ICON_FOR[cmd.icon] || 'sword'}"/></svg><span class="cmd-label">${cmd.label}</span>${cmd.cost ? `<span class="cmd-cost">${cmd.cost}</span>` : ''}`;
-      b.addEventListener('click', () => { this.sound?.click(); if (cmd.id.startsWith('hero:')) game.clearHeroSkillPreview(); this.callbacks.command?.(cmd.id); });
+      b.addEventListener('click', e => { this.sound?.click(); if (cmd.id.startsWith('hero:')) game.clearHeroSkillPreview(); this.callbacks.command?.(cmd.id, {batch: e.shiftKey && cmd.id.startsWith('train:') && cmd.id!=='train:page'}); });
       if (cmd.id === 'hero:mark' || cmd.id === 'hero:aegis') {
         const skill = cmd.id.slice(5);
         b.addEventListener('pointerenter', () => game.previewHeroSkill(skill));
@@ -914,7 +915,7 @@ export class UI {
         return {
           id: `train:${type}`, label: t(`unit.${type}.name`), icon: def.icon,
           cost: shortCost(game.unitCost(type, b.type === 'market')), hotkey: def.hotkey,
-          tooltip: t('command.trainTooltip', { unit: t(`unit.${type}.name`), cost: shortCost(game.unitCost(type, b.type === 'market')), time: def.trainTime })+(game.trainingRestriction(type)==='age'?' · '+t('training.ageRequired',{age:t(`age.${def.minAge}`)}):''),
+          tooltip: trainingHelp(game, b, type),
         };
       }));
       return commands;
@@ -976,7 +977,10 @@ export class UI {
         const building = game.selection.length === 1 ? game.selection[0] : null;
         if(id==='train:page')continue;
         cost = game.unitCost(id.slice(6), building?.type === 'market');
-        b.disabled=!!game.trainingRestriction(id.slice(6));
+        const state=manualTrainingState(game,building,id.slice(6));
+        b.disabled=!state||!!state.restriction;
+        b.title=trainingHelp(game,building,id.slice(6));
+        b.dataset.trainingStatus=state?.status||'unavailable';
       }
       else if (id.startsWith('build:') && id !== 'build:page') cost = game.buildingCost(id.slice(6));
       else if (id === 'age:advance') cost = game.ageCost();
@@ -1002,7 +1006,7 @@ export class UI {
       return;
     }
     this.trainingShownFor = one;
-    this.el.selectionSub.textContent = first.remaining<=0 ? t('rally.spawnBlocked') : t('selection.trainingProgress', { unit: t(`unit.${first.type}.name`), seconds: Math.ceil(first.remaining) });
+    this.el.selectionSub.textContent = trainingQueueText(game,one);
   }
 
   drawPortrait(entity, selection) {

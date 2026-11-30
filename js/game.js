@@ -1,3 +1,4 @@
+import { trainingDuration, trainingShortage, trainingPopulation } from './training-feedback.js';
 import { validGuardOrder, suspendGuard, resumeGuard } from './guard-return.js';
 import { updateWorkshop } from './workshop-expedition.js';
 import { updateRescue } from './expeditions.js';
@@ -1077,7 +1078,6 @@ export class Game {
           this.resources.gold += gain;
           this.stats.gathered += gain;
         }
-        continue;
       }
       if (b.type === 'shrine' && b.team === 'player') {
         const radius = b.typeDef.healRadius || 5;
@@ -1086,7 +1086,6 @@ export class Game {
           if (!u.alive || u.team !== 'player' || u.hp >= u.maxHp) continue;
           if (dist(u.x, u.y, b.x + b.w / 2, b.y + b.h / 2) <= radius) u.hp = Math.min(u.maxHp, u.hp + rate);
         }
-        continue;
       }
       const shoots = b.type === 'core' || b.type === 'tower' || (b.type === 'house' && this.effects.houseArrows);
       if (shoots) {
@@ -3024,7 +3023,7 @@ export class Game {
     this.updatePlacementValidity();
   }
 
-  command(id) {
+  command(id, options = {}) {
     if (this.phase === 'victory' || this.phase === 'defeat') return;
     if(id.startsWith('order:')) {const mode=id.slice(6);if(['attackMove','guard','patrol'].includes(mode)&&this.selection.some(u=>u.alive&&u.team==='player'&&!u.w&&u.type!=='villager')) {this.orderMode=mode;this.hooks.selectionChanged?.();}return;}
     if(id==='stop'||id==='hold'||id.startsWith('stance:')){this.orderMode=null;for(const u of this.selection){u.tacticalOrder=null;u.suspendedGuard=null;}this.hooks.selectionChanged?.();}
@@ -3039,8 +3038,16 @@ export class Game {
     if (id.startsWith('build:')) { this.beginPlacement(id.slice(6)); return; }
     if (id.startsWith('train:')) {
       const b = this.selection[0];
-      if (b?.w && b.team === 'player') this.trainUnit(b, id.slice(6));
-      return;
+      if (!b?.w || b.team !== 'player') return;
+      let queued = 0;
+      for (let i=0; i<(options?.batch ? 5 : 1); i++) {
+        if (queued && b.queue.length>=5) break;
+        const before=b.queue.length;
+        this.trainUnit(b,id.slice(6));
+        if (b.queue.length===before) break;
+        queued++;
+      }
+      return queued;
     }
     if(id==='rally:clear'){for(const b of this.selection)if(this.canSetRally(b))b.rally=null;this.hooks.selectionChanged?.();return;}
     if (id === 'age:advance') { this.advanceAge(); return; }
@@ -3251,7 +3258,7 @@ export class Game {
   }
 
   trainUnit(building, type, silent = false) {
-    if (!building?.alive || building.team!=='player' || building.construction < 1) return;
+    if (!building?.alive || building.team!=='player' || !this.buildings.includes(building) || building.construction < 1) return;
     if (!this.trainableFor(building).includes(type)) return;
     const def = UNIT_TYPES[type];
     if(this.trainingRestriction(type)){if(!silent)this.toast(t('training.ageRequired',{age:t(`age.${def.minAge||2}`)}),'bad',2200);return;}
@@ -3262,11 +3269,11 @@ export class Game {
     }
     const cost = this.unitCost(type, building.type === 'market');
     if (!this.hasPopulationRoom(type)) {
-      if (!silent) { this.sound?.error(); this.toast(t('toast.popLimit'), 'bad', 2400); }
+      if (!silent) { this.sound?.error(); this.toast(trainingPopulation(this,type), 'bad', 2400); }
       return;
     }
     if (!this.canAfford(cost)) {
-      if (!silent) { this.sound?.error(); this.toast(t('toast.notEnough', { name: t(`unit.${type}.name`) }), 'bad', 2000); }
+      if (!silent) { this.sound?.error(); this.toast(t(`unit.${type}.name`)+' · '+trainingShortage(this,cost), 'bad', 2400); }
       return;
     }
     if (building.queue.length >= 5) {
@@ -3274,7 +3281,7 @@ export class Game {
       return;
     }
     this.pay(cost);
-    const time = def.trainTime / (this.effects.trainSpeedMul * (type === 'recruiter' ? this.effects.recruiterTrainMul : 1));
+    const time = trainingDuration(this, type);
     building.queue.push({ type, total: time, remaining: time, manual:!silent });
     if(!silent)building.manualProductionUntil=this.time+13;
     if (!silent) this.sound?.train();
