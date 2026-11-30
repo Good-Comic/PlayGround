@@ -45,3 +45,5 @@ Task GUARD-CONTACT-29-4C82E7A1；agent guard-contact-29-4c82e7a1；execution gua
 id29的「24秒尚未命中」不再作永久失效故障待辦；本證據不足以批准改變分配優先級，若要求指定單位必定優先參戰，須先有正式規格。
 NEXT_AUTHORIZED_TASK：從自然存檔挑選真正保留壅塞失敗且未恢復的部隊，驗證原生分兵／重部署能否改變戰況；若發現缺陷再實作。不要無新假設再重跑id29或三個CPU快取候選。
 STOP_REASON：AGENT_EARLY_STOP，結束本案例觀察及撤回候選後保存，仍有其他合法待辦。EXECUTION_DURATION：UNKNOWN（完整回合起始未封存）。CHECKPOINT_SHA：9618d6594d120a34ecbfe2ee05ab3be5db24bdc0。AUTO_RESUME_AVAILABLE：UNVERIFIED；QUOTA_PERCENT_UNKNOWN。
+
+已核實遠端診斷提交1d335cc9b6b30e61d4b17107236011f9bbe39bed。Ownership已釋放v441，收據5d30877fc5cb0d3ab6a6d86b6ca98a32a6330abb。
