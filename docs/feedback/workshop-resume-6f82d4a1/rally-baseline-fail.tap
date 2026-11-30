@@ -1,0 +1,35 @@
+✔ B1-RALLY-01 only complete allied production buildings accept finite legal rally (34.862321ms)
+✔ trained soldier uses rally; old villagers retain automatic wood order without rally (22.143742ms)
+✔ trained unit exits on the rally-facing side instead of first walking away (12.660275ms)
+✔ villager resource rally gathers; depleted resource falls back to move; clear preserves legacy behavior (18.315795ms)
+✔ full spawn region keeps paid queue item and training statistics until spawn succeeds (4.723019ms)
+✔ rally survives real Game snapshot/restore and older saves without a rally remain valid (29.476356ms)
+✔ unreachable rally is reported without crossing water or dropping orders silently (46.763813ms)
+✖ rally clear does not consume a training shortcut or hide an existing market entry (24.6701ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 210.401867
+
+✖ failing tests:
+
+test at tests/rally.test.mjs:12:1
+✖ rally clear does not consume a training shortcut or hide an existing market entry (24.6701ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(after.every(c=>c.startsWith('train:')))
+  
+      at TestContext.<anonymous> (file:///workspace/riftwatch-vector-native-b-5d82a1c7/worktree/tests/rally.test.mjs:12:451)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
