@@ -804,7 +804,7 @@ export class UI {
       if (def.attack) stats += `<span><b>${Math.round(def.attack * (e.team === 'player' && e.type === 'tower' ? game.effects.towerDamageMul : 1))}</b> ${t('selection.atk')}</span>`;
       if (e.queue?.length) stats += `<span><b>${t('selection.training')}</b> ${t(`unit.${e.queue[0].type}.name`)} (${Math.ceil(e.queue[0].remaining)}s)</span>`;
       el.selectionStats.innerHTML = stats;
-      el.panelHint.textContent = e.construction < 1 ? t('selection.hintResumeBuild') : game.canSetRally(e) ? t('rally.hint') : def.dropoff ? t('selection.hintDropoff') : def.pop ? t('selection.hintPop') : e.type === 'core' ? t('selection.hintTownCenter') : t('selection.hintBuilding');
+      el.panelHint.textContent = e.team === 'player' && e.construction < 1 ? t('selection.hintResumeBuild') : game.canSetRally(e) ? t('rally.hint') : def.dropoff ? t('selection.hintDropoff') : def.pop ? t('selection.hintPop') : e.type === 'core' ? t('selection.hintTownCenter') : t('selection.hintBuilding');
       if(game.canSetRally(e)&&e.rally){const clear=document.createElement('button');clear.type='button';clear.className='rally-clear';clear.dataset.command='rally:clear';clear.textContent=t('rally.clear');clear.addEventListener('click',()=>this.callbacks.command?.('rally:clear'));const hint=document.createElement('span');hint.className='rally-hint-text';hint.textContent=t('rally.hint');el.panelHint.classList.add('has-rally');el.panelHint.replaceChildren(hint,clear);}
       this.drawPortrait(e);
     } else {
