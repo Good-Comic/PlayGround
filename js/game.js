@@ -1691,6 +1691,17 @@ export class Game {
     }
   }
 
+  orderBuild(u, building) {
+    if (!u?.alive || u.team !== 'player' || u.type !== 'villager' || !this.units.includes(u)
+      || !building?.alive || building.team !== 'player' || !building.w || building.construction >= 1 || !this.buildings.includes(building)) return false;
+    u.tacticalOrder = null; u._nav = null; u._progress = null; u._goalProgress = null;
+    u._yieldTo = null; u._trafficPriority = u.id; u.orderFailure = null;
+    u.manualEconomy = true; u.manualAttack = false; u.hold = false;
+    u.state = 'build'; u.buildTarget = building; u.target = null; u.gatherTarget = null;
+    u.targetPos = { x: building.x + building.w / 2, y: building.y + building.h / 2 };
+    return true;
+  }
+
   updateBuild(u, dt) {
     const b = u.buildTarget;
     if (!b || !b.alive || b.construction >= 1) {
@@ -2978,6 +2989,10 @@ export class Game {
 
   placeCurrent() {
     if (!this.placement) return false;
+    const builders = this.selection.filter(e => e.alive && e.team === 'player' && e.type === 'villager' && this.units.includes(e));
+    if (!builders.length) {
+      this.sound?.error(); this.toast(t('toast.selectVillager'), 'bad', 2200); return false;
+    }
     this.updatePlacementValidity();
     if (!this.placement.valid) {
       this.sound?.error();
@@ -2988,14 +3003,7 @@ export class Game {
     const def = BUILDING_TYPES[type];
     this.pay(this.buildingCost(type));
     const b = this.addBuilding(type, this.placement.x, this.placement.y, false);
-    const builders = this.selection.filter(e => e.alive && e.team === 'player' && e.type === 'villager');
-    for (const v of builders) {
-      v.buildTarget = b;
-      v.manualEconomy = true; v.state = 'build';
-      v.target = null;
-      v.gatherTarget = null;
-      v.targetPos = { x: b.x + b.w / 2, y: b.y + b.h / 2 };
-    }
+    for (const v of builders) this.orderBuild(v, b);
     this.placement = null;
     this.hooks.placement?.(null);
     this.sound?.command();
@@ -3413,6 +3421,15 @@ export class Game {
         if (gathered) {
           this.sound?.command();
           this.addCommandMarker(hit.x, hit.y, false);
+          return;
+        }
+      }
+      if (hit.w && hit.team === 'player' && hit.construction < 1) {
+        let assigned = 0;
+        for (const u of units) if (this.orderBuild(u, hit)) assigned++;
+        if (assigned) {
+          this.sound?.command();
+          this.addCommandMarker(hit.x + hit.w / 2, hit.y + hit.h / 2, false);
           return;
         }
       }

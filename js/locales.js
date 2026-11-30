@@ -825,3 +825,10 @@ for (const [locale, values] of Object.entries({
   en: ['Unit cost covered; post-payment reserve short by {resources}', '{resource}: total shortfall {total} (unit cost {fee} / reserve {reserve}; post-payment floor {floor})', 'Global / age reserve {global}, this building {producer}; uses the larger value'],
   ja: ['兵費は充足、支払い後の備蓄不足：{resources}', '{resource}：不足合計{total}（兵費{fee}／備蓄{reserve}；支払い後の下限{floor}）', '全体／時代の備蓄{global}、この建物{producer}の大きい方を使用'],
 })) ['reserveMissing', 'gapDetail', 'floorSource'].forEach((key, i) => STRINGS[locale]['production.' + key] = values[i]);
+
+for (const [locale, value] of Object.entries({
+  'zh-Hant': '選擇村民，右鍵此建物可接續施工。',
+  'zh-Hans': '选择村民，右键此建筑可继续施工。',
+  en: 'Select workers and right-click this building to resume construction.',
+  ja: '村人を選び、この建物を右クリックすると建設を再開します。',
+})) STRINGS[locale]['selection.hintResumeBuild'] = value;
