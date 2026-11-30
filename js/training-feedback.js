@@ -13,7 +13,11 @@ export function manualTrainingState(game, building, type) {
   return { cost, gaps, seconds: trainingDuration(game,type), restriction, population, full, queued: building.queue.length,
     status: restriction || (!population ? 'population' : Object.keys(gaps).length ? 'resources' : full ? 'queue' : 'ready') };
 }
-export const trainingNumber = n => n > 0 && n < .01 ? '<0.01' : String(Number(n.toFixed(2)));
+export const trainingNumber = n => {
+  if (n > 0 && n < .01) return '<0.01';
+  const rounded=Number(n.toFixed(2));
+  return (rounded===n?'':'≈')+String(rounded);
+};
 export function trainingShortage(game, cost) {
   const resources = Object.entries(cost).filter(([r,n])=>(game.resources[r]||0)<n).map(([r,n])=>t('resourceType.'+r)+' '+trainingNumber(n-(game.resources[r]||0))).join(' · ');
   return t('trainingFlow.missing',{resources});
