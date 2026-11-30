@@ -1,0 +1,5 @@
+const fs=require('fs'),path=require('path'),assert=require('assert/strict'),root=path.resolve(__dirname,'../../../docs/feedback/siege-coop-2d71a9c4');
+const read=n=>JSON.parse(fs.readFileSync(path.join(root,n+'/REPORT.json')));for(const n of ['browser','priority-observed','extension-final','south']){const r=read(n);assert.equal(r.pass,true);assert.equal(r.errors.length,0);assert.equal(r.source,'b09ccc4f519d098861fb122c702d5cfe754d78cd');}
+const b=read('browser').rows;assert(b.every(r=>r.end.targetAlive===false));assert(b[1].end.killedAt<b[0].end.killedAt);assert(b[1].end.coreHP<b[0].end.coreHP);assert(b[2].end.coreHP<b[1].end.coreHP);
+const p=read('priority-observed').rows;assert(p.every(r=>r.end.targetAlive));assert.equal(p[1].end.hits.filter(h=>h.target===135&&h.source===131).reduce((n,h)=>n+h.effective,0),126);
+const e=read('extension-final').rows;assert(e.every(r=>r.end.phase==='defeat'));assert.equal(e[1].end.targetAlive,false);assert(e[1].end.killedAt<e[1].end.time);assert(e[0].end.targetAlive&&e[2].end.targetAlive);console.log('PASS：原生命中／指定目標擊破與整體守城失敗已分開驗證');
