@@ -780,6 +780,7 @@ export class Game {
   orderGather(u, node) {
     if (!u || !node || !node.alive) return;
     u._nav = null; u._progress = null; u._goalProgress=null; u._yieldTo = null; u._trafficPriority=u.id; u.orderFailure=null;
+    u.target = null; u.manualAttack = false;
     if (u.carry > 0 && ((u.carryType && u.carryType !== node.resource) || u.carry >= 10 + this.effects.carryBonus)) {
       u.gatherTarget = node; this.beginReturn(u); return;
     }
