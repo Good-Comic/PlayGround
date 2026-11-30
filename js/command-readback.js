@@ -48,6 +48,7 @@ export function commandReadback(g, { carrier = null } = {}) {
     key ||= kind;
     const group = groups.get(key) || { key, kind, name, count: 0 };
     if (kind === 'focus') {
+      group.returningGuard = (group.returningGuard || 0) + Number(!!u.suspendedGuard);
       group.inRange = (group.inRange || 0) + Number(inRange);
       group.outOfRange = (group.outOfRange || 0) + Number(!inRange);
       group.friendBlocked = (group.friendBlocked || 0) + Number(friendBlocked);
@@ -74,7 +75,7 @@ export function selectOutOfRangeActors(g, candidates=outOfRangeActors(g), world=
 
 export const readbackGroupText = group => {
   const order = t('readback.' + group.kind, { count: group.count, name: group.name });
-  return group.kind === 'focus' ? `${order} · ${t('readback.range', { inside: group.inRange, outside: group.outOfRange })}${group.friendBlocked ? ' · '+t('readback.friendBlocked',{count:group.friendBlocked}) : ''}${group.friendYielding ? ' · '+t('readback.friendYielding',{count:group.friendYielding}) : ''}` : order;
+  return group.kind === 'focus' ? `${order} · ${t('readback.range', { inside: group.inRange, outside: group.outOfRange })}${group.returningGuard ? ' · '+t('readback.returnGuard',{count:group.returningGuard}) : ''}${group.friendBlocked ? ' · '+t('readback.friendBlocked',{count:group.friendBlocked}) : ''}${group.friendYielding ? ' · '+t('readback.friendYielding',{count:group.friendYielding}) : ''}` : order;
 };
 
 // 前景提示只對到目前已選戰士的人工目標。死亡／失去視野／改令時逐幀剔除。

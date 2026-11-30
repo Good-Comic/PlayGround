@@ -832,3 +832,10 @@ for (const [locale, value] of Object.entries({
   en: 'Select workers and right-click this building to resume construction.',
   ja: '村人を選び、この建物を右クリックすると建設を再開します。',
 })) STRINGS[locale]['selection.hintResumeBuild'] = value;
+
+for (const [locale, text] of Object.entries({
+ 'zh-Hant':'{count} 名集火後恢復護衛',
+ 'zh-Hans':'{count} 名集火后恢复护卫',
+ en:'{count} will resume guarding after focus fire',
+ ja:'{count} 人は集中攻撃後に護衛を再開',
+})) STRINGS[locale]['readback.returnGuard'] = text;

@@ -1,3 +1,4 @@
+import { validGuardOrder, suspendGuard, resumeGuard } from './guard-return.js';
 import { updateWorkshop } from './workshop-expedition.js';
 import { updateRescue } from './expeditions.js';
 import { scoredTarget } from './targeting.js';
@@ -320,6 +321,7 @@ export class Game {
       })),
       units: this.units.map(unit => ({
         ...pick(unit, unitKeys),
+        suspendedGuard: unit.suspendedGuard ? JSON.parse(JSON.stringify(unit.suspendedGuard)) : null,
         tacticalOrder: unit.tacticalOrder ? JSON.parse(JSON.stringify(unit.tacticalOrder)) : null,
         target: ref(unit.target),
         gatherTarget: ref(unit.gatherTarget),
@@ -492,6 +494,7 @@ export class Game {
       const order=saved.tacticalOrder;
       const point=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=0&&p.y>=0&&p.x<this.world.size&&p.y<this.world.size;
       unit.tacticalOrder = order&&['attackMove','guard','patrol'].includes(order.type)&&point(order.destination)&&point(order.origin)&&[0,1].includes(order.leg)&&(order.type!=='guard'||Number.isSafeInteger(order.protectedId)) ? JSON.parse(JSON.stringify(order)) : null;
+      unit.suspendedGuard = saved.manualAttack && validGuardOrder(saved.suspendedGuard, this.world.size) ? JSON.parse(JSON.stringify(saved.suspendedGuard)) : null;
       unit.typeDef = UNIT_TYPES[saved.type];
       unit._blockCd = Number.isFinite(saved._blockCd) && saved._blockCd >= 0 ? saved._blockCd : 0;
       unit._stunCd = Number.isFinite(saved._stunCd) && saved._stunCd >= 0 ? saved._stunCd : 0;
@@ -1461,6 +1464,7 @@ export class Game {
   }
 
   updatePlayerUnit(u, dt) {
+    if (u.suspendedGuard && (!u.manualAttack || !u.target?.alive || u.target.team !== 'enemy' || (!this.units.includes(u.target) && !this.buildings.includes(u.target)) || !this.isVisible(u.target))) resumeGuard(this, u);
     if(u.target?.alive&&u.target.team==='enemy'&&!this.isVisible(u.target)){u.target=null;u.manualAttack=false;u.targetPos=u.stance==='defensive'&&u.guardOrigin?{...u.guardOrigin}:null;u.state=u.targetPos?'move':'idle';u._nav=null;return;}
     if (u.tacticalOrder && this.updateTacticalOrder(u,dt)) return;
     if (u.state === 'gather') return this.updateGather(u, dt);
@@ -1524,6 +1528,7 @@ export class Game {
       const status = this.stepToward(u, target.x + (target.w ? target.w / 2 : 0), target.y + (target.h ? target.h / 2 : 0), dt, Math.max(.35, range - .1), target.w ? target : null);
       if (status === 'unreachable' || status === 'congested') {
         u.blockedTargets ||= {}; u.blockedTargets[target.id] = this.time+8;
+        if (u.suspendedGuard && resumeGuard(this, u)) return;
         u.orderFailure = status; u.target = null; u.manualAttack = false; u._nav = null;
         u.state = u.hold ? 'hold' : 'idle';
         const replacement=this.acquireTarget(u);
@@ -1694,7 +1699,7 @@ export class Game {
   orderBuild(u, building) {
     if (!u?.alive || u.team !== 'player' || u.type !== 'villager' || !this.units.includes(u)
       || !building?.alive || building.team !== 'player' || !building.w || building.construction >= 1 || !this.buildings.includes(building)) return false;
-    u.tacticalOrder = null; u._nav = null; u._progress = null; u._goalProgress = null;
+    u.suspendedGuard = null; u.tacticalOrder = null; u._nav = null; u._progress = null; u._goalProgress = null;
     u._yieldTo = null; u._trafficPriority = u.id; u.orderFailure = null;
     u.manualEconomy = true; u.manualAttack = false; u.hold = false;
     u.state = 'build'; u.buildTarget = building; u.target = null; u.gatherTarget = null;
@@ -3022,7 +3027,7 @@ export class Game {
   command(id) {
     if (this.phase === 'victory' || this.phase === 'defeat') return;
     if(id.startsWith('order:')) {const mode=id.slice(6);if(['attackMove','guard','patrol'].includes(mode)&&this.selection.some(u=>u.alive&&u.team==='player'&&!u.w&&u.type!=='villager')) {this.orderMode=mode;this.hooks.selectionChanged?.();}return;}
-    if(id==='stop'||id==='hold'||id.startsWith('stance:')){this.orderMode=null;for(const u of this.selection)u.tacticalOrder=null;this.hooks.selectionChanged?.();}
+    if(id==='stop'||id==='hold'||id.startsWith('stance:')){this.orderMode=null;for(const u of this.selection){u.tacticalOrder=null;u.suspendedGuard=null;}this.hooks.selectionChanged?.();}
     if(id==='train:page'){const b=this.selection[0];if(b?.w&&b.alive&&b.team==='player')b.trainingPage=((b.trainingPage||0)+1)%Math.max(1,Math.ceil(this.trainableFor(b).length/(b.type==='core'&&this.ageLevel<3?3:4)));this.hooks.selectionChanged?.();return;}
     if (id === 'build:page') {
       const pages = Math.max(1, Math.ceil(BUILD_OPTIONS.length / 4));
@@ -3221,6 +3226,7 @@ export class Game {
     }
     this.heroControl = !this.heroControl;
     if (this.heroControl) {
+      this.hero.suspendedGuard = null;
       this.setSelection([this.hero]);
       this.focusAt(this.hero.x, this.hero.y);
       this.toast(t('toast.heroControl'), 'good', 4200);
@@ -3396,6 +3402,7 @@ export class Game {
           if (u.typeDef?.noAttack || (u.type === 'villager' && this.civ?.id !== 'SPA')) continue;
           assigned++;
           if (u.hero) this.heroControl = false;
+          suspendGuard(this, u);
           u.tacticalOrder = null;
           if (u.type === 'villager') { u.gatherTarget = null; u.buildTarget = null; }
           u.state = 'attack'; u.target = hit; u.targetPos = null; u.retargetTimer = 1.1; u.manualAttack = true; u.blockedTargets = {}; u.orderFailure = null; u._progress=null; u._goalProgress=null; u._nav=null; u._yieldTo=null; u._trafficPriority=u.id;
@@ -3464,7 +3471,7 @@ export class Game {
   }
 
   commandMove(units, x, y) {
-    for(const u of units)u.tacticalOrder=null;
+    for(const u of units){u.tacticalOrder=null;u.suspendedGuard=null;}
     const count = units.length;
     const cols = Math.ceil(Math.sqrt(count));
     const spacing = 0.8;
