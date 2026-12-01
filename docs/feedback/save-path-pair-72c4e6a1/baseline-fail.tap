@@ -1,0 +1,65 @@
+✔ 舊v1存檔仍可讀取，原生採集／作戰照常更新 (318.965832ms)
+✖ 自然世界累積路線後存讀，1800幀位置／目標／HP／RNG完全配對 (180.512834ms)
+✔ 快照路線與還原資料互不共用可變陣列 (0.799823ms)
+✔ 畸形／非有限／過量路徑安全忽略，不能帶入無效避讓參照 (0.403354ms)
+✖ 排隊順序保留且移除不存在／重複ID (37.710856ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 3
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 555.386193
+
+✖ failing tests:
+
+test at tests/movement-save-baseline.test.mjs:5:1
+✖ 自然世界累積路線後存讀，1800幀位置／目標／HP／RNG完全配對 (180.512834ms)
+  AssertionError [ERR_ASSERTION]: 0 112 x
+  + actual - expected
+  
+  + 21.421627471277386
+  - 21.42166170237102
+           ^
+  
+      at TestContext.<anonymous> (file:///workspace/riftwatch-vector-native-b-5d82a1c7/worktree/tests/movement-save-baseline.test.mjs:5:453)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 21.421627471277386,
+    expected: 21.42166170237102,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/movement-save-baseline.test.mjs:8:1
+✖ 排隊順序保留且移除不存在／重複ID (37.710856ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   10,
+  -   7
+  - ]
+  
+      at TestContext.<anonymous> (file:///workspace/riftwatch-vector-native-b-5d82a1c7/worktree/tests/movement-save-baseline.test.mjs:8:185)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [Array],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

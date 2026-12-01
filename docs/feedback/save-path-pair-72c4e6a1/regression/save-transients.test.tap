@@ -1,0 +1,27 @@
+✔ save mid-flight and during boss telegraph preserves remaining damage, timers and entity references (47.992302ms)
+✔ resolved zones do not damage twice and legacy saves remain loadable (25.025717ms)
+✔ SaveLoad preserves full stun and partial slow strength until their original expiry (34.14243ms)
+✖ native pause and card-choice overlays do not expire absolute-time combat statuses (8.582818ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 132.364654
+
+✖ failing tests:
+
+test at tests/save-transients.test.mjs:9:1
+✖ native pause and card-choice overlays do not expire absolute-time combat statuses (8.582818ms)
+  ReferenceError: window is not defined
+      at Game.updateCamera (file:///workspace/riftwatch-vector-native-b-5d82a1c7/worktree/js/game.js:1022:33)
+      at Game.update (file:///workspace/riftwatch-vector-native-b-5d82a1c7/worktree/js/game.js:958:10)
+      at TestContext.<anonymous> (file:///workspace/riftwatch-vector-native-b-5d82a1c7/worktree/tests/save-transients.test.mjs:9:330)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)

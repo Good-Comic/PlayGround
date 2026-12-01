@@ -1,0 +1,38 @@
+✔ 舊v1存檔仍可讀取，原生採集／作戰照常更新 (361.122885ms)
+✖ 自然世界累積路線後存讀，180幀位置／目標／HP／RNG完全配對 (172.67894ms)
+✔ 快照路線與還原資料互不共用可變陣列 (0.419698ms)
+✔ 畸形／非有限／過量路徑安全忽略，不能帶入無效避讓參照 (0.599784ms)
+✔ 排隊順序保留且移除不存在／重複ID (46.639721ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 607.821006
+
+✖ failing tests:
+
+test at tests/movement-save.test.mjs:5:1
+✖ 自然世界累積路線後存讀，180幀位置／目標／HP／RNG完全配對 (172.67894ms)
+  AssertionError [ERR_ASSERTION]: rng 0
+  + actual - expected
+  
+  + 3718562882
+  - -576404414
+  
+      at TestContext.<anonymous> (file:///workspace/riftwatch-vector-native-b-5d82a1c7/worktree/tests/movement-save.test.mjs:5:269)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 3718562882,
+    expected: -576404414,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
