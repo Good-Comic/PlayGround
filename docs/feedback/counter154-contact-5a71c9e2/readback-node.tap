@@ -1,0 +1,37 @@
+✔ 目前受友軍持續阻擋才計數，讀回不改模擬或RNG (60.648918ms)
+✔ 歷史失敗、短暫接觸、敵軍、陣亡與舊實體不誤報友軍受阻 (117.626163ms)
+✔ 恢復移動、進入射程與失去視野都移除受阻提示 (8.106023ms)
+✔ 四語有受阻摘要，未受阻不新增文字 (7.816524ms)
+✖ 同型友軍阻擋顯示名稱且重複掃掠不重複列名，混合兵種維持簡潔摘要 (32.063778ms)
+✔ 死者、舊物件、敵軍及恢復移動後不洩漏阻擋名稱 (49.65526ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3581.755908
+
+✖ failing tests:
+
+test at tests/readback-contact.test.mjs:11:1
+✖ 同型友軍阻擋顯示名稱且重複掃掠不重複列名，混合兵種維持簡潔摘要 (32.063778ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(readbackGroupText(r).includes('民兵'))
+  
+      at TestContext.<anonymous> (file:///workspace/riftwatch-vector-native-b-5d82a1c7/worktree/tests/readback-contact.test.mjs:11:191)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

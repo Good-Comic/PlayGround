@@ -1,0 +1,41 @@
+✔ 目前受友軍持續阻擋才計數，讀回不改模擬或RNG (79.464982ms)
+✔ 歷史失敗、短暫接觸、敵軍、陣亡與舊實體不誤報友軍受阻 (123.870345ms)
+✔ 恢復移動、進入射程與失去視野都移除受阻提示 (13.924298ms)
+✔ 四語有受阻摘要，未受阻不新增文字 (25.750662ms)
+✖ 同型友軍阻擋顯示名稱且重複掃掠不重複列名，混合兵種維持簡潔摘要 (24.520109ms)
+✔ 死者、舊物件、敵軍及恢復移動後不洩漏阻擋名稱 (61.229555ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3634.48959
+
+✖ failing tests:
+
+test at tests/contact-baseline.test.mjs:11:1
+✖ 同型友軍阻擋顯示名稱且重複掃掠不重複列名，混合兵種維持簡潔摘要 (24.520109ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + undefined
+  - [
+  -   'militia'
+  - ]
+  
+      at TestContext.<anonymous> (file:///workspace/riftwatch-vector-native-b-5d82a1c7/worktree/tests/contact-baseline.test.mjs:11:149)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [Array],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
