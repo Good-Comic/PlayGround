@@ -31,3 +31,5 @@ SCHEDULED_RESUME_EXECUTED。從v457釋放的合法繼承鏈b8c245d9be8f09a1ff570
 Task SAVE-PATH-PAIR-72C4E6A1；agent save-path-pair-72c4e6a1；execution save-path-pair-20261201-72c4e6a1；branch codex/riftwatch-save-path-pair-72c4e6a1。Ownership認領v458，收據5e1fa5402ab9f3f3d009de68fb707694edc45b2f。Strategy仍e77e0a3afe7415bdadb6d5f3ac6c92ebf31d308d。未接管其他Owner／Feed、改main／Pages／RC／受保護Issue／公開部署。
 
 下一步：使用已保存新movement存檔，以同一批後續人工轉火輸入配對追蹤第三台154到射程的路線與友軍阻擋；不再混用「無後續輸入」與「有478秒轉火」的敗北時間。只對新可重現程式錯誤修正，未批准政策仍標SPEC_DECISION_REQUIRED。
+
+交付遠端已核實054c490b7fd3affa83f9e818966d72b5cf54131d；Ownership v459 RELEASED，收據e1d613627a67473bb8f46dd05fadbd47f5ff0fd6。最後提交僅保存本任務收據，不改應用與原始證據。
