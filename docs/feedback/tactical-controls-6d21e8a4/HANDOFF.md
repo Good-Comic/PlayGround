@@ -39,7 +39,7 @@ Node22項既有引擎定向回歸PASS：native-save-pause2、rally-command12、r
 - hotkeys最初假設第一個指令必是訓練，卻遇到其他指令，unitCost收到不存在的兵種而TypeError；改依實際訓練槽使用實體Digit，未修改遊戲排版求PASS。
 - hotkeys-final使用超過16字元的種子，卻以未截斷字串算expected，導致斷言FAIL；原輸入有正式maxlength=16，hotkeys-tail按實際可見文字「tactical-control」驗證，沒有放寬遊戲限制。
 
-上述原報告／FAIL皆保留，不補造遺失資料。四張關鍵PNG提交Git；其他圖仍在工作區，LOCAL-MEDIA列SHA，不假冒公開下載。無新影片。
+上述原報告／FAIL皆保留，不補造遺失資料。四張前後對照PNG提交Git，另補一張轉場後清晰畫面；其他圖仍在工作區，LOCAL-MEDIA列SHA，不假冒公開下載。無新影片。
 
 本輪只改鍵盤事件，不改大型單位更新／渲染，未重跑100／200性能；先前回讀配置成本、P95尖峰、Windows GPU與長期性能限制保持。舊受困村民、NG+與完整十波未於本輪解決；兩個戰術場次均敗北，不能把局部擊破等同全局減傷。
 
@@ -48,3 +48,7 @@ Node22項既有引擎定向回歸PASS：native-save-pause2、rally-command12、r
 Task TACTICAL-CONTROLS-6D21E8A4；agent tactical-controls-6d21e8a4；execution tactical-controls-20261202-6d21e8a4；branch codex/riftwatch-tactical-controls-6d21e8a4。認領CAS v464，收據792d77721c6e09bfb065d611ae78ba00bb468227；Strategy仍e77e0a3afe7415bdadb6d5f3ac6c92ebf31d308d。未接管其他Owner、Fun Lab／Feed或改main、Pages、RC、受保護Issue、公開版本。
 
 下一項最高價值工作：在原資金與人口規則下，驗證提早增建第二工坊平行補兵，能否在多路衝車壓力前形成足夠反制；不再僅靠同一隊列與移動微調，也不削弱敵軍。停止、耗時範圍及遠端收據見RECOVERY。
+
+補充視覺證據：keyboard-release的Continue截圖包含選單淡出轉場，保留原圖但不當作清晰戰場交付。clean-capture在同一最終構建以原生Enter繼續，確認470.2668秒與menuOpacity=0後另存清晰PNG，未再執行戰鬥。
+
+遠端交付已核實13f1eebc7169b5bb7a73e33e2a263c57ab811957；Ownership v465 RELEASED，收據ca23751fae68da9f3e41ec542c6a06c55b43c855。最後提交保存收據與清晰畫面，不再更動遊戲。
