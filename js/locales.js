@@ -881,3 +881,10 @@ for(const [locale,value] of Object.entries({
  en:'Blocked by allied {name}: {count}',
  ja:'味方の{name}により停止：{count}',
 })) STRINGS[locale]['readback.friendBlockedType']=value;
+
+for(const [locale,value] of Object.entries({
+ 'zh-Hant':'首箭準備中 {count}人',
+ 'zh-Hans':'首箭准备中 {count}人',
+ en:'Preparing first shot: {count}',
+ ja:'初射準備中：{count}',
+})) STRINGS[locale]['readback.preparing']=value;

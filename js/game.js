@@ -216,7 +216,7 @@ export class Game {
     };
     const unitKeys = [
       'id', 'team', 'type', 'x', 'y', 'hp', 'maxHp', 'baseMaxHp', 'pop', 'armor', 'attack',
-      'state', 'carry', 'carryType', 'cooldown', 'attackAnim', 'walkPhase', 'facing', 'visualDirection', 'deathAnim', 'hitFlash',
+      'state', 'carry', 'carryType', 'cooldown', 'archerReadyAt', 'attackAnim', 'walkPhase', 'facing', 'visualDirection', 'deathAnim', 'hitFlash',
       'alive', 'retargetTimer', 'hold', 'idleTimer', 'buildingHint', 'hero', 'shield', 'shieldTime',
       'marked', 'slowUntil', 'slowAmount', 'shots', 'rescueUsed', 'expireIn', 'bossSkillTimer', 'rageStage',
       'summoned', 'markCd', 'aegisCd', 'eventFlags', 'eventSpeedMul', 'eventAttackSpeedMul',
@@ -501,6 +501,7 @@ export class Game {
       unit.suspendedGuard = saved.manualAttack && validGuardOrder(saved.suspendedGuard, this.world.size) ? JSON.parse(JSON.stringify(saved.suspendedGuard)) : null;
       unit.typeDef = UNIT_TYPES[saved.type];
       restoreMovement(unit, saved.movement, this.world.size);
+      if (saved.archerReadyAt !== undefined) unit.archerReadyAt = Number.isFinite(saved.archerReadyAt) && saved.archerReadyAt >= 0 && saved.archerReadyAt <= this.time + Math.max(0, unit.cooldown || 0) + Math.max(0, this.effects.archerFirstShotDelay || 0) + 1e-6 ? saved.archerReadyAt : 0;
       unit._blockCd = Number.isFinite(saved._blockCd) && saved._blockCd >= 0 ? saved._blockCd : 0;
       unit._stunCd = Number.isFinite(saved._stunCd) && saved._stunCd >= 0 ? saved._stunCd : 0;
       unit.selected = false;
@@ -870,6 +871,13 @@ export class Game {
     return Math.max(0.25, cd);
   }
 
+  recordArcherMove(u, dx, dy) {
+    // 正式BRI步弓規則：實際位移後，首箭比原冷卻再多準備0.4秒。
+    const delay = this.effects.archerFirstShotDelay;
+    if (u.team === 'player' && u.typeDef.family === 'R' && delay > 0 && dx * dx + dy * dy > 1e-12)
+      u.archerReadyAt = this.time + Math.max(0, u.cooldown || 0) + delay;
+  }
+
   unitSpeed(u) {
     let s = u.typeDef.speed;
     if (u.team === 'player') {
@@ -1209,7 +1217,7 @@ export class Game {
       const nx = u.x + dx / len * speed * dt;
       const ny = u.y + dy / len * speed * dt;
       const next = this.crowd ? this.crowd.steer(u,{x:nx,y:ny},(a,b)=>this.segmentWalkable(a,b,u),this.time) : {x:nx,y:ny};
-      if(next && this.segmentWalkable(u,next,u)) {u.x=next.x;u.y=next.y;this.crowd?.moved(u);}
+      if(next && this.segmentWalkable(u,next,u)) {this.recordArcherMove(u,next.x-u.x,next.y-u.y);u.x=next.x;u.y=next.y;this.crowd?.moved(u);}
       u.guardOrigin={x:u.x,y:u.y};
       u.walkPhase += speed * dt * 5.3;
       u.facing = dx >= 0 ? 1 : -1;
@@ -1904,7 +1912,7 @@ export class Game {
     u._heading={x:(p.x-u.x)/d,y:(p.y-u.y)/d};
     const next=this.crowd ? this.crowd.steer(u,desired,(a,b)=>segmentClear(walkable,a,b),this.time) : desired;
     if(next && segmentClear(walkable,u,next)) {
-      const faceDx=next.x-u.x,faceDy=next.y-u.y;u.x=next.x;u.y=next.y;u.walkPhase+=step*5.3;u.facing=faceDx>=0?1:-1;u.visualDirection=visualDirectionFromVector(faceDx,faceDy,u.visualDirection);nav.stalled=0;
+      const faceDx=next.x-u.x,faceDy=next.y-u.y;this.recordArcherMove(u,faceDx,faceDy);u.x=next.x;u.y=next.y;u.walkPhase+=step*5.3;u.facing=faceDx>=0?1:-1;u.visualDirection=visualDirectionFromVector(faceDx,faceDy,u.visualDirection);nav.stalled=0;
       this.crowd?.moved(u);
     } else {
       nav.stalled+=dt;
@@ -2027,11 +2035,11 @@ export class Game {
     if (!target || !target.alive || u.typeDef.noAttack) return;
     if (u.slowUntil > this.time && u.slowAmount >= 1) return;
     const def = u.typeDef;
-    const newTarget = u.target !== target;
+    if (u.team === 'player' && u.typeDef.family === 'R' && this.time < (u.archerReadyAt || 0)) return;
     u.combatAt = this.time;
     u.visualDirection = visualDirectionFromVector((target.x + (target.w || 0) / 2) - u.x, (target.y + (target.h || 0) / 2) - u.y, u.visualDirection);
     u.attackAnim = 1;
-    u.cooldown = this.attackCooldown(u) + (u.team === 'player' && def.projectile && newTarget ? this.effects.archerFirstShotDelay : 0);
+    u.cooldown = this.attackCooldown(u);
     u.state = 'attack';
     u.target = target;
     let damage = this.unitAttack(u) * this.counterMultiplier(u, target);

@@ -78,3 +78,5 @@ test('密集多目標前景限制四個，畫面外不繪製，摘要仍包含�
 test('前景繪製例外仍還原Canvas，不污染後續單位姿態',()=>{
  const g=fresh(),e=enemy(g);focus(g,e);const r=renderer();r.ctx.fillText=()=>{throw Error('CONTROLLED_DRAW_ERROR');};assert.throws(()=>drawCommandReadback(r,g,commandReadback(g)),/CONTROLLED_DRAW_ERROR/);assert.equal(r.calls.filter(c=>c[0]==='save').length,r.calls.filter(c=>c[0]==='restore').length);
 });
+
+test('首箭準備與冷卻分開，四語純回讀且過期立即移除',()=>{const g=fresh(),e=enemy(g),u=battleArmy(g)[0];u.typeDef={...u.typeDef,family:'R'};u.x=e.x;u.y=e.y;u.cooldown=0;u.archerReadyAt=g.time+.4;g.setSelection([u]);focus(g,e);const before=snapshot(g);for(const locale of ['zh-Hant','zh-Hans','en','ja']){setLocale(locale,{persist:false});const v=commandReadback(g).groups[0];assert.equal(v.preparing,1);assert.equal(v.cooldownReady,1);assert.ok(readbackGroupText(v).includes(STRINGS[locale]['readback.preparing'].replace('{count}','1')));}assert.deepEqual(snapshot(g),before);g.time=u.archerReadyAt;assert.equal(commandReadback(g).groups[0].preparing,0);g.isVisible=()=>false;assert.equal(commandReadback(g).groups[0].kind,'unseen');});

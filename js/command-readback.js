@@ -58,6 +58,7 @@ export function commandReadback(g, { carrier = null } = {}) {
       // 只說明射程內的原生冷卻；冷卻完成不代表彈道命中或威脅解除。
       group.cooldownReady = (group.cooldownReady || 0) + Number(inRange && u.cooldown <= 0);
       group.cooling = (group.cooling || 0) + Number(inRange && u.cooldown > 0);
+      group.preparing = (group.preparing || 0) + Number(inRange && u.typeDef.family === 'R' && u.archerReadyAt > g.time);
       group.friendBlocked = (group.friendBlocked || 0) + Number(friendBlocked);
       if(blockerType){
         group.blockerTypes ||= [];
@@ -87,7 +88,7 @@ export function selectOutOfRangeActors(g, candidates=outOfRangeActors(g), world=
 
 export const readbackGroupText = group => {
   const order = t('readback.' + group.kind, { count: group.count, name: group.name });
-  return group.kind === 'focus' ? `${order} · ${t('readback.range', { inside: group.inRange, outside: group.outOfRange })}${group.cooling ? ' · '+t('readback.cooldown',{ready:group.cooldownReady,cooling:group.cooling}) : ''}${group.returningGuard ? ' · '+t('readback.returnGuard',{count:group.returningGuard}) : ''}${group.friendBlocked ? ' · '+(group.blockerTypes?.length===1 ? t('readback.friendBlockedType',{count:group.friendBlocked,name:t('unit.'+group.blockerTypes[0]+'.name')}) : t('readback.friendBlocked',{count:group.friendBlocked})) : ''}${group.friendYielding ? ' · '+t('readback.friendYielding',{count:group.friendYielding}) : ''}` : order;
+  return group.kind === 'focus' ? `${order} · ${t('readback.range', { inside: group.inRange, outside: group.outOfRange })}${group.cooling ? ' · '+t('readback.cooldown',{ready:group.cooldownReady,cooling:group.cooling}) : ''}${group.preparing ? ' · '+t('readback.preparing',{count:group.preparing}) : ''}${group.returningGuard ? ' · '+t('readback.returnGuard',{count:group.returningGuard}) : ''}${group.friendBlocked ? ' · '+(group.blockerTypes?.length===1 ? t('readback.friendBlockedType',{count:group.friendBlocked,name:t('unit.'+group.blockerTypes[0]+'.name')}) : t('readback.friendBlocked',{count:group.friendBlocked})) : ''}${group.friendYielding ? ' · '+t('readback.friendYielding',{count:group.friendYielding}) : ''}` : order;
 };
 
 // 前景提示只對到目前已選戰士的人工目標。死亡／失去視野／改令時逐幀剔除。
