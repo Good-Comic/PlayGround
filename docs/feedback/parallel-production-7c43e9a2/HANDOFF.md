@@ -58,3 +58,5 @@ Node直接執行7份測試：首箭7、回讀18、movement-save5、movement-cloc
 Task PARALLEL-PRODUCTION-7C43E9A2；agent parallel-production-7c43e9a2；execution parallel-production-20261202-7c43e9a2；CAS v466，認領收據8d62f498763267f1f80bb7bbc12ad4143b94b90c。此實例沿原未提交修改接續，同一Execution／分支，未冒用他人身分。Strategy遠端仍e77e0a3afe7415bdadb6d5f3ac6c92ebf31d308d。Fun Lab及Feed等其他Owner保留，不擅自接管／發布Feed。
 
 下一項最高價值工作：從更早的原生準備期驗證黃金預算與第二工坊完工時機，先確認兩座都能有資金啟動，再評估真正平行增援能否及時接敵；不要再把晚期空工坊當成平行補兵成果。首箭移動路徑的CPU差距也保留為需進一步定位的性能風險。未公開部署、未改main／Pages／RC／受保護Issue。遠端保存與釋放收據另列RECOVERY，未取得收據前不宣稱完成。
+
+原始Node首箭FAIL的文字含測試器輸出的行尾空白，最終另以bri-baseline-fail.tap.gz逐位元保留原始內容（解壓完全相同），不清洗／改寫失敗日誌；原文字仍在前一歷史提交。補存原被Git忽略的.log，包含r2空partial log，未補造不存在的r2 JSON。
