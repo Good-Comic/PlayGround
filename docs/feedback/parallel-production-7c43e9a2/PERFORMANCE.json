@@ -1,0 +1,59 @@
+{
+  "status": "INCONCLUSIVE",
+  "initial_parallel_run": "movement-perf.json，與Chromium／Node回歸重疊，非隔離驗收",
+  "serial_pairs": [
+    {
+      "civ": "BRI",
+      "count": 100,
+      "source": "movement-perf-serial100.json",
+      "before": {
+        "p50": 2.5653539999984787,
+        "p95": 3.893291999997018
+      },
+      "after": {
+        "p50": 2.7102059999997437,
+        "p95": 4.068440999999439
+      },
+      "status": "INCONCLUSIVE_SMALL_CPU_COST_AND_VARIANCE",
+      "scope": "Game.update CPU ms，非渲染FPS／Windows GPU"
+    },
+    {
+      "civ": "FRK",
+      "count": 100,
+      "source": "movement-perf-serial100.json",
+      "before": {
+        "p50": 2.7150149999997666,
+        "p95": 4.374784999999974
+      },
+      "after": {
+        "p50": 2.7556119999999282,
+        "p95": 4.186472999999751
+      },
+      "status": "INCONCLUSIVE_SMALL_CPU_COST_AND_VARIANCE",
+      "scope": "Game.update CPU ms，非渲染FPS／Windows GPU"
+    },
+    {
+      "civ": "BRI",
+      "count": 200,
+      "source": "movement-perf-serial200.json",
+      "before": {
+        "p50": 6.290776999998343,
+        "p95": 24.1355309999999
+      },
+      "after": {
+        "p50": 6.887010000000373,
+        "p95": 25.070152999998754
+      },
+      "status": "INCONCLUSIVE_SMALL_CPU_COST_AND_VARIANCE",
+      "scope": "Game.update CPU ms，非渲染FPS／Windows GPU"
+    }
+  ],
+  "not_tested": [
+    "渲染",
+    "DOM",
+    "實際FPS",
+    "Windows實體GPU",
+    "長期記憶體"
+  ],
+  "retained_risk": "200 BRI P50約+9.5%，P95約+3.9%；100 FRK另有單輪P95尖峰，不刪除。"
+}

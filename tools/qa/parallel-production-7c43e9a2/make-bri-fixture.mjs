@@ -1,0 +1,2 @@
+import '../ram-pick-065e2912/node-dom-fixture.mjs';import fs from'node:fs';import{Game}from'../../../js/game.js';
+const g=new Game();g.newRun(42,{civ:'BRI'});g.start();const a=g.units.find(u=>u.type==='archer'&&u.team==='player')||g.spawnUnit('archer',4,4,'player');const e=g.spawnUnit('ram',a.x+2,a.y,'enemy');g.time=1;a.cooldown=0;g.setSelection([a]);fs.writeFileSync(process.argv[2],JSON.stringify({save:g.snapshot(),actor:a.id,target:e.id,position:{x:a.x,y:a.y}}));

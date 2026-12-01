@@ -1,0 +1,118 @@
+✖ BRI步弓實際移動後等0.4秒才射首箭，未就緒不耗冷卻或RNG (75.691974ms)
+✖ 站定換目標不額外延後第二箭的冷卻 (35.943053ms)
+✖ 其他文明步弓、騎射、投石車與敵軍不受BRI首箭規則誤套 (22.43734ms)
+✖ 暫停與SaveLoad保留尚未完成的準備，不藉讀檔跳過或重計 (41.861342ms)
+✖ 沒有位移的命令不重置準備；後續真正移動才重新準備 (17.542284ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3494.915122
+
+✖ failing tests:
+
+test at tests/briton-first-shot.test.mjs:4:1
+✖ BRI步弓實際移動後等0.4秒才射首箭，未就緒不耗冷卻或RNG (75.691974ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///workspace/riftwatch-vector-native-b-5d82a1c7/worktree/tests/briton-first-shot.test.mjs:4:148)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/briton-first-shot.test.mjs:5:1
+✖ 站定換目標不額外延後第二箭的冷卻 (35.943053ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2.2 !== 1.8
+  
+      at TestContext.<anonymous> (file:///workspace/riftwatch-vector-native-b-5d82a1c7/worktree/tests/briton-first-shot.test.mjs:5:113)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2.2,
+    expected: 1.8,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/briton-first-shot.test.mjs:6:1
+✖ 其他文明步弓、騎射、投石車與敵軍不受BRI首箭規則誤套 (22.43734ms)
+  AssertionError [ERR_ASSERTION]: horse_archer
+  
+  2.4 !== 2
+  
+      at TestContext.<anonymous> (file:///workspace/riftwatch-vector-native-b-5d82a1c7/worktree/tests/briton-first-shot.test.mjs:6:292)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2.4,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/briton-first-shot.test.mjs:7:1
+✖ 暫停與SaveLoad保留尚未完成的準備，不藉讀檔跳過或重計 (41.861342ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///workspace/riftwatch-vector-native-b-5d82a1c7/worktree/tests/briton-first-shot.test.mjs:7:380)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/briton-first-shot.test.mjs:8:1
+✖ 沒有位移的命令不重置準備；後續真正移動才重新準備 (17.542284ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== 1.6
+  
+      at TestContext.<anonymous> (file:///workspace/riftwatch-vector-native-b-5d82a1c7/worktree/tests/briton-first-shot.test.mjs:8:186)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 1.6,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
