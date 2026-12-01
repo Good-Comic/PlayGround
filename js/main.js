@@ -199,6 +199,8 @@ ui.setSound(true);
 const movementKeys = new Set(['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright']);
 
 window.addEventListener('keydown', e => {
+  // Enter確認IME組字不是遊戲指令；避免中文種子輸入時誤開新局。
+  if (e.isComposing) return;
   if (ui.codex?.dialog.open || document.querySelector('#steward-dialog')?.open) return;
   if (ui.$('setup-rules-dialog')?.open) return;
   if (!ui.el.howto.hidden) {
