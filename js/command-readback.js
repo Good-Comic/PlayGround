@@ -18,7 +18,7 @@ export function commandReadback(g, { carrier = null } = {}) {
     return visibility.get(target);
   };
   for (const u of actors) {
-    let kind = 'idle', key, name = '', inRange = false, friendBlocked = false, friendYielding = false, blockerTypes = [];
+    let kind = 'idle', key, name = '', inRange = false, friendBlocked = false, friendYielding = false, blockerType = '', otherBlockerType = '';
     const order = u.tacticalOrder;
     if (order?.type === 'guard') {
       kind = 'guard'; const ally = allies.get(order.protectedId);
@@ -37,9 +37,11 @@ export function commandReadback(g, { carrier = null } = {}) {
           const anchor=allies.get(u._yieldTo?.id);
           // 只回讀目前有效且已嘗試移動的友軍讓路；不把暫停或過期資料當路徑失敗。
           friendYielding=u.state==='attack' && !!u._movementAttempted && u._yieldTo?.until>g.time && !!anchor?.alive && !!anchor._heading && (u._nav?.stalled||0)<=.1;
-          const blockers=u.state==='attack' && (u._nav?.stalled||0)>.1 ? (u._crowdBlockedBy||[]).filter(v=>v.alive && v.team===u.team && allies.get(v.id)===v) : [];
-          friendBlocked=blockers.length>0;
-          blockerTypes=[...new Set(blockers.map(v=>v.type))];
+          if(u.state==='attack' && (u._nav?.stalled||0)>.1)for(const v of u._crowdBlockedBy||[]){
+            if(!v.alive || v.team!==u.team || allies.get(v.id)!==v)continue;
+            friendBlocked=true;
+            if(!blockerType)blockerType=v.type;else if(v.type!==blockerType)otherBlockerType=v.type;
+          }
         }
         const entry = targets.get(target) || { target, count: 0, name };
         entry.count++; targets.set(target, entry);
@@ -57,7 +59,11 @@ export function commandReadback(g, { carrier = null } = {}) {
       group.cooldownReady = (group.cooldownReady || 0) + Number(inRange && u.cooldown <= 0);
       group.cooling = (group.cooling || 0) + Number(inRange && u.cooldown > 0);
       group.friendBlocked = (group.friendBlocked || 0) + Number(friendBlocked);
-      if(blockerTypes.length)group.blockerTypes=[...new Set([...(group.blockerTypes||[]),...blockerTypes])];
+      if(blockerType){
+        group.blockerTypes ||= [];
+        if(!group.blockerTypes.includes(blockerType))group.blockerTypes.push(blockerType);
+        if(otherBlockerType && !group.blockerTypes.includes(otherBlockerType))group.blockerTypes.push(otherBlockerType);
+      }
       group.friendYielding = (group.friendYielding || 0) + Number(friendYielding);
     }
     group.count++; groups.set(key, group);
