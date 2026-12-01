@@ -215,13 +215,17 @@ window.addEventListener('keydown', e => {
   }
   if (ui.boonsOpen) return;
   if (game.inMenu) {
-    if (e.key === 'Enter') { e.preventDefault(); ui.startWithSetup(); }
+    if (e.key === 'Enter') {
+      // 原生按鈕／選單保有Enter；空白處與種子輸入仍可快速開局。
+      if (e.target?.closest?.('button,a[href],select,textarea,[contenteditable=true]')) return;
+      e.preventDefault(); ui.startWithSetup();
+    }
     return;
   }
   // 結算後不再接受戰場快捷鍵；原生結算按鈕仍可用 Enter 啟動。
   if (game.phase === 'victory' || game.phase === 'defeat') return;
-  // Paused native controls retain Space activation (save, resume and checkboxes).
-  if (game.paused && e.code === 'Space' && e.target?.closest?.('button,input,select,textarea,[contenteditable=true]')) return;
+  // Native controls retain Space activation in battle as well as while paused.
+  if (e.code === 'Space' && e.target?.closest?.('button,input,select,textarea,[contenteditable=true]')) return;
   // Held toggle keys must not undo the first press; movement keys still repeat normally.
   if (e.repeat && (e.code === 'Space' || e.key === 'Escape' || e.key === 'Tab' && !game.paused)) { e.preventDefault(); return; }
   if (e.key === 'Escape') {
