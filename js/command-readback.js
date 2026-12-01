@@ -18,7 +18,7 @@ export function commandReadback(g, { carrier = null } = {}) {
     return visibility.get(target);
   };
   for (const u of actors) {
-    let kind = 'idle', key, name = '', inRange = false, friendBlocked = false, friendYielding = false;
+    let kind = 'idle', key, name = '', inRange = false, friendBlocked = false, friendYielding = false, blockerTypes = [];
     const order = u.tacticalOrder;
     if (order?.type === 'guard') {
       kind = 'guard'; const ally = allies.get(order.protectedId);
@@ -37,7 +37,9 @@ export function commandReadback(g, { carrier = null } = {}) {
           const anchor=allies.get(u._yieldTo?.id);
           // 只回讀目前有效且已嘗試移動的友軍讓路；不把暫停或過期資料當路徑失敗。
           friendYielding=u.state==='attack' && !!u._movementAttempted && u._yieldTo?.until>g.time && !!anchor?.alive && !!anchor._heading && (u._nav?.stalled||0)<=.1;
-          friendBlocked=u.state==='attack' && (u._nav?.stalled||0)>.1 && !!u._crowdBlockedBy?.some(v=>v.alive && v.team===u.team && allies.get(v.id)===v);
+          const blockers=u.state==='attack' && (u._nav?.stalled||0)>.1 ? (u._crowdBlockedBy||[]).filter(v=>v.alive && v.team===u.team && allies.get(v.id)===v) : [];
+          friendBlocked=blockers.length>0;
+          blockerTypes=[...new Set(blockers.map(v=>v.type))];
         }
         const entry = targets.get(target) || { target, count: 0, name };
         entry.count++; targets.set(target, entry);
@@ -55,6 +57,7 @@ export function commandReadback(g, { carrier = null } = {}) {
       group.cooldownReady = (group.cooldownReady || 0) + Number(inRange && u.cooldown <= 0);
       group.cooling = (group.cooling || 0) + Number(inRange && u.cooldown > 0);
       group.friendBlocked = (group.friendBlocked || 0) + Number(friendBlocked);
+      if(blockerTypes.length)group.blockerTypes=[...new Set([...(group.blockerTypes||[]),...blockerTypes])];
       group.friendYielding = (group.friendYielding || 0) + Number(friendYielding);
     }
     group.count++; groups.set(key, group);
@@ -78,7 +81,7 @@ export function selectOutOfRangeActors(g, candidates=outOfRangeActors(g), world=
 
 export const readbackGroupText = group => {
   const order = t('readback.' + group.kind, { count: group.count, name: group.name });
-  return group.kind === 'focus' ? `${order} · ${t('readback.range', { inside: group.inRange, outside: group.outOfRange })}${group.cooling ? ' · '+t('readback.cooldown',{ready:group.cooldownReady,cooling:group.cooling}) : ''}${group.returningGuard ? ' · '+t('readback.returnGuard',{count:group.returningGuard}) : ''}${group.friendBlocked ? ' · '+t('readback.friendBlocked',{count:group.friendBlocked}) : ''}${group.friendYielding ? ' · '+t('readback.friendYielding',{count:group.friendYielding}) : ''}` : order;
+  return group.kind === 'focus' ? `${order} · ${t('readback.range', { inside: group.inRange, outside: group.outOfRange })}${group.cooling ? ' · '+t('readback.cooldown',{ready:group.cooldownReady,cooling:group.cooling}) : ''}${group.returningGuard ? ' · '+t('readback.returnGuard',{count:group.returningGuard}) : ''}${group.friendBlocked ? ' · '+(group.blockerTypes?.length===1 ? t('readback.friendBlockedType',{count:group.friendBlocked,name:t('unit.'+group.blockerTypes[0]+'.name')}) : t('readback.friendBlocked',{count:group.friendBlocked})) : ''}${group.friendYielding ? ' · '+t('readback.friendYielding',{count:group.friendYielding}) : ''}` : order;
 };
 
 // 前景提示只對到目前已選戰士的人工目標。死亡／失去視野／改令時逐幀剔除。
