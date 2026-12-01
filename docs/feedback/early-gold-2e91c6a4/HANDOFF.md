@@ -57,3 +57,7 @@ Chromium只對最高價值的第三項做完整原生驗證，未再跑三角色
 Task EARLY-GOLD-2E91C6A4；agent early-gold-2e91c6a4；execution early-gold-20261202-2e91c6a4；branch codex/riftwatch-early-gold-2e91c6a4。CAS v468，收據b82fcd0df60c6f14e1e1f0730aeb38573ac54a8a；Strategy仍e77e0a3afe7415bdadb6d5f3ac6c92ebf31d308d。未接管其他Owner、修改main／Pages／RC／公開部署／受保護Issue／排程／Feed。新範圍是獨立經濟策略診斷，不冒用舊工坊UI Owner。
 
 下一項最高價值接續：直接用第4波清除存檔，檢查現有恩賜選擇與這套軍事投入能否支撐第5波，優先找可修復的實際操作／經濟缺陷，不從頭重跑或擅改卡牌效果。完整遠端SHA與釋放收據見RECOVERY。
+
+補充：測試器只協助鏡頭定位、固定60Hz推進與唯讀事件封存；策略命令使用原生HUD、滑鼠和鍵盤，不直接修改經濟／戰鬥狀態。既有CAS記錄無獨立租約／心跳欄位，不以時間推定其他Owner停止。
+
+遠端證據提交48c0b7130eb7d4278bd454418794c57f724ec539已核實。Ownership v469 RELEASED，遠端收據9787a7f3ab81b990caaacf2c5730de31a3f7e42d；最後提交僅保存收據。STOP_REASON=AGENT_EARLY_STOP，仍有合法後續可做，未宣稱額度／環境阻塞或背景自動執行。
