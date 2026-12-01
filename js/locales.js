@@ -867,3 +867,10 @@ for(const [locale,text]of Object.entries({
  en:'Move your units out of the construction area before placing the building.',
  ja:'建設予定地から味方ユニットを移動させてください。',
 }))STRINGS[locale]['toast.unitOccupiesSite']=text;
+
+for (const [locale, value] of Object.entries({
+  'zh-Hant': '射程內：冷卻完成 {ready}／冷卻中 {cooling}',
+  'zh-Hans': '射程内：冷却完成 {ready}／冷却中 {cooling}',
+  en: 'In range: cooldown ready {ready} / cooling down {cooling}',
+  ja: '射程内：クールダウン完了 {ready}／待機中 {cooling}',
+})) STRINGS[locale]['readback.cooldown'] = value;
