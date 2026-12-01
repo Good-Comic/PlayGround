@@ -201,6 +201,13 @@ const movementKeys = new Set(['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrow
 window.addEventListener('keydown', e => {
   // Enter確認IME組字不是遊戲指令；避免中文種子輸入時誤開新局。
   if (e.isComposing) return;
+  const nativeControl = e.target?.closest?.('button,input,select,textarea,a[href],[contenteditable=true]');
+  const hiddenControl = nativeControl?.closest?.('[hidden],.is-hidden,.is-leaving,dialog:not([open])');
+  // 隱藏選單仍可能殘留焦點；不可讓Enter／Space重新啟動舊的Continue。
+  if (hiddenControl && (e.key === 'Enter' || e.code === 'Space')) {
+    e.preventDefault(); nativeControl.blur();
+    if (e.key === 'Enter') return;
+  }
   if (ui.codex?.dialog.open || document.querySelector('#steward-dialog')?.open) return;
   if (ui.$('setup-rules-dialog')?.open) return;
   if (!ui.el.howto.hidden) {
@@ -219,7 +226,7 @@ window.addEventListener('keydown', e => {
   if (game.inMenu) {
     if (e.key === 'Enter') {
       // 原生按鈕／選單保有Enter；空白處與種子輸入仍可快速開局。
-      if (e.target?.closest?.('button,a[href],select,textarea,[contenteditable=true]')) return;
+      if (!hiddenControl && e.target?.closest?.('button,a[href],select,textarea,[contenteditable=true]')) return;
       e.preventDefault(); ui.startWithSetup();
     }
     return;
@@ -227,7 +234,7 @@ window.addEventListener('keydown', e => {
   // 結算後不再接受戰場快捷鍵；原生結算按鈕仍可用 Enter 啟動。
   if (game.phase === 'victory' || game.phase === 'defeat') return;
   // Native controls retain Space activation in battle as well as while paused.
-  if (e.code === 'Space' && e.target?.closest?.('button,input,select,textarea,[contenteditable=true]')) return;
+  if (e.code === 'Space' && nativeControl && !hiddenControl) return;
   // Held toggle keys must not undo the first press; movement keys still repeat normally.
   if (e.repeat && (e.code === 'Space' || e.key === 'Escape' || e.key === 'Tab' && !game.paused)) { e.preventDefault(); return; }
   if (e.key === 'Escape') {
