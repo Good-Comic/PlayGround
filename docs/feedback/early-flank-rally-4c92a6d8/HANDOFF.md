@@ -34,3 +34,5 @@ Node探針與Chromium在相同新存檔、側翼旗標與固定轉火時間下�
 Task EARLY-FLANK-RALLY-4C92A6D8；agent early-flank-rally-4c92a6d8；execution early-flank-rally-20261202-4c92a6d8；branch codex/riftwatch-early-flank-rally-4c92a6d8。CAS認領v462，收據6236f9fa1dd0db5310307222310f3ee29a47d4b4。有效Strategy e77e0a3afe7415bdadb6d5f3ac6c92ebf31d308d不變。未接管其他Owner、Fun Lab或Feed，未修改main／Pages／RC／受保護Issue／公開版本。
 
 下一項最高價值驗證：若需進一步改善此防線，從417.2668秒既有來源，在第二台投石車出生前就設定側翼集結，檢查能否更早反制真正打城心的衝車。這需要另一個有新戰術假設的最小場次，不重跑三角色。保留本輪470秒介入的原始結果，不能把不同介入時刻混作同一對照。停止與遠端交接收據見RECOVERY。
+
+遠端交付已核實2b6a8779de550e0b6d9e2aa4bf5ebc50a2372226。Ownership v463 RELEASED，收據c1b40a930e10a8adad39eee3325eee6cdc06a776。最後交接提交僅記收據，不修改遊戲或原始證據。
