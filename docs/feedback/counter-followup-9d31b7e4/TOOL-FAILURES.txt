@@ -1,0 +1,2 @@
+首次Chromium測試於敗北後呼叫getTownCenter().hp，但原生已移除死亡城心，測試器TypeError；browser-initial/REPORT.json保留。改為在開始時保存原城心參照，不修改遊戲，browser-r2通過。首輪未封存完整hits，不能補造。
+正式構建工具首次傳入HEAD字串，拒絕並回覆ValueError: Full40-character commit required。改用git rev-parse HEAD的完整SHA後成功。此為工具呼叫錯誤，不是遊戲構建缺陷；僅保留錯誤摘錄。
