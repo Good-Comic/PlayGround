@@ -1,3 +1,4 @@
+import { movementSnapshot, restoreMovement } from './movement-save.js';
 import { trainingDuration, trainingShortage, trainingPopulation } from './training-feedback.js';
 import { validGuardOrder, suspendGuard, resumeGuard } from './guard-return.js';
 import { updateWorkshop } from './workshop-expedition.js';
@@ -235,6 +236,7 @@ export class Game {
     };
     return {
       version: 1,
+      navigationQueue: [...(this.navigationQueue || [])],
       controlGroups: Object.fromEntries(Object.entries(this.controlGroups||{}).map(([k,v])=>[k,[...v]])),
       savedAt: Date.now(),
       seed: this.seed,
@@ -322,6 +324,7 @@ export class Game {
       })),
       units: this.units.map(unit => ({
         ...pick(unit, unitKeys),
+        movement: movementSnapshot(unit),
         suspendedGuard: unit.suspendedGuard ? JSON.parse(JSON.stringify(unit.suspendedGuard)) : null,
         tacticalOrder: unit.tacticalOrder ? JSON.parse(JSON.stringify(unit.tacticalOrder)) : null,
         target: ref(unit.target),
@@ -489,7 +492,7 @@ export class Game {
       if (!unit) continue;
       unit.id = saved.id;
       for (const [key, value] of Object.entries(saved)) {
-        if (['target', 'gatherTarget', 'buildTarget', 'dropTarget', 'typeDef', 'selected'].includes(key)) continue;
+        if (['target', 'gatherTarget', 'buildTarget', 'dropTarget', 'typeDef', 'selected', 'movement'].includes(key)) continue;
         unit[key] = value;
       }
       const order=saved.tacticalOrder;
@@ -497,10 +500,14 @@ export class Game {
       unit.tacticalOrder = order&&['attackMove','guard','patrol'].includes(order.type)&&point(order.destination)&&point(order.origin)&&[0,1].includes(order.leg)&&(order.type!=='guard'||Number.isSafeInteger(order.protectedId)) ? JSON.parse(JSON.stringify(order)) : null;
       unit.suspendedGuard = saved.manualAttack && validGuardOrder(saved.suspendedGuard, this.world.size) ? JSON.parse(JSON.stringify(saved.suspendedGuard)) : null;
       unit.typeDef = UNIT_TYPES[saved.type];
+      restoreMovement(unit, saved.movement, this.world.size);
       unit._blockCd = Number.isFinite(saved._blockCd) && saved._blockCd >= 0 ? saved._blockCd : 0;
       unit._stunCd = Number.isFinite(saved._stunCd) && saved._stunCd >= 0 ? saved._stunCd : 0;
       unit.selected = false;
     }
+    const liveIds = new Set(this.units.filter(u => u.alive).map(u => u.id));
+    this.navigationQueue = [...new Set((Array.isArray(snapshot.navigationQueue) ? snapshot.navigationQueue : []).filter(id => Number.isSafeInteger(id) && liveIds.has(id)))];
+    this.navigationQueued = new Set(this.navigationQueue);
     const byKind = {
       unit: new Map(this.units.map(unit => [unit.id, unit])),
       building: new Map(this.buildings.map(building => [building.id, building])),
