@@ -9,3 +9,5 @@
 護工效果仍FAIL：92、115死亡。未證明該路徑非法或非最短，不能把繞行直接當程式缺陷。未更改遊戲、索敵優先、碰撞或GDD規則，未重跑整波或撤回流程。完整戰役、四語及100/200性能本輪NOT_TESTED。
 
 下一項：以此幀的原始地圖及動態占位重建可行路徑，檢查是否存在合法較短繞行；必要時才做短場景。若要改護衛優先攻擊傷工者，仍SPEC_DECISION_REQUIRED。停止為AGENT_EARLY_STOP，不冒稱額度阻塞；AUTO_RESUME_AVAILABLE=false，QUOTA_PERCENT_UNKNOWN。
+
+遠端證據SHA：85b09ee9887e72f2ab24192b578eec98311fe293。Ownership v477已釋放，收據59799bb6592a6e0ff8ba2be9eedda1ab9a70d92a。
