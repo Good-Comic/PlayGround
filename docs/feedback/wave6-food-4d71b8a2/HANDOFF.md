@@ -52,3 +52,5 @@ SCHEDULED_RESUME_EXECUTED。從v471／1bdd0bb563fb36acbd876bca6a4c8d017375caa5�
 Task WAVE6-FOOD-4D71B8A2；agent wave6-food-4d71b8a2；execution wave6-food-20261202-4d71b8a2；CAS v472收據eae3a12405838a28714c94df69460066574ec459；branch codex/riftwatch-wave6-food-4d71b8a2。Strategy仍e77e0a3afe7415bdadb6d5f3ac6c92ebf31d308d。警示為獨立的準備UI範圍，未接管洪水／其他Owner；未改main、Pages、RC、受保護Issue、公開部署、排程或Feed。原生PNG及存檔已保存，無新影片，不把工作區路徑當公開下載。
 
 第6波結算存檔browser/wave6-clear.json.gz：raw SHA eedd7653f3ec59fb8826a65e8b2c82ffbfc390d6b1bacbb072fa84a7c1dd83e4；候選resonant_strings／horse_armor／deflecting_shields未領。但不應直接跳第7波當安全延續：最高價值下一步是用已建立的短準備期重現，檢查原生分兵護工／撤回工人能否解除這些已觀察威脅，再評估如何從6工人恢復，不重跑完整第4／5／6波。不得因仍清波而忽略經濟防守失敗。
+
+遠端證據09c0fe75b185cf452657ca55879f77eda5c51376已核實。Ownership v473 RELEASED，收據e14b773f732b662ed21c2ead6d740e3516a41f4d；最後交接提交僅保存收據。STOP_REASON=AGENT_EARLY_STOP，仍有護工合法後續，不宣稱額度／平台阻塞或背景自動執行。
