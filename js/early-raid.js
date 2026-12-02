@@ -5,6 +5,14 @@ export function canCallWave(game, blocked = false) {
     && game.phase === 'prep' && game.prepTimer > 0;
 }
 
+// 只回報準備期當下可見敵人；不從結算門檻推論戰場已清空。
+export function visiblePrepEnemies(game) {
+  if (game.inMenu || game.phase !== 'prep') return 0;
+  let count = 0;
+  for (const u of game.units) if (u.alive && u.team === 'enemy' && game.isVisible(u)) count++;
+  return count;
+}
+
 // 確認只呼叫原生波次入口；不跳過模擬時間、不發放獎勵。
 export function createEarlyRaidControl(game, blocked = () => false) {
   let pending = null;
@@ -48,10 +56,12 @@ export function installEarlyRaid(game, ui) {
     const now = performance.now();
     if (!force && now - last < 100) return;
     last = now;
-    const state = [armed, document.documentElement.lang, Math.ceil(game.prepTimer)].join('|');
+    const enemies = visiblePrepEnemies(game);
+    const state = [armed, document.documentElement.lang, Math.ceil(game.prepTimer), enemies].join('|');
     if (signature === state) return;
     signature = state;
-    setText(root.querySelector('p'), armed ? t('raid.warning', { seconds: Math.ceil(game.prepTimer) }) : t('raid.help'));
+    const hint = armed ? t('raid.warning', { seconds: Math.ceil(game.prepTimer) }) : t('raid.help');
+    setText(root.querySelector('p'), hint + (enemies ? ' · ' + t('raid.residual', { count: enemies }) : ''));
     for (const [action, b] of Object.entries(buttons)) {
       b.hidden = action === 'arm' ? armed : !armed;
       setText(b, t('raid.' + action));

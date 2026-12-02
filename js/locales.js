@@ -888,3 +888,10 @@ for(const [locale,value] of Object.entries({
  en:'Preparing first shot: {count}',
  ja:'初射準備中：{count}',
 })) STRINGS[locale]['readback.preparing']=value;
+
+for (const [locale, value] of Object.entries({
+ 'zh-Hant': '仍有 {count} 名可見殘敵；留意工人與資源線。',
+ 'zh-Hans': '仍有 {count} 名可见残敌；留意工人与资源线。',
+ en: '{count} visible enemies remain; protect workers and resource lines.',
+ ja: '視認中の残敵 {count} 体。村人と資源線に注意。',
+})) STRINGS[locale]['raid.residual'] = value;

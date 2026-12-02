@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+globalThis.window = { innerWidth: 1280, innerHeight: 800 };
 globalThis.document = { documentElement: { dataset: {} }, dispatchEvent() {} };
 const { Game } = await import('../js/game.js');
-const { canCallWave, createEarlyRaidControl } = await import('../js/early-raid.js');
+const { canCallWave, createEarlyRaidControl, visiblePrepEnemies } = await import('../js/early-raid.js');
 const snapshot = g => { const s = g.snapshot(); delete s.savedAt; return s; };
 const fresh = () => { const g = new Game(); g.newRun(42, { civ: 'CHN' }); g.start(); return g; };
 
@@ -63,3 +64,7 @@ test('16文明均沿用原生波次計畫、特性、傷害與RNG，不提供文
     assert.deepEqual(snapshot(g), snapshot(native), civ.id);
   }
 });
+
+
+test('準備期殘敵只計當下可見活敵，結算／選單不洩漏資訊',()=>{const hidden=new Proxy({alive:true,team:'enemy'},{get(o,k){if(['id','x','y','type','hp'].includes(k))throw Error('hidden detail '+k);return o[k];}}),known={alive:true,team:'enemy'},dead={alive:false,team:'enemy'},ally={alive:true,team:'player'};const g={phase:'prep',inMenu:false,units:[known,hidden,dead,ally],isVisible:u=>u===known};assert.equal(visiblePrepEnemies(g),1);for(const phase of ['wave','boon','victory','defeat']){g.phase=phase;assert.equal(visiblePrepEnemies(g),0);}g.phase='prep';g.inMenu=true;assert.equal(visiblePrepEnemies(g),0);});
+test('殘敵摘要不改雙RNG、資源、命令或存檔，四語均有明確警示',async()=>{const g=fresh(),before=snapshot(g),rng=g.rng.state,visual=g.visualRng.state;for(let i=0;i<50;i++)visiblePrepEnemies(g);assert.deepEqual(snapshot(g),before);assert.equal(g.rng.state,rng);assert.equal(g.visualRng.state,visual);const{STRINGS}=await import('../js/locales.js');for(const l of['zh-Hant','zh-Hans','en','ja'])assert(STRINGS[l]['raid.residual'].includes('{count}'));});
