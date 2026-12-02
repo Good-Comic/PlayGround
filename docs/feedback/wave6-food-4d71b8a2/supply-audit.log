@@ -1,0 +1,62 @@
+{
+  checks: [
+    { name: '保留原runner強制要求兩台增援的FAIL', status: 'PASS' },
+    { name: '實付3座農田，總150食120木，均完成，兵營才恢復', status: 'PASS' },
+    { name: '農田入庫112食，所有食品扣款286與清波130獎勵可完整對帳', status: 'PASS' },
+    { name: '僅一台人工增援真正付款出生，人口不足並非缺金', status: 'PASS' },
+    { name: '第6波按正式門檻結算，但保留工人重大失敗', status: 'PASS' },
+    { name: '獨立12秒最小重現：舊殘敵在準備期擊殺工人', status: 'PASS' },
+    { name: '城心維修、承傷與結算回血按上限對帳', status: 'PASS' }
+  ],
+  scope: '封存資料獨立稽核及單一12秒Node重現；不是重跑第4/5/6波',
+  gameplayResult: '完成第6波，工人防禦FAIL；不等於整體PASS',
+  farmReadyAt: 618.7667666665092,
+  foodLedger: {
+    initial: 222.3268174708553,
+    farms: 112.00000000000045,
+    allPayments: 286,
+    waveReward: 130,
+    final: 178.32681747085607
+  },
+  populationAtFarmReady: {
+    military: 36,
+    queued: 3,
+    cap: 40,
+    mangonelRequired: 3,
+    room: false
+  },
+  workers: {
+    initial: 22,
+    originalLost: 18,
+    newWorkers: [ [Object], [Object] ],
+    final: 6,
+    atFarmReady: 18
+  },
+  inheritedEnemies: [
+    { id: 192, type: 'guard' },
+    { id: 193, type: 'guard' },
+    { id: 194, type: 'guard' },
+    { id: 195, type: 'archer' },
+    { id: 196, type: 'archer' },
+    { id: 197, type: 'archer' },
+    { id: 198, type: 'archer' },
+    { id: 199, type: 'spearman' },
+    { id: 200, type: 'spearman' }
+  ],
+  minimalPrepDeaths: [
+    {
+      at: 611.8500999998488,
+      target: 115,
+      source: 200,
+      sourceType: 'spearman'
+    },
+    {
+      at: 611.9500999998487,
+      target: 92,
+      source: 192,
+      sourceType: 'guard'
+    }
+  ],
+  newSaveSHA256: 'eedd7653f3ec59fb8826a65e8b2c82ffbfc390d6b1bacbb072fa84a7c1dd83e4',
+  nextCandidates: [ 'resonant_strings', 'horse_armor', 'deflecting_shields' ]
+}
