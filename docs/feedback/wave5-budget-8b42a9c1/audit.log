@@ -1,0 +1,18 @@
+{
+  status: 'PASS',
+  scope: '原生封存戰果的獨立稽核，非更改原始FAIL或額外遊戲引擎回歸',
+  checks: [
+    { name: '保留原測試FAIL，原始資料確有完整傷害而非空日誌', status: 'PASS' },
+    { name: '只領取馱騾一次，維持4張持有卡', status: 'PASS' },
+    { name: '兩台付費增援確實出生', status: 'PASS' },
+    { name: '六台投石車均有Boss實扣傷害，總共1476HP', status: 'PASS' },
+    { name: 'Boss最後擊殺是護城英雄，不把集火接受當擊殺', status: 'PASS' },
+    { name: '城心付費維修、承傷、清波回血可完整對帳', status: 'PASS' },
+    { name: '兩段皆完成第5波，但不宣稱原生重播逐幀一致', status: 'PASS' },
+    { name: '後續食物缺口為來源耗盡與既有農田計畫關閉', status: 'PASS' },
+    { name: '四台原護衛投石車在集火目標死亡後恢復城心護衛', status: 'PASS' }
+  ],
+  wave5CheckpointSHA256: 'e7724522054a7532d585a4c3742e8bbee54676441a3adccfc561be322afd2736',
+  nextBoonChoices: [ 'farwatch', 'light_axles', 'night_watch' ],
+  nextTask: '先處理第6波前食物來源及農田供給，不重跑第4或第5波'
+}
