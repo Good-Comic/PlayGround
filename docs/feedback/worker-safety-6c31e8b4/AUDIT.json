@@ -1,0 +1,52 @@
+{
+  "scope": "原生三種12秒策略的封存稽核；不是新增遊戲功能／引擎測試",
+  "checks": [
+    {
+      "name": "三案同一原生準備期初始狀態，無直接資源／位置寫入",
+      "status": "PASS"
+    },
+    {
+      "name": "接受護衛四令不等於護工成功，保留兩人死亡FAIL",
+      "status": "PASS"
+    },
+    {
+      "name": "撤回12秒目標四人全活、全場22人，兩名攜貨者仍未精確到點",
+      "status": "PASS"
+    },
+    {
+      "name": "補充6秒原生交貨：木石全數入庫且四人仍手動待命",
+      "status": "PASS"
+    },
+    {
+      "name": "護衛補錄初始與逐筆傷害相同，不靠重跑改結果",
+      "status": "PASS"
+    },
+    {
+      "name": "本場代價可量化但非全局保證",
+      "status": "PASS"
+    },
+    {
+      "name": "新撤回檢查點為618.7668秒22活工人，不能混用舊農田18人存檔",
+      "status": "PASS"
+    }
+  ],
+  "gameplay": {
+    "baseline": "兩名目標工人死亡，FAIL",
+    "guard": "四令接受但同兩人死亡，FAIL",
+    "recall": "12秒四人存活；18秒完成交貨，PASS限定本案例",
+    "longTerm": "整波／新手發現能力／整體趣味 NOT_TESTED"
+  },
+  "recallCheckpointSHA256": "28075e86b3f5800dc8e5c21f2b3b4a82fbc4ba050ef1ff87eeb4475180a0d54a",
+  "tradeoff": {
+    "extraCoreLossAt12s": 37.79999999999927,
+    "lowerGatheredAt12s": 17,
+    "stockDifferenceExplanation": "基線已自動花50食補工；撤回沒有該支出，不能把庫存差當採集收益"
+  },
+  "policy": "未更改護衛／敵軍索敵；優先打實際傷工敵軍須另定案",
+  "aftercare": {
+    "actualHarvest": "PASS 四人均有實採貨物",
+    "workersAlive": 22,
+    "phase": "prep",
+    "at": 642.7667666664873
+  }
+}
