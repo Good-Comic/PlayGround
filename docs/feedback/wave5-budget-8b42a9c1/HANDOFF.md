@@ -52,3 +52,5 @@ SPEC_DECISION_REQUIRED：連動弩架文字為「每第三次遠程攻擊…80%�
 ## 所有權
 
 Task WAVE5-BUDGET-8B42A9C1；agent wave5-budget-8b42a9c1；execution wave5-budget-20261202-8b42a9c1；branch codex/riftwatch-wave5-budget-8b42a9c1；CAS v470收據ad1bc728e162c68bf0214228a7d89ab5557ad071。Strategy仍e77e0a3afe7415bdadb6d5f3ac6c92ebf31d308d。其他Owner及既有Feed保留；未改main／Pages／RC／公開部署／受保護Issue／排程。既有CAS沒有獨立租約／心跳欄位，不據時間推定他人已停。遠端保存與釋放收據另列RECOVERY。
+
+遠端證據提交42aa94f3a18056c78b04eb2fffd4b68dff345673已核實。Ownership v471 RELEASED，收據672ddbde458be7a8380784816457ca866d75b424；最後交接提交只保存收據。停止記AGENT_EARLY_STOP，仍有合法食物／農田後續，沒有額度或平台阻塞的宣稱；無正式排程工具，不宣稱背景自動執行。
