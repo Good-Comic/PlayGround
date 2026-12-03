@@ -17,6 +17,7 @@ export function restoreMovement(u, data, size) {
   if(n&&finite(n,['tx','ty','range','retryAt','stalled'])&&point({x:n.tx,y:n.ty},size)&&n.range>=0&&n.range<=size*2&&n.retryAt>=0&&n.stalled>=0
     &&['pending','ready','unreachable'].includes(n.status)&&Array.isArray(n.points)&&n.points.length<=512&&n.points.every(p=>point(p,size))&&(!n.goal||point(n.goal,size))) {
     u._nav={tx:n.tx,ty:n.ty,range:n.range,retryAt:n.retryAt,stalled:n.stalled,status:n.status,points:n.points.map(p=>({x:p.x,y:p.y})),crowdDetour:n.crowdDetour===true};
+    if(n.friendlyGoalProjection === true)u._nav.friendlyGoalProjection=true;
     if(n.goal)u._nav.goal={x:n.goal.x,y:n.goal.y};
     if(nonnegative(n.expanded))u._nav.expanded=n.expanded;
   }

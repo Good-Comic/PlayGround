@@ -334,6 +334,7 @@ export const ui = {
   'toast.noMarkTarget': '標記範圍內沒有掠襲者。',
   'toast.noEligibleAttackers': '所選單位無法攻擊該目標。',
   'toast.guardInvalid': '請選擇另一個友方單位或建築作為護衛目標。',
+  'toast.moveWaitingForAlly': '等待友軍讓出通道，移動命令仍有效。',
   'toast.moveAlternateEndpoint': '有單位停在替代落點，可重新指定目的地。',
   'toast.moveUnreachable': '有單位無法抵達目的地。',
   'toast.guardPartial': '村民無法護衛，會繼續原有命令。',

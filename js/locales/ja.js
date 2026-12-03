@@ -335,6 +335,7 @@ export const ui = {
   'toast.noMarkTarget': '標的の届く範囲に略奪者はいない。',
   'toast.noEligibleAttackers': '選択したユニットはその対象を攻撃できません。',
   'toast.guardInvalid': '護衛する別の味方ユニットか建物を選択してください。',
+  'toast.moveWaitingForAlly': '味方が進路を空けるまで待機します。移動命令は有効です。',
   'toast.moveAlternateEndpoint': '一部のユニットが手前で停止しました。目的地を指定し直せます。',
   'toast.moveUnreachable': '目的地に到達できないユニットがいます。',
   'toast.guardPartial': '村人は護衛できないため、元の命令を続けます。',

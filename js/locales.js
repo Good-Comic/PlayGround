@@ -397,6 +397,7 @@ const EN_UI = {
   'toast.noMarkTarget': 'No raider within reach of the mark.',
   'toast.noEligibleAttackers': 'The selected units cannot attack that target.',
   'toast.guardInvalid': 'Choose another allied unit or building to guard.',
+  'toast.moveWaitingForAlly': 'Waiting for friendly units to clear the way. The move order is still active.',
   'toast.moveAlternateEndpoint': 'Some units stopped short. Choose another destination.',
   'toast.moveUnreachable': 'Some units could not reach the destination.',
   'toast.guardPartial': 'Villagers cannot guard; their current orders continue.',

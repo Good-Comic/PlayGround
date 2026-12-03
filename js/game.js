@@ -1830,9 +1830,25 @@ export class Game {
   }
 
   moveAlong(u, dt) {
-    if (!u.targetPos) return true;
-    const result = this.stepToward(u, u.targetPos.x, u.targetPos.y, dt);
-    if(result==='unreachable')u.orderFailure='unreachable';
+    const goal = u.targetPos;
+    if (!goal) return true;
+    const result = this.stepToward(u, goal.x, goal.y, dt);
+    if (result === 'unreachable') u.orderFailure = 'unreachable';
+    if (result === 'arrived' && goal.manualGroundMove === true && u._nav?.friendlyGoalProjection &&
+        this.isWalkable(goal.x, goal.y, u) && dist(u.x, u.y, goal.x, goal.y) >= .08) {
+      // Keep the original click. A new command replaces this point and cancels the retry.
+      goal.retryOriginal = true;
+      const feedback = this.moveCommandFeedback?.get(goal);
+      if (feedback && !feedback.shown) {
+        feedback.shown = true;
+        this.toast(t('toast.moveWaitingForAlly'), '', 2400);
+      }
+      u._nav = { tx: goal.x, ty: goal.y, range: 0, status: 'pending', points: [], retryAt: this.time + .5, stalled: 0 };
+      u._heading = null;
+      u._goalProgress = null;
+      u._progress = null;
+      return false;
+    }
     return result === 'arrived' || result === 'unreachable';
   }
 
@@ -1858,6 +1874,8 @@ export class Game {
       nav = u._nav = { tx, ty, range, points: [], status: 'pending', retryAt: 0, stalled: 0 };
       u._crowdBlockedBy = null;
     }
+    const manualGoal = !range && !entity && u.state === 'move' && u.targetPos?.manualGroundMove === true &&
+      u.targetPos.x === tx && u.targetPos.y === ty ? u.targetPos : null;
     if (entity ? this.distanceTo(u,entity)<=range : range && dist(u.x,u.y,tx,ty)<=range) return 'arrived';
     if (!range && walkable(tx, ty) && dist(u.x,u.y,tx,ty)<.08) return 'arrived';
     if (!range && nav.status === 'ready' && nav.goal && dist(u.x,u.y,nav.goal.x,nav.goal.y)<.08) return 'arrived';
@@ -1867,7 +1885,7 @@ export class Game {
     if ((!nav.points.length || nav.status !== 'ready') && this.time >= nav.retryAt) {
       // Sweep the complete segment first. A legal straight route does not need A*.
       // Dynamic collision avoidance still executes for every movement step below.
-      if(!entity && !(u._avoidCrowdUntil>this.time)) {
+      if(!entity && !manualGoal?.retryOriginal && !(u._avoidCrowdUntil>this.time)) {
         const distance=dist(u.x,u.y,tx,ty),stop=range?Math.max(0,distance-range*.98):distance;
         const goal=distance?{x:u.x+(tx-u.x)/distance*stop,y:u.y+(ty-u.y)/distance*stop}:{x:tx,y:ty};
         if(walkable(goal.x,goal.y) && segmentClear(walkable,u,goal)) {
@@ -1877,6 +1895,14 @@ export class Game {
       }
     }
     if ((!nav.points.length || nav.status !== 'ready') && this.time >= nav.retryAt) {
+      if (manualGoal?.retryOriginal && this.crowd?.nearby(manualGoal, 1).some(v => v !== u &&
+          dist(tx, ty, v.x, v.y) < (u.typeDef.radius || .24) + (v.typeDef.radius || .24))) {
+        nav.status = 'pending';
+        nav.points = [];
+        nav.retryAt = this.time + .5;
+        u._heading = null;
+        return 'pending';
+      }
       this.navigationRequested?.add(u.id);
       this.navigationQueue ||= []; this.navigationQueued ||= new Set();
       if(!this.navigationQueued.has(u.id)) {this.navigationQueue.push(u.id);this.navigationQueued.add(u.id);}
@@ -1884,7 +1910,9 @@ export class Game {
       this.navigationQueue.shift();this.navigationQueued.delete(u.id);
       this.navigationBudget = (this.navigationBudget ?? 2)-1;
       const searchStart = performance.now();
-      const nearby = this.crowd && u._avoidCrowdUntil > this.time ? this.crowd.nearby(u,2) : [];
+      const nearby = this.crowd && (manualGoal?.retryOriginal || u._avoidCrowdUntil > this.time)
+        ? [...new Set([...this.crowd.nearby(u,2), ...(manualGoal ? this.crowd.nearby(manualGoal,1) : [])])].filter(v => v !== u)
+        : [];
       // 單位攻擊使用中心點，建築攻擊另傳entity；不把風箏／移動座標當攻擊目標。
       const attackTarget=entity || (u.state==='attack' && u.target?.alive && u.target.x===tx && u.target.y===ty ? u.target : null);
       // 攻擊落點已被友軍占用時，避讓重算納入當刻友軍占位；不影響一般路線。
@@ -1918,6 +1946,9 @@ export class Game {
           return dist(v.x,v.y,a.x+t*dx,a.y+t*dy)>=r;
         }) && cachedWalkable.segment(a,b);
       };
+      const staticGoalLegal = manualGoal && walkable(tx, ty);
+      const friendlyGoalBlocked = staticGoalLegal && occupied.some(v => v.team === u.team &&
+        dist(tx, ty, v.x, v.y) < (u.typeDef.radius || .24) + (v.typeDef.radius || .24));
       const path = findPath(u, target, occupied.length?planWalkable:cachedWalkable, this.world.size, {range:entity?range+Math.hypot(entity.w,entity.h)/2:range, goalTest:entity?p=>this.distanceTo(p,entity)<=range:null, goalBounds:entity?{left:entity.x-range,right:entity.x+entity.w+range,top:entity.y-range,bottom:entity.y+entity.h+range}:null});
       if(this.navigationStats) {
         this.navigationStats.searches++; this.navigationStats.totalSearches++;
@@ -1925,6 +1956,8 @@ export class Game {
       }
       if(occupied.length && path.status==='unreachable') {nav.status='pending';nav.retryAt=this.time+1;return 'pending';}
       Object.assign(nav, path);nav.stalled=0;nav.crowdDetour=occupied.length>0;
+      if (friendlyGoalBlocked && path.goal && dist(tx, ty, path.goal.x, path.goal.y) >= .08) nav.friendlyGoalProjection = true;
+      else delete nav.friendlyGoalProjection;
       nav.retryAt=this.time+(path.status==='ready'?0:2);
     }
     if (nav.status !== 'ready') return nav.status;
@@ -3535,7 +3568,10 @@ export class Game {
     this.moveCommandFeedback ??= new WeakMap();
     // One notice per click, even when multiple formation members stop short.
     const feedback = { shown: false };
-    for (const unit of units) this.moveCommandFeedback.set(unit.targetPos, feedback);
+    for (const unit of units) {
+      unit.targetPos.manualGroundMove = true;
+      this.moveCommandFeedback.set(unit.targetPos, feedback);
+    }
     this.sound?.command();
     this.addCommandMarker(wp.x, wp.y, false);
   }
