@@ -11,3 +11,5 @@ INTENT與COMMAND_SENT記於事件；COMMAND_ACCEPTED為move且原城心護衛令
 驗證：172檔既有構建SHA-256、Chromium原生12秒、同初始snapshot SHA、資料稽核PASS；救援效果FAIL。無新構建、四語、100／200性能或整波重測，遊戲程式未改；未改main、Pages、公開部署。
 
 下一項最高價值：以封存資料分辨移動後的阻擋與正式落點是否可達，避免反覆猜落點；只有證實規則內程式缺陷才修。不要將尚未完全移開的試驗稱為通道清空，不改護衛優先／碰撞語義。停止為AGENT_EARLY_STOP，非平台／額度阻塞；AUTO_RESUME_AVAILABLE=false、QUOTA_PERCENT_UNKNOWN。
+
+證據遠端7d5449a833f1e2d600974f5ba84e35700db5e3f1。CAS v483 RELEASED，收據c2b0a6a8c3cab0a791ed3f771d7b11c4cea213fc；最終交接SHA以遠端核對為準。
