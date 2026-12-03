@@ -335,6 +335,8 @@ export const ui = {
   'toast.noMarkTarget': '標的の届く範囲に略奪者はいない。',
   'toast.noEligibleAttackers': '選択したユニットはその対象を攻撃できません。',
   'toast.guardInvalid': '護衛する別の味方ユニットか建物を選択してください。',
+  'toast.moveAlternateEndpoint': '一部のユニットが手前で停止しました。目的地を指定し直せます。',
+  'toast.moveUnreachable': '目的地に到達できないユニットがいます。',
   'toast.guardPartial': '村人は護衛できないため、元の命令を続けます。',
   'toast.tacticalPartial': '村人はこの戦術命令を実行できないため、元の命令を続けます。',
   'toast.marked': '{name}を標的にした。兵士のダメージ +10%、6秒間。',

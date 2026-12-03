@@ -1495,6 +1495,13 @@ export class Game {
     if (u.state === 'move') {
       const arrived = this.moveAlong(u, dt);
       if (arrived) {
+        const feedback = this.moveCommandFeedback?.get(u.targetPos);
+        if (feedback && !feedback.shown && (u.orderFailure === 'unreachable' ||
+            dist(u.x, u.y, u.targetPos.x, u.targetPos.y) >= .08)) {
+          feedback.shown = true;
+          const message = u.orderFailure === 'unreachable' ? 'toast.moveUnreachable' : 'toast.moveAlternateEndpoint';
+          this.toast(t(message), '', 2400);
+        }
         u.state = u.hold ? 'hold' : 'idle';
         u.targetPos = null;
         u.idleTimer = 0;
@@ -3500,6 +3507,10 @@ export class Game {
     const wp = this.worldAt(sx, sy);
     if (units.some(u => u.hero)) this.heroControl = false;
     this.commandMove(units, wp.x, wp.y);
+    this.moveCommandFeedback ??= new WeakMap();
+    // One notice per click, even when multiple formation members stop short.
+    const feedback = { shown: false };
+    for (const unit of units) this.moveCommandFeedback.set(unit.targetPos, feedback);
     this.sound?.command();
     this.addCommandMarker(wp.x, wp.y, false);
   }

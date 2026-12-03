@@ -397,6 +397,8 @@ const EN_UI = {
   'toast.noMarkTarget': 'No raider within reach of the mark.',
   'toast.noEligibleAttackers': 'The selected units cannot attack that target.',
   'toast.guardInvalid': 'Choose another allied unit or building to guard.',
+  'toast.moveAlternateEndpoint': 'Some units stopped short. Choose another destination.',
+  'toast.moveUnreachable': 'Some units could not reach the destination.',
   'toast.guardPartial': 'Villagers cannot guard; their current orders continue.',
   'toast.tacticalPartial': 'Villagers cannot follow this tactical order; their current orders continue.',
   'toast.marked': '{name} marked. Your soldiers deal 10% more damage to it for 6s.',

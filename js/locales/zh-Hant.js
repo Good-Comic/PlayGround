@@ -334,6 +334,8 @@ export const ui = {
   'toast.noMarkTarget': '標記範圍內沒有掠襲者。',
   'toast.noEligibleAttackers': '所選單位無法攻擊該目標。',
   'toast.guardInvalid': '請選擇另一個友方單位或建築作為護衛目標。',
+  'toast.moveAlternateEndpoint': '有單位停在替代落點，可重新指定目的地。',
+  'toast.moveUnreachable': '有單位無法抵達目的地。',
   'toast.guardPartial': '村民無法護衛，會繼續原有命令。',
   'toast.tacticalPartial': '村民無法執行此戰術命令，會繼續原有命令。',
   'toast.marked': '{name}已被標記。士兵對其傷害 +10%，持續 6 秒。',
