@@ -1,0 +1,77 @@
+{
+  "operationWorkflow": "PASS 原生點選、命令接受與實際位移",
+  "rescueOutcome": "FAIL 原兩人同時刻死亡；157無傷害",
+  "stageEvidence": [
+    {
+      "stage": "INTENT",
+      "evidence": {
+        "stage": "INTENT",
+        "actor": 140,
+        "action": "移開阻路投石車",
+        "destination": {
+          "x": 21.561978746588046,
+          "y": 24.232792362239888
+        }
+      }
+    },
+    {
+      "stage": "COMMAND_SENT",
+      "evidence": {
+        "stage": "COMMAND_SENT",
+        "actor": 140,
+        "destination": {
+          "x": 21.561978746588046,
+          "y": 24.232792362239888
+        }
+      }
+    },
+    {
+      "stage": "COMMAND_ACCEPTED",
+      "evidence": {
+        "stage": "COMMAND_ACCEPTED",
+        "actor": 140,
+        "state": "move",
+        "targetPos": {
+          "x": 21.56197851044791,
+          "y": 24.232792479651312
+        },
+        "order": null
+      }
+    },
+    {
+      "stage": "EXECUTED",
+      "evidence": {
+        "blockerDisplacement": 0.6456571252557338,
+        "finalDistanceFromRequestedPoint": 0.6972072504079879,
+        "fullyArrived": false
+      }
+    },
+    {
+      "stage": "EFFECT_OBSERVED",
+      "evidence": {
+        "workers": 20,
+        "deaths": [
+          {
+            "at": 611.8500999998488,
+            "id": 115,
+            "source": 200,
+            "sourceType": "spearman"
+          },
+          {
+            "at": 611.9500999998487,
+            "id": 92,
+            "source": 192,
+            "sourceType": "guard"
+          }
+        ],
+        "guard157DamageEvents": 0,
+        "extraCoreLossVersusGuard": 22.31999999999971
+      }
+    }
+  ],
+  "limits": "單一落點短測；未證明所有移開策略無效，亦未清開完整通道；不改尋路碰撞或傷害",
+  "sourceRawSHA256": "e474658339be4ac27849119045e108882d9d2904f1bb9a0bdbb292fdeda02912",
+  "application": "e732586d8d8b737adbcc8e61d4539f9a60bf5405",
+  "verifiedBuildFiles": 172,
+  "newGameCode": false
+}
