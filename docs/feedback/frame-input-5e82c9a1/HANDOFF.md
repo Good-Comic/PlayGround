@@ -11,3 +11,5 @@
 驗證：172檔既有正式構建SHA-256重新核對PASS；Chromium原生5秒前綴MATCH；封存資料與候選段稽核PASS。沒有新構建、完整波次、100／200性能或新救援成效驗收。首次工具呼叫因環境ready訊號與命令環境切換短暫不一致而未執行；工作區可用後一次重試成功，未冒稱該次已核對遠端。
 
 下一項最高價值工作：評估這0.828格局部縮短的實際價值與成本，優先檢查能否用既有指揮避開投石車起始阻擋，避免為微小路徑平滑增添每幀負擔；未批准語義仍SPEC_DECISION_REQUIRED。停止為AGENT_EARLY_STOP，非額度／環境阻塞；AUTO_RESUME_AVAILABLE=false、QUOTA_PERCENT_UNKNOWN。
+
+證據遠端37b83408c866f11c48dce9697e9727591173b70d；CAS v481已釋放，收據c51ae452aa4684efde92ba503129c0ee2d7b5637。最終交接SHA由遠端核實，不遞迴更新自身SHA。
