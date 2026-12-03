@@ -234,8 +234,17 @@ export class Game {
       for (const key of keys) if (source[key] !== undefined) out[key] = source[key];
       return out;
     };
+    const pendingMoveNotices = new Map();
+    for (const unit of this.units) {
+      if (!unit.alive || unit.team !== 'player' || unit.state !== 'move' || unit.tacticalOrder) continue;
+      const notice = this.moveCommandFeedback?.get(unit.targetPos);
+      if (!notice || notice.shown) continue;
+      if (!pendingMoveNotices.has(notice)) pendingMoveNotices.set(notice, []);
+      pendingMoveNotices.get(notice).push(unit.id);
+    }
     return {
       version: 1,
+      ...(pendingMoveNotices.size ? { pendingMoveNotices: [...pendingMoveNotices.values()] } : {}),
       navigationQueue: [...(this.navigationQueue || [])],
       controlGroups: Object.fromEntries(Object.entries(this.controlGroups||{}).map(([k,v])=>[k,[...v]])),
       savedAt: Date.now(),
@@ -523,6 +532,22 @@ export class Game {
       unit.buildTarget = resolve(saved.buildTarget);
       unit.dropTarget = resolve(saved.dropTarget);
       unit.targetPos = saved.targetPos ? { ...saved.targetPos } : null;
+    }
+    this.moveCommandFeedback = new WeakMap();
+    const noticeGroups = snapshot.pendingMoveNotices;
+    if (Array.isArray(noticeGroups) && noticeGroups.length <= this.units.length) {
+      for (const ids of noticeGroups) {
+        if (!Array.isArray(ids) || ids.length > this.units.length) continue;
+        const feedback = { shown: false };
+        for (const id of ids) {
+          const unit = byKind.unit.get(id);
+          if (!unit?.alive || unit.team !== 'player' || unit.state !== 'move' || unit.tacticalOrder) continue;
+          const target = unit.targetPos;
+          if (target && Number.isFinite(target.x) && Number.isFinite(target.y) && !this.moveCommandFeedback.has(target)) {
+            this.moveCommandFeedback.set(target, feedback);
+          }
+        }
+      }
     }
     // Restore gameplay transients only after all entity references exist.
     const finiteFields = (value, fields) => value && fields.every(k => Number.isFinite(value[k]));
