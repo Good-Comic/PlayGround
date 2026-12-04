@@ -1572,7 +1572,7 @@ export class Game {
         const distance=dist(u.x,u.y,tx,ty),stop=range?Math.max(0,distance-range*.98):distance;
         const goal=distance?{x:u.x+(tx-u.x)/distance*stop,y:u.y+(ty-u.y)/distance*stop}:{x:tx,y:ty};
         if(walkable(goal.x,goal.y) && segmentClear(walkable,u,goal)) {
-          nav.status='ready';nav.points=[goal];nav.goal=goal;nav.stalled=0;
+          nav.status='ready';nav.points=[goal];nav.goal=goal;nav.stalled=0;nav.crowdDetour=false;
           if(this.navigationStats){this.navigationStats.directRoutes++;this.navigationStats.totalDirectRoutes++;}
         }
       }
@@ -1585,7 +1585,13 @@ export class Game {
       this.navigationQueue.shift();this.navigationQueued.delete(u.id);
       this.navigationBudget = (this.navigationBudget ?? 2)-1;
       const searchStart = performance.now();
-      const occupied = this.crowd && u._avoidCrowdUntil > this.time ? this.crowd.nearby(u,2).filter(v=>['idle','hold','gather'].includes(v.state)) : [];
+      const occupied = this.crowd && u._avoidCrowdUntil > this.time ? this.crowd.nearby(u, 2).filter(v => {
+        if (['idle', 'hold', 'gather'].includes(v.state)) return true;
+        if (u.state !== 'attack' || v.team !== u.team || v.state !== 'attack' ||
+            !v.target?.alive || v.target.team === v.team) return false;
+        const range = this.unitRange(v) + (v.target.w ? (v.team === 'player' ? -.1 : 0) : (v.target.typeDef.radius || .2));
+        return this.distanceTo(v, v.target) <= range;
+      }) : [];
       const planWalkable=(x,y)=>walkable(x,y) && occupied.every(v=>dist(x,y,v.x,v.y)>=(u.typeDef.radius||.24)+(v.typeDef.radius||.24));
       planWalkable.segment=(a,b)=>walkable.segment(a,b) && occupied.every(v=>{
         const dx=b.x-a.x,dy=b.y-a.y,len=dx*dx+dy*dy,t=len?clamp(((v.x-a.x)*dx+(v.y-a.y)*dy)/len,0,1):0;
@@ -1597,7 +1603,7 @@ export class Game {
         this.navigationStats.expanded += path.expanded; this.navigationStats.ms += performance.now()-searchStart;
       }
       if(occupied.length && path.status==='unreachable') {nav.status='pending';nav.retryAt=this.time+1;return 'pending';}
-      Object.assign(nav, path);nav.stalled=0;
+      Object.assign(nav, path);nav.stalled=0;nav.crowdDetour=occupied.length>0;
       nav.retryAt=this.time+(path.status==='ready'?0:2);
     }
     if (nav.status !== 'ready') return nav.status;
@@ -1607,7 +1613,7 @@ export class Game {
       return 'arrived';
     }
     // Skip only fully collision-checked segments, never snap a unit to a waypoint.
-    while(nav.points.length>1 && segmentClear(walkable,u,nav.points[1])) nav.points.shift();
+    while(!nav.crowdDetour && nav.points.length>1 && segmentClear(walkable,u,nav.points[1])) nav.points.shift();
     const p=nav.points[0], d=dist(u.x,u.y,p.x,p.y), step=Math.min(d,this.unitSpeed(u)*dt);
     const desired={x:u.x+(p.x-u.x)/d*step,y:u.y+(p.y-u.y)/d*step};
     u._heading={x:(p.x-u.x)/d,y:(p.y-u.y)/d};

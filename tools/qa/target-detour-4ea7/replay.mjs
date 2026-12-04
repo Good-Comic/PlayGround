@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {setup,clickPoint,run} from './fixture.mjs';
+globalThis.document ??= {documentElement:{dataset:{}},dispatchEvent(){}};
+globalThis.window ??= {innerWidth:1440,innerHeight:900};
+const {Game}=await import(process.env.DETOUR_GAME || '../../../js/game.js');
+const fixture=setup(new Game());
+const {game,actor,allies,target}=fixture;
+game.setSelection([actor,...allies]);
+const point=clickPoint(game,target);
+game.issueCommand(point.x,point.y);
+const result=run(fixture);
+console.log(JSON.stringify(result,null,2));
+assert.ok(result.accepted);
+assert.ok(result.replans>0);
+assert.equal(result.staticIllegal,0);
+assert.equal(result.bodyCrossings,0);
+assert.ok(result.hits.length>0);
+assert.ok(result.maxSearches<=2);
