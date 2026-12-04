@@ -6,7 +6,7 @@ const mime = {'.js':'text/javascript','.mjs':'text/javascript','.html':'text/htm
 (async()=>{
   const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox'],headless:true});
   try{
-    const page=await browser.newPage({viewport:{width:1440,height:900}});
+    const page=await browser.newPage({viewport:{width:Number(process.env.VIEWPORT_WIDTH||1440),height:Number(process.env.VIEWPORT_HEIGHT||900)}});
     const errors=[];
     page.on('pageerror',e=>errors.push(String(e)));
     await page.route('http://localhost/**',async(route)=>{
@@ -41,6 +41,7 @@ const mime = {'.js':'text/javascript','.mjs':'text/javascript','.html':'text/htm
       if(i>0)await page.keyboard.up('Shift');
     }
     const result=await page.evaluate(()=>__run(__case));
+    if(process.env.CAPTURE) await page.screenshot({path:process.env.CAPTURE});
     console.log(JSON.stringify({points,result,errors},null,2));
     if(!result.accepted||errors.length)process.exitCode=1;
   }finally{await browser.close();}
