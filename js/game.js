@@ -507,7 +507,9 @@ export class Game {
       const order=saved.tacticalOrder;
       const point=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=0&&p.y>=0&&p.x<this.world.size&&p.y<this.world.size;
       unit.tacticalOrder = order&&['attackMove','guard','patrol'].includes(order.type)&&point(order.destination)&&point(order.origin)&&[0,1].includes(order.leg)&&(order.type!=='guard'||Number.isSafeInteger(order.protectedId)) ? JSON.parse(JSON.stringify(order)) : null;
-      unit.suspendedGuard = saved.manualAttack && validGuardOrder(saved.suspendedGuard, this.world.size) ? JSON.parse(JSON.stringify(saved.suspendedGuard)) : null;
+      // A kill clears manualAttack before the next unit update resumes the original guard.
+      unit.suspendedGuard = unit.alive && unit.team === 'player' && !unit.tacticalOrder &&
+        validGuardOrder(saved.suspendedGuard, this.world.size) ? JSON.parse(JSON.stringify(saved.suspendedGuard)) : null;
       unit.typeDef = UNIT_TYPES[saved.type];
       restoreMovement(unit, saved.movement, this.world.size);
       if (saved.archerReadyAt !== undefined) unit.archerReadyAt = Number.isFinite(saved.archerReadyAt) && saved.archerReadyAt >= 0 && saved.archerReadyAt <= this.time + Math.max(0, unit.cooldown || 0) + Math.max(0, this.effects.archerFirstShotDelay || 0) + 1e-6 ? saved.archerReadyAt : 0;
