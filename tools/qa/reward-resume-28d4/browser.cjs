@@ -43,7 +43,7 @@ async function main() {
     }));
     console.log(JSON.stringify({ restored }));
     assert.deepEqual(restored, { phase: 'boon', choices: pending.boonChoices, visible: true, cards: 3 });
-    if (screenshot) await page.screenshot({ path: screenshot });
+    if (screenshot) await page.screenshot({ path: screenshot, animations: 'disabled' });
     await page.click('#boon-grid .boon-card:nth-child(2)');
     await page.click('#btn-claim');
     const claimed = await page.evaluate(() => ({
