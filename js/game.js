@@ -378,9 +378,10 @@ export class Game {
         foodStore: saved.foodStore || 0, goldStore: saved.goldStore || 0,
       };
     }).filter(Boolean);
+    const restoredUnits = [];
     for (const saved of snapshot.units || []) {
-      if (!UNIT_TYPES[saved.type]) continue;
-      const unit = this.spawnUnit(saved.type, saved.x, saved.y, saved.team, { hero: saved.hero, expireIn: saved.expireIn });
+      // Saved positions already belong to this battle. Occupancy checks apply to new recruits.
+      const unit = this.createUnit(saved.type, saved.x, saved.y, saved.team, { hero: saved.hero, expireIn: saved.expireIn });
       if (!unit) continue;
       unit.id = saved.id;
       for (const [key, value] of Object.entries(saved)) {
@@ -392,6 +393,8 @@ export class Game {
       }
       unit.typeDef = UNIT_TYPES[saved.type];
       unit.selected = false;
+      this.units.push(unit);
+      restoredUnits.push({ unit, saved });
     }
     const byKind = {
       unit: new Map(this.units.map(unit => [unit.id, unit])),
@@ -399,9 +402,7 @@ export class Game {
       resource: worldNodes,
     };
     const resolve = ref => ref ? byKind[ref.kind]?.get(ref.id) || null : null;
-    for (const unit of this.units) {
-      const saved = (snapshot.units || []).find(entry => entry.id === unit.id);
-      if (!saved) continue;
+    for (const { unit, saved } of restoredUnits) {
       unit.target = resolve(saved.target);
       unit.gatherTarget = resolve(saved.gatherTarget);
       unit.buildTarget = resolve(saved.buildTarget);
@@ -548,13 +549,13 @@ export class Game {
     return b;
   }
 
-  spawnUnit(type, x, y, team = 'player', options = {}) {
+  createUnit(type, x, y, team = 'player', options = {}) {
     const def = UNIT_TYPES[type];
     if (!def) return null;
     const maxHp = team === 'enemy'
       ? Math.round(def.hp * this.computeUnitHpMul(def, team))
       : this.computeUnitMaxHpFor(def, def.hp);
-    const u = {
+    return {
       id: this.nextId++, kind: 'unit', team, type, typeDef: def, combatAt: -99,
       x: clamp(x, 0.6, this.world.size - 0.6), y: clamp(y, 0.6, this.world.size - 0.6),
       hp: maxHp, maxHp, baseMaxHp: def.hp, pop: this.computeUnitPop(def),
@@ -573,6 +574,11 @@ export class Game {
       eventRegen: 0, buildingDamageMul: 1, convertResist: false, eventRetreat: 0,
       eventRetreatCd: 0, eventFireCd: 0, duel: false, chargeReady: true, chargeCd: 0,
     };
+  }
+
+  spawnUnit(type, x, y, team = 'player', options = {}) {
+    const u = this.createUnit(type, x, y, team, options);
+    if (!u) return null;
     const freeSpawn = (px,py) => this.isWalkable(px,py,u) && this.units.every(v=>!v.alive || dist(px,py,v.x,v.y)>=(u.typeDef.radius||.24)+(v.typeDef.radius||.24));
     if (!freeSpawn(u.x,u.y)) {
       let spawn = null;
