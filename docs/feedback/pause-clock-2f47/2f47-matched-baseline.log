@@ -1,0 +1,54 @@
+[
+  {
+    "phase": "prep",
+    "clockDelta": 5.999999999999987,
+    "runDelta": 0,
+    "frozenPrep": true,
+    "frozenWave": true,
+    "frozenCooldown": true,
+    "frozenResources": true,
+    "pausedSteps": 0,
+    "pausedRngCalls": 0,
+    "savedTime": 5.999999999999987,
+    "expectedSavedTime": 0,
+    "slowSpeed": 1.5299999999999998,
+    "pausedSpeed": 2.55,
+    "sameAfterResume": false
+  },
+  {
+    "phase": "wave",
+    "clockDelta": 5.999999999999987,
+    "runDelta": 0,
+    "frozenPrep": true,
+    "frozenWave": true,
+    "frozenCooldown": true,
+    "frozenResources": true,
+    "pausedSteps": 0,
+    "pausedRngCalls": 0,
+    "savedTime": 5.999999999999987,
+    "expectedSavedTime": 0,
+    "slowSpeed": 1.5299999999999998,
+    "pausedSpeed": 2.55,
+    "sameAfterResume": false
+  }
+]
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 5.999999999999987
+- 0
+
+    at file:///workspace/riftwatch-target-detour-4ea7/tools/qa/pause-clock-2f47/clock.mjs:59:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 5.999999999999987,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.19.0
