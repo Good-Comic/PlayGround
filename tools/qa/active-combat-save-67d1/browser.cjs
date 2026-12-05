@@ -39,7 +39,9 @@ async function main(){
       const source=g.spawnUnit('archer',u.x+3,u.y,'enemy');
       g.spawnProjectile(source.x,source.y,u,18,'enemy',1,source);
       g.zones.push({x:u.x,y:u.y,r:1.2,delay:.65,damage:16,source,kind:'boss',elapsed:.2,done:false});
-      return {hp:u.hp,id:u.id};
+      // Prevent new shots after loading. The historical source remains available for attribution.
+      source.alive=false;
+      return {hp:u.hp,id:u.id,loss:[18,16].reduce((sum,damage)=>sum+Math.max(1,damage-u.armor*.6),0)};
     });
     await page.click('#btn-save');
     const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('riftwatch.run.v1')));
@@ -63,7 +65,8 @@ async function main(){
       return u?.hp < hp && g.zones.some(zone=>zone.kind==='boss'&&zone.done===true);
     },initial);
     const after=await page.evaluate(()=>({hp:ageOfAsh.game.hero.hp,shots:ageOfAsh.game.projectiles.length}));
-    assert(after.hp<initial.hp);
+    assert(Math.abs(initial.hp-after.hp-initial.loss)<1e-8);
+    assert.equal(after.shots,0);
     assert.deepEqual(errors,[]);
     assert.deepEqual(missing,[]);
     console.log(JSON.stringify({locales,paused,pausedAfter,saved:{seed:saved.seed,time:saved.time,units:saved.units.length},restored,initial,after,errors,missing},null,2));
