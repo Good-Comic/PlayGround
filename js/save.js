@@ -1,4 +1,4 @@
-import { BIOMES, CIVILIZATIONS } from './data.js';
+import { BIOMES, BOONS, CIVILIZATIONS, MAX_BOONS } from './data.js';
 
 const SAVE_KEY = 'riftwatch.run.v1';
 
@@ -6,6 +6,16 @@ const SAVE_KEY = 'riftwatch.run.v1';
 const optionalArray = (value, valid = () => true) =>
   value == null || Array.isArray(value) && value.every(valid);
 const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+
+export function pendingBoonChoices(snapshot) {
+  if (snapshot.phase !== 'boon') return [];
+  const ids = snapshot.boonChoices;
+  const owned = Array.isArray(snapshot.boons) ? snapshot.boons : [];
+  if (!Array.isArray(ids) || ids.length < 1 || ids.length > 3 ||
+      new Set(ids).size !== ids.length || owned.length >= MAX_BOONS) return null;
+  const choices = ids.map(id => BOONS.find(boon => boon.id === id && !owned.includes(id)));
+  return choices.every(Boolean) ? choices : null;
+}
 
 function readSavedRun() {
   const raw = localStorage.getItem(SAVE_KEY);
@@ -20,7 +30,7 @@ function readSavedRun() {
   if (!optionalArray(snapshot.buildings, building => isRecord(building) && optionalArray(building.queue)) ||
       !optionalArray(snapshot.boons, id => typeof id === 'string') ||
       !optionalArray(snapshot.selection) ||
-      !optionalArray(snapshot.director?.assistLog)) return null;
+      !optionalArray(snapshot.director?.assistLog) || !pendingBoonChoices(snapshot)) return null;
   return snapshot;
 }
 

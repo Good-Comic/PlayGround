@@ -8,6 +8,7 @@ import {
 import { createWorld } from './world.js';
 import { NemesisDirector } from './director.js';
 import { t } from './i18n.js';
+import { pendingBoonChoices } from './save.js';
 import { clamp, dist, dist2, iso, lerp, mulberry32, pick, pointInRect, rand, randInt, seedFromDate, formatNumber } from './utils.js';
 
 const DEFAULT_EFFECTS = () => ({
@@ -185,6 +186,8 @@ export class Game {
       resources: { ...this.resources },
       effects: { ...this.effects },
       boons: this.boons.map(boon => boon.id),
+      boonChoices: this.boonChoices.map(boon => boon.id),
+      boonRerolls: this.boonRerolls,
       stats: { ...this.stats },
       waveIndex: this.waveIndex,
       phase: this.phase,
@@ -271,6 +274,8 @@ export class Game {
 
   restore(snapshot) {
     if (!snapshot || snapshot.version !== 1) throw new Error('Unsupported save version');
+    const choices = pendingBoonChoices(snapshot);
+    if (!choices) throw new Error('Save references invalid pending boon choices');
     const civ = CIVILIZATIONS.find(c => c.id === snapshot.civId);
     const biome = BIOMES.find(b => b.id === snapshot.biomeId);
     if (!civ || !biome) throw new Error('Save references unknown civilization or biome');
@@ -291,6 +296,9 @@ export class Game {
     this.resources = { ...snapshot.resources };
     this.effects = { ...snapshot.effects };
     this.boons = BOONS.filter(boon => snapshot.boons?.includes(boon.id));
+    this.boonChoices = choices;
+    this.boonRerolls = choices.length && Number.isSafeInteger(snapshot.boonRerolls) && snapshot.boonRerolls >= 0
+      ? snapshot.boonRerolls : 0;
     this.stats = { ...snapshot.stats };
     this.buildings = [];
     this.units = [];
