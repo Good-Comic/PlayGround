@@ -258,6 +258,14 @@ export class Game {
         targetPos: unit.targetPos ? { ...unit.targetPos } : null,
       })),
       buildings: this.buildings.map(building => pick(building, buildingKeys)),
+      projectiles: this.projectiles.filter(p => p.alive).map(p => ({
+        ...pick(p, ['x', 'y', 'tx', 'ty', 'team', 'damage', 'speed', 'alive', 'scale']),
+        target: ref(p.target), source: ref(p.source),
+      })),
+      zones: this.zones.map(z => ({
+        ...pick(z, ['x', 'y', 'r', 'delay', 'elapsed', 'damage', 'kind', 'done', 'persist', 'duration']),
+        source: ref(z.source),
+      })),
     };
   }
 
@@ -400,6 +408,26 @@ export class Game {
       unit.dropTarget = resolve(saved.dropTarget);
       unit.targetPos = saved.targetPos ? { ...saved.targetPos } : null;
     }
+    const combatRef = ref => ref && (ref.kind === 'unit' || ref.kind === 'building') ? resolve(ref) : null;
+    const finite = (record, fields) => record && fields.every(key => Number.isFinite(record[key]));
+    const list = value => Array.isArray(value) ? value : [];
+    this.projectiles = list(snapshot.projectiles).flatMap(p => {
+      if (!finite(p, ['x', 'y', 'tx', 'ty', 'damage', 'speed', 'scale']) ||
+          p.speed <= 0 || p.damage < 0 || p.alive !== true) return [];
+      const target = combatRef(p.target);
+      if (!target?.alive) return [];
+      return [{ x:p.x, y:p.y, tx:p.tx, ty:p.ty, team:p.team, damage:p.damage, speed:p.speed,
+        alive:true, scale:p.scale, target, source:combatRef(p.source) }];
+    });
+    this.zones = list(snapshot.zones).flatMap(z => {
+      if (!finite(z, ['x', 'y', 'r', 'delay', 'elapsed', 'damage']) ||
+          z.r < 0 || z.delay < 0 || z.elapsed < 0 || z.damage < 0 || typeof z.kind !== 'string') return [];
+      const persist = z.persist === true;
+      const duration = Number.isFinite(z.duration) && z.duration > 0 ? z.duration : 60;
+      if (z.elapsed >= (persist ? duration : z.delay + .9)) return [];
+      return [{ x:z.x, y:z.y, r:z.r, delay:z.delay, elapsed:z.elapsed, damage:z.damage, kind:z.kind,
+        done:z.done === true, persist, ...(persist ? { duration } : {}), source:combatRef(z.source) }];
+    });
     this.hero = snapshot.heroId ? byKind.unit.get(snapshot.heroId) || null : null;
     this.selection = (snapshot.selection || []).map(resolve).filter(Boolean);
     for (const entity of this.selection) entity.selected = true;
