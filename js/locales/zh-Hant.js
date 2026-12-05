@@ -13,7 +13,7 @@ export const ui = {
   'menu.seed': '種子',
   'menu.seedPlaceholder': '隨機',
   'menu.seedHint': '相同種子，相同邊境。',
-  'menu.start': 'Start Game',
+  'menu.start': '開始遊戲',
   'menu.howto': '玩法說明',
   'menu.continue': '繼續遠征',
   'menu.settings': '設定',
