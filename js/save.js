@@ -5,7 +5,8 @@ export function hasSavedRun() {
     const raw = localStorage.getItem(SAVE_KEY);
     if (!raw) return false;
     const snapshot = JSON.parse(raw);
-    return snapshot?.version === 1 && !!snapshot.seed && !!snapshot.civId && !!snapshot.biomeId;
+    return snapshot?.version === 1 && Number.isInteger(snapshot.seed) && snapshot.seed >= 0 &&
+      snapshot.seed <= 0xffffffff && !!snapshot.civId && !!snapshot.biomeId;
   } catch {
     return false;
   }
