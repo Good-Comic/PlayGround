@@ -160,7 +160,7 @@ export class Game {
       'id', 'team', 'type', 'x', 'y', 'hp', 'maxHp', 'baseMaxHp', 'pop', 'armor', 'attack',
       'state', 'carry', 'carryType', 'cooldown', 'attackAnim', 'walkPhase', 'facing', 'hitFlash',
       'alive', 'retargetTimer', 'hold', 'idleTimer', 'buildingHint', 'hero', 'shield', 'shieldTime',
-      'marked', 'slowUntil', 'shots', 'rescueUsed', 'expireIn', 'bossSkillTimer', 'rageStage',
+      'marked', 'slowUntil', 'slowAmount', 'shots', 'rescueUsed', 'expireIn', 'bossSkillTimer', 'rageStage',
       'summoned', 'markCd', 'aegisCd', 'eventFlags', 'eventSpeedMul', 'eventAttackSpeedMul',
       'eventRegen', 'buildingDamageMul', 'convertResist', 'eventRetreat', 'eventRetreatCd',
       'eventFireCd', 'duel', 'chargeReady', 'chargeCd', 'combatAt', 'kiteCount', 'moraleUsed',
@@ -378,6 +378,9 @@ export class Game {
       for (const [key, value] of Object.entries(saved)) {
         if (['target', 'gatherTarget', 'buildTarget', 'dropTarget', 'typeDef', 'selected'].includes(key)) continue;
         unit[key] = value;
+      }
+      if (!Number.isFinite(unit.slowAmount) || unit.slowAmount < 0 || unit.slowAmount > 1) {
+        delete unit.slowAmount;
       }
       unit.typeDef = UNIT_TYPES[saved.type];
       unit.selected = false;

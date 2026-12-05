@@ -1,0 +1,58 @@
+[
+  {
+    "label": "減速",
+    "before": 1.5299999999999998,
+    "after": 2.1675,
+    "remaining": 1.5,
+    "expiredSpeed": 2.55,
+    "baseSpeed": 2.55,
+    "expected": 1.5299999999999998
+  },
+  {
+    "label": "完全暈眩",
+    "before": 0,
+    "after": 2.1675,
+    "remaining": 1.5,
+    "expiredSpeed": 2.55,
+    "baseSpeed": 2.55,
+    "expected": 0
+  },
+  {
+    "label": "舊存檔",
+    "before": 1.5299999999999998,
+    "after": 2.1675,
+    "remaining": 1.5,
+    "expiredSpeed": 2.55,
+    "baseSpeed": 2.55,
+    "expected": 2.1675
+  },
+  {
+    "label": "無效強度",
+    "before": 1.5299999999999998,
+    "after": -20.4,
+    "remaining": 1.5,
+    "expiredSpeed": 2.55,
+    "baseSpeed": 2.55,
+    "expected": 2.1675
+  }
+]
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: 減速
++ actual - expected
+
++ 2.1675
+- 1.5299999999999998
+
+    at file:///workspace/riftwatch-target-detour-4ea7/tools/qa/pause-review-39de/slow-save.mjs:30:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 2.1675,
+  expected: 1.5299999999999998,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.19.0
