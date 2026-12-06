@@ -1,0 +1,452 @@
+{
+  "sourceCommit": "acab83ca20a34908f2f53d3e541db7c4700aba4f",
+  "sha256": "bf1c56df685c793fb9485f2d45f67ac774bbe40bb93ee2f9ccb3e7846d9b75b8",
+  "targetId": 127,
+  "limit": 30,
+  "results": [
+    {
+      "name": "hold",
+      "commanded": [],
+      "retained": [
+        16,
+        24,
+        70
+      ],
+      "targetHP": 103,
+      "hits": 0,
+      "damage": 0,
+      "killAt": null,
+      "killedBy": null,
+      "coreLoss": 1352.405,
+      "deltaFromControl": 0,
+      "remainingRams": [
+        127,
+        135,
+        150,
+        151
+      ],
+      "issues": [
+        "解除指定威脅"
+      ]
+    },
+    {
+      "name": "siege-only",
+      "commanded": [
+        131
+      ],
+      "retained": [
+        16,
+        24,
+        70
+      ],
+      "targetHP": 0,
+      "hits": 6,
+      "damage": 108,
+      "killAt": 473.183,
+      "killedBy": 17,
+      "coreLoss": 1295.5,
+      "deltaFromControl": -56.905,
+      "remainingRams": [
+        135,
+        150,
+        151
+      ],
+      "issues": []
+    },
+    {
+      "name": "siege-and-one-guard",
+      "commanded": [
+        131,
+        70
+      ],
+      "retained": [
+        16,
+        24
+      ],
+      "targetHP": 0,
+      "hits": 24,
+      "damage": 126,
+      "killAt": 473.683,
+      "killedBy": 72,
+      "coreLoss": 1356.1,
+      "deltaFromControl": 3.695,
+      "remainingRams": [
+        135,
+        150,
+        151
+      ],
+      "issues": [
+        "城心代價"
+      ]
+    },
+    {
+      "name": "siege-and-three-guards",
+      "commanded": [
+        131,
+        16,
+        24,
+        70
+      ],
+      "retained": [],
+      "targetHP": 0,
+      "hits": 59,
+      "damage": 161,
+      "killAt": 473.683,
+      "killedBy": 72,
+      "coreLoss": 1363.42,
+      "deltaFromControl": 11.015,
+      "remainingRams": [
+        135,
+        150,
+        151
+      ],
+      "issues": [
+        "城心代價"
+      ]
+    }
+  ],
+  "ledger": [
+    {
+      "item": 1,
+      "name": "hold",
+      "kind": "場景配對",
+      "verdict": "PASS",
+      "evidence": "同一原生存檔、波次、RNG、城心與目標生命",
+      "action": "下一輪沿用相同起點比較時機"
+    },
+    {
+      "item": 2,
+      "name": "hold",
+      "kind": "輸入與接受",
+      "verdict": "CONTROL",
+      "evidence": [],
+      "action": "持續使用可點選的敵軍與原生命令"
+    },
+    {
+      "item": 3,
+      "name": "hold",
+      "kind": "護衛分工",
+      "verdict": "PASS",
+      "evidence": {
+        "attackers": [],
+        "retained": [
+          16,
+          24,
+          70
+        ],
+        "suspended": [],
+        "atEnd": [
+          [
+            16,
+            1
+          ],
+          [
+            24,
+            1
+          ],
+          [
+            70,
+            1
+          ]
+        ]
+      },
+      "action": "保留沒有出擊的護衛，單獨驗證命令與回防"
+    },
+    {
+      "item": 4,
+      "name": "hold",
+      "kind": "有效傷害",
+      "verdict": "CONTROL",
+      "evidence": {
+        "hits": 0,
+        "damage": 0
+      },
+      "action": "以命中來源核對指令是否生效，避免只看指令接受"
+    },
+    {
+      "item": 5,
+      "name": "hold",
+      "kind": "解除指定威脅",
+      "verdict": "FAIL",
+      "evidence": {
+        "targetHP": 103
+      },
+      "action": "目標仍存活則記錄殘血與剩餘時間"
+    },
+    {
+      "item": 6,
+      "name": "hold",
+      "kind": "城心代價",
+      "verdict": "CONTROL",
+      "evidence": {
+        "coreLoss": 1352.405,
+        "deltaFromControl": 0
+      },
+      "action": "優先保留城心生命，再衡量是否擊破指定目標"
+    },
+    {
+      "item": 7,
+      "name": "siege-only",
+      "kind": "場景配對",
+      "verdict": "PASS",
+      "evidence": "同一原生存檔、波次、RNG、城心與目標生命",
+      "action": "下一輪沿用相同起點比較時機"
+    },
+    {
+      "item": 8,
+      "name": "siege-only",
+      "kind": "輸入與接受",
+      "verdict": "PASS",
+      "evidence": [
+        131
+      ],
+      "action": "持續使用可點選的敵軍與原生命令"
+    },
+    {
+      "item": 9,
+      "name": "siege-only",
+      "kind": "護衛分工",
+      "verdict": "PASS",
+      "evidence": {
+        "attackers": [
+          131
+        ],
+        "retained": [
+          16,
+          24,
+          70
+        ],
+        "suspended": [],
+        "atEnd": [
+          [
+            16,
+            1
+          ],
+          [
+            24,
+            1
+          ],
+          [
+            70,
+            1
+          ]
+        ]
+      },
+      "action": "保留沒有出擊的護衛，單獨驗證命令與回防"
+    },
+    {
+      "item": 10,
+      "name": "siege-only",
+      "kind": "有效傷害",
+      "verdict": "PASS",
+      "evidence": {
+        "hits": 6,
+        "damage": 108
+      },
+      "action": "以命中來源核對指令是否生效，避免只看指令接受"
+    },
+    {
+      "item": 11,
+      "name": "siege-only",
+      "kind": "解除指定威脅",
+      "verdict": "PASS",
+      "evidence": {
+        "time": 473.1834333333082,
+        "attacker": 17,
+        "damage": 1,
+        "lethal": true
+      },
+      "action": "目標仍存活則記錄殘血與剩餘時間"
+    },
+    {
+      "item": 12,
+      "name": "siege-only",
+      "kind": "城心代價",
+      "verdict": "PASS",
+      "evidence": {
+        "coreLoss": 1295.5,
+        "deltaFromControl": -56.905
+      },
+      "action": "優先保留城心生命，再衡量是否擊破指定目標"
+    },
+    {
+      "item": 13,
+      "name": "siege-and-one-guard",
+      "kind": "場景配對",
+      "verdict": "PASS",
+      "evidence": "同一原生存檔、波次、RNG、城心與目標生命",
+      "action": "下一輪沿用相同起點比較時機"
+    },
+    {
+      "item": 14,
+      "name": "siege-and-one-guard",
+      "kind": "輸入與接受",
+      "verdict": "PASS",
+      "evidence": [
+        131,
+        70
+      ],
+      "action": "持續使用可點選的敵軍與原生命令"
+    },
+    {
+      "item": 15,
+      "name": "siege-and-one-guard",
+      "kind": "護衛分工",
+      "verdict": "PASS",
+      "evidence": {
+        "attackers": [
+          131,
+          70
+        ],
+        "retained": [
+          16,
+          24
+        ],
+        "suspended": [
+          70
+        ],
+        "atEnd": [
+          [
+            16,
+            1
+          ],
+          [
+            24,
+            1
+          ],
+          [
+            70,
+            1
+          ]
+        ]
+      },
+      "action": "保留沒有出擊的護衛，單獨驗證命令與回防"
+    },
+    {
+      "item": 16,
+      "name": "siege-and-one-guard",
+      "kind": "有效傷害",
+      "verdict": "PASS",
+      "evidence": {
+        "hits": 24,
+        "damage": 126
+      },
+      "action": "以命中來源核對指令是否生效，避免只看指令接受"
+    },
+    {
+      "item": 17,
+      "name": "siege-and-one-guard",
+      "kind": "解除指定威脅",
+      "verdict": "PASS",
+      "evidence": {
+        "time": 473.68343333330773,
+        "attacker": 72,
+        "damage": 1,
+        "lethal": true
+      },
+      "action": "目標仍存活則記錄殘血與剩餘時間"
+    },
+    {
+      "item": 18,
+      "name": "siege-and-one-guard",
+      "kind": "城心代價",
+      "verdict": "FAIL",
+      "evidence": {
+        "coreLoss": 1356.1,
+        "deltaFromControl": 3.695
+      },
+      "action": "優先保留城心生命，再衡量是否擊破指定目標"
+    },
+    {
+      "item": 19,
+      "name": "siege-and-three-guards",
+      "kind": "場景配對",
+      "verdict": "PASS",
+      "evidence": "同一原生存檔、波次、RNG、城心與目標生命",
+      "action": "下一輪沿用相同起點比較時機"
+    },
+    {
+      "item": 20,
+      "name": "siege-and-three-guards",
+      "kind": "輸入與接受",
+      "verdict": "PASS",
+      "evidence": [
+        131,
+        16,
+        24,
+        70
+      ],
+      "action": "持續使用可點選的敵軍與原生命令"
+    },
+    {
+      "item": 21,
+      "name": "siege-and-three-guards",
+      "kind": "護衛分工",
+      "verdict": "PASS",
+      "evidence": {
+        "attackers": [
+          131,
+          16,
+          24,
+          70
+        ],
+        "retained": [],
+        "suspended": [
+          16,
+          24,
+          70
+        ],
+        "atEnd": [
+          [
+            16,
+            1
+          ],
+          [
+            24,
+            1
+          ],
+          [
+            70,
+            1
+          ]
+        ]
+      },
+      "action": "保留沒有出擊的護衛，單獨驗證命令與回防"
+    },
+    {
+      "item": 22,
+      "name": "siege-and-three-guards",
+      "kind": "有效傷害",
+      "verdict": "PASS",
+      "evidence": {
+        "hits": 59,
+        "damage": 161
+      },
+      "action": "以命中來源核對指令是否生效，避免只看指令接受"
+    },
+    {
+      "item": 23,
+      "name": "siege-and-three-guards",
+      "kind": "解除指定威脅",
+      "verdict": "PASS",
+      "evidence": {
+        "time": 473.68343333330773,
+        "attacker": 72,
+        "damage": 1,
+        "lethal": true
+      },
+      "action": "目標仍存活則記錄殘血與剩餘時間"
+    },
+    {
+      "item": 24,
+      "name": "siege-and-three-guards",
+      "kind": "城心代價",
+      "verdict": "FAIL",
+      "evidence": {
+        "coreLoss": 1363.42,
+        "deltaFromControl": 11.015
+      },
+      "action": "優先保留城心生命，再衡量是否擊破指定目標"
+    }
+  ]
+}
