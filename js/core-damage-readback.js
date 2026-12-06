@@ -116,7 +116,13 @@ export function observeCoreDamage(g) {
 }
 
 const displayLoss = loss => loss < .01 ? '<0.01' : Number(loss.toFixed(2));
-const showPeak = view => !!view && view.peak?.loss > view.loss && displayLoss(view.peak.loss) !== displayLoss(view.loss);
+function showPeak(view) {
+  const peak = view?.peak;
+  if (!peak) return false;
+  const differentSource = peak.sourceId != null && peak.sourceId !== view.sourceId;
+  const differentLoss = peak.loss > view.loss && displayLoss(peak.loss) !== displayLoss(view.loss);
+  return differentSource || differentLoss;
+}
 function rowText(row, key) {
   const damage = displayLoss(row.loss);
   const clock = Math.floor(row.at / 60) + ':' + String(Math.floor(row.at % 60)).padStart(2, '0');

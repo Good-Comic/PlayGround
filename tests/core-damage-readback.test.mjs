@@ -130,3 +130,24 @@ test('最大單次不是DPS或同來源加總，同值保留先記錄且UI不重
   const v = o.view(); assert.equal(v.loss, 32); assert.equal(v.peak.loss, 32); assert.equal(v.peak.at, 1); assert.equal(v.at, 3);
   assert.equal(coreDamageText(v).includes('\n'), false);
 });
+
+test('同額但不同可見敵軍的城心傷害保留兩個可選來源', () => {
+  const game = fresh();
+  const first = enemy(game, 'ram'), last = enemy(game, 'militia');
+  const core = game.getTownCenter();
+  const observer = observeCoreDamage(game);
+  const raw = core.armor * 0.6 + 32;
+  game.isVisible = () => true;
+  game.applyDamage(core, raw, first, 'melee');
+  game.applyDamage(core, raw, last, 'melee');
+
+  const view = observer.view();
+  assert.equal(view.peak.loss, view.loss);
+  assert.equal(view.peak.sourceId, first.id);
+  assert.equal(view.sourceId, last.id);
+  assert(coreDamageText(view).includes('\n'));
+  assert(observer.captureAction('peak', view.peak.token, 'view').ok);
+
+  game.isVisible = unit => unit !== first;
+  assert.equal(coreDamageText(observer.view()).includes('\n'), false);
+});
