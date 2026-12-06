@@ -62,3 +62,27 @@ test('aegis shields allies inside the previewed range only',()=>{
   assert.equal(far.shield,0);
   assert.equal(inside.hero.aegisCd,60);
 });
+
+test('兩個技能的預覽外圈與各方向實際施放距離一致', async () => {
+  const { Renderer } = await import('../js/renderer.js');
+  for (const id of ['mark', 'aegis']) {
+    const game = arena();
+    const ellipses = [];
+    const renderer = Object.assign(Object.create(Renderer.prototype), {
+      w: 1600, h: 1000,
+      ctx: new Proxy({ ellipse: (...args) => ellipses.push(args) }, {
+        get: (target, key) => target[key] ?? (() => {})
+      }),
+    });
+    game.camera.zoom = 0.85;
+    game.previewHeroSkill(id);
+    renderer.drawSelectionMarks(game);
+    const [cx, cy, rx, ry] = ellipses[0];
+    const { radius } = HERO_SKILLS[id];
+    for (const angle of [0, Math.PI / 4, Math.PI / 2, Math.PI * 3 / 4]) {
+      const point = renderer.screen(game, game.hero.x + Math.cos(angle) * radius, game.hero.y + Math.sin(angle) * radius);
+      const ratio = Math.hypot((point.x - cx) / rx, (point.y - cy) / ry);
+      assert(Math.abs(ratio - 1) < 1e-9, `${id} @ ${angle} projects to ${ratio} outer radii`);
+    }
+  }
+});

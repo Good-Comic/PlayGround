@@ -692,8 +692,9 @@ export class Renderer {
     if (!preview || !hero?.alive) return;
     const ctx = this.ctx, z = game.camera.zoom;
     const p = this.screen(game, hero.x, hero.y);
-    const rx = preview.radius * 32 * z;
-    const ry = preview.radius * 16 * z;
+    const radius = preview.radius * Math.SQRT2 * z;
+    const rx = radius * HALF_W;
+    const ry = radius * HALF_H;
     ctx.save();
     ctx.fillStyle = `rgba(${preview.rangeColor},0.08)`;
     ctx.strokeStyle = `rgba(${preview.rangeColor},0.82)`;
