@@ -35,7 +35,7 @@ export function sendRescue(g) {
 }
 export function drawRescue(ctx,g,project) {
   const p=g.expedition;if(!p||p.rescued>=2)return;const s=project(p.x,p.y),z=g.camera.zoom;
-  ctx.save();ctx.translate(s.x,s.y);ctx.strokeStyle='#f1d784';ctx.fillStyle='#29251c';ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.beginPath();ctx.ellipse(0,0,20*z,10*z,0,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-45*z);ctx.lineTo(27*z,-35*z);ctx.lineTo(0,-25*z);ctx.closePath();ctx.fill();ctx.stroke();ctx.font='bold 13px sans-serif';ctx.textAlign='center';ctx.fillStyle='#fff2c7';ctx.fillText('+2',12*z,-32*z);ctx.restore();
+  ctx.save();ctx.translate(s.x,s.y);ctx.strokeStyle='#f1d784';ctx.fillStyle='#29251c';ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.beginPath();ctx.ellipse(0,0,20*z,10*z,0,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-45*z);ctx.lineTo(27*z,-35*z);ctx.lineTo(0,-25*z);ctx.closePath();ctx.fill();ctx.stroke();ctx.font='bold 13px sans-serif';ctx.textAlign='center';ctx.fillStyle='#fff2c7';ctx.fillText(`+${2 - p.rescued}`,12*z,-32*z);ctx.restore();
 }
 export function installExpeditionUI(g,ui) {
   const box=document.createElement('section');box.id='rescue-expedition';box.hidden=true;box.innerHTML='<strong></strong><p></p><button type="button"></button>';document.body.append(box);
@@ -44,7 +44,7 @@ export function installExpeditionUI(g,ui) {
     const now=performance.now();if(now-last<100)return;last=now;const room=p.rescued>=2||g.hasPopulationRoom('villager');
     const near=g.hero?.alive&&Math.hypot(g.hero.x-p.x,g.hero.y-p.y)<=2;
     const state=[document.documentElement.lang,p.rescued,g.paused,g.hero?.alive,near,room,g.placement?.type].join('|');if(state===key)return;key=state;
-    box.querySelector('strong').textContent=t('rescue.title');box.querySelector('p').textContent=p.rescued>=2?t('rescue.done'):near&&!room?t('rescue.cap'):t('rescue.help',{count:p.rescued});box.querySelector('p').title=box.querySelector('p').textContent;button.textContent=t('rescue.go');button.disabled=g.paused||!!g.placement||!g.hero?.alive||p.rescued>=2;
+    box.querySelector('strong').textContent=t('rescue.title');box.querySelector('p').textContent=p.rescued>=2?t('rescue.done'):near&&!room?t('rescue.cap',{count:p.rescued}):t('rescue.help',{count:p.rescued});box.querySelector('p').title=box.querySelector('p').textContent;button.textContent=t('rescue.go');button.disabled=g.paused||!!g.placement||!g.hero?.alive||p.rescued>=2;
   };
   document.addEventListener('localechange',()=>{key='';last=0;});
 }
