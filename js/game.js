@@ -24,6 +24,7 @@ import { atlasBodyContains } from './sprite-atlas.js';
 import { ramBodyContains } from './ram-body-picking.js';
 import { HERO_SKILLS } from './hero-skills.js';
 const MAX_TARGET_BODY_RADIUS = Math.max(.2, ...Object.values(UNIT_TYPES).map(def => def.radius || .2));
+const MILITARY_BUILDINGS = new Set(['barracks', 'range', 'stable', 'workshop']);
 export { HERO_SKILLS } from './hero-skills.js';
 
 const DEFAULT_EFFECTS = () => ({
@@ -479,10 +480,21 @@ export class Game {
     this.buildings = (snapshot.buildings || []).map(saved => {
       const def = BUILDING_TYPES[saved.type];
       if (!def) return null;
+      const team = saved.team || 'player';
+      const baseMaxHp = saved.baseMaxHp ?? def.hp;
+      let { hp, maxHp } = saved;
+      // 舊版重算生命值時，可能漏掉馬扎爾的軍事建築修正。
+      if (this.civ.id === 'MAG' && team === 'player' && saved.alive !== false &&
+          MILITARY_BUILDINGS.has(saved.type) && maxHp > 0 &&
+          maxHp === Math.round(baseMaxHp * this.effects.buildingHpMul)) {
+        const correctedMaxHp = this.buildingMaxHp(saved.type, baseMaxHp);
+        hp *= correctedMaxHp / maxHp;
+        maxHp = correctedMaxHp;
+      }
       return {
-        id: saved.id, kind: 'building', team: saved.team || 'player', type: saved.type,
+        id: saved.id, kind: 'building', team, type: saved.type,
         typeDef: def, x: saved.x, y: saved.y, w: def.w, h: def.h,
-        hp: saved.hp, maxHp: saved.maxHp, baseMaxHp: saved.baseMaxHp ?? def.hp,
+        hp, maxHp, baseMaxHp,
         armor: saved.armor ?? def.armor ?? 6, construction: saved.construction ?? 1,
         alive: saved.alive !== false, selected: false, queue: (saved.queue || []).map(item => ({ ...item })),
         cooldown: saved.cooldown || 0, rally: saved.rally && Number.isFinite(saved.rally.x) && Number.isFinite(saved.rally.y) && saved.rally.x>=0 && saved.rally.y>=0 && saved.rally.x<this.world.size && saved.rally.y<this.world.size ? {...saved.rally} : null, hitFlash: saved.hitFlash || 0,
@@ -674,10 +686,14 @@ export class Game {
     return 1;
   }
 
+  buildingMaxHp(type, baseMaxHp) {
+    const militaryMul = MILITARY_BUILDINGS.has(type) ? this.effects.militaryBuildingHpMul ?? this.civ?.bonuses.militaryBuildingHpMul ?? 1 : 1;
+    return Math.round(baseMaxHp * this.effects.buildingHpMul * militaryMul);
+  }
+
   addBuilding(type, x, y, instant = false) {
     const def = BUILDING_TYPES[type];
-    const military = ['barracks', 'range', 'stable', 'workshop'].includes(type);
-    const newMaxHp = Math.round(def.hp * this.effects.buildingHpMul * (military ? this.effects.militaryBuildingHpMul : 1));
+    const newMaxHp = this.buildingMaxHp(type, def.hp);
     const b = {
       id: this.nextId++, kind: 'building', team: 'player', type, typeDef: def,
       x, y, w: def.w, h: def.h, hp: instant ? newMaxHp : Math.round(newMaxHp * 0.14),
@@ -787,7 +803,7 @@ export class Game {
     for (const b of this.buildings) {
       if (!b.alive || b.team !== 'player') continue;
       const oldMax = b.maxHp;
-      b.maxHp = Math.round(b.baseMaxHp * this.effects.buildingHpMul);
+      b.maxHp = this.buildingMaxHp(b.type, b.baseMaxHp);
       if (b.maxHp > oldMax) b.hp = Math.min(b.maxHp, b.hp + b.maxHp - oldMax);
       else b.hp = Math.min(b.hp, b.maxHp);
     }
