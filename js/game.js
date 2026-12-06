@@ -702,14 +702,19 @@ export class Game {
       queue: [], cooldown: this.rng() * 0.5, rally: null, hitFlash: 0,
     };
     this.buildings.push(b);
-    if (type === 'tower' && this.effects.towerCartEvery > 0) {
-      const towers = this.buildings.filter(x => x.alive && x.team === 'player' && x.type === 'tower').length;
-      if (towers % this.effects.towerCartEvery === 0 && this.towerCartsSpawned < this.effects.towerCartCap) {
-        this.towerCartsSpawned++;
-        this.spawnUnit('patrol_cart', x + 3, y + 1);
-      }
-    }
+    if (instant) this.awardTowerPatrolCart(b);
     return b;
+  }
+
+  awardTowerPatrolCart(tower) {
+    const { towerCartEvery, towerCartCap } = this.effects;
+    if (tower.type !== 'tower' || tower.team !== 'player' || towerCartEvery <= 0 ||
+        this.towerCartsSpawned >= towerCartCap) return;
+    const completed = this.buildings.filter(b => b.alive && b.team === 'player' && b.type === 'tower' && b.construction >= 1).length;
+    const earned = Math.min(towerCartCap, Math.floor(completed / towerCartEvery));
+    if (this.towerCartsSpawned < earned && this.spawnUnit('patrol_cart', tower.x + 3, tower.y + 1)) {
+      this.towerCartsSpawned++;
+    }
   }
 
   createUnit(type, x, y, team = 'player', options = {}) {
@@ -1802,6 +1807,7 @@ export class Game {
     }
     if (b.construction >= 1) {
       b.hp = b.maxHp;
+      this.awardTowerPatrolCart(b);
       this.sound?.complete();
       this.addFloating(cx, cy, t('float.raised', { name: t(`building.${b.type}.name`) }), 'rgba(229,204,138,ALPHA)');
       this.toast(t('toast.buildingComplete', { name: t(`building.${b.type}.name`) }), 'good', 2200);
