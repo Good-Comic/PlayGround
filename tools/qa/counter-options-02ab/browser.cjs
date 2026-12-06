@@ -3,7 +3,8 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const { createHash } = require('node:crypto');
 const { chromium } = require('/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright-core');
-const plans = require('./plans.cjs');
+const redirect = process.argv.includes('--redirect');
+const plans = redirect ? require('../ram-redirect-95bd/plans.cjs') : require('./plans.cjs');
 
 const [build, snapshot, output, startArg = '0', endArg = String(plans.length)] = process.argv.slice(2);
 const root = path.resolve(build);
@@ -85,13 +86,60 @@ async function run() {
         return true;
       }
 
+      async function waitForRamImpact() {
+        return page.evaluate(() => {
+          const game = ageOfAsh.game;
+          const firstKill = () => sim.hits.find(hit => hit.target === 127 && hit.fatal);
+          const read = () => {
+            const killed = firstKill();
+            const view = ageOfAsh.ui.coreDamageReadback.view();
+            const hit = sim.hits.at(-1);
+            if (!killed || !hit || hit.target !== 1 || hit.tick <= killed.tick || view?.sourceId !== hit.source) return null;
+            const unit = game.units.find(unit => unit.id === hit.source);
+            return unit?.alive && unit.type === 'ram'
+              ? { firstKillTick: killed.tick, target: unit.id, at: sim.tick / 60, damage: hit.damage, alive: true, targetHP: unit.hp }
+              : null;
+          };
+          let impact = read();
+          while (!impact && sim.tick < 32 * 60 && game.phase === 'wave') {
+            sim.tick++;
+            sim.step(1 / 60);
+            impact = read();
+          }
+          return impact;
+        });
+      }
+
       for (const order of plan.orders) {
         let clock = await advance(order.at);
         if (clock.live && order.wait) clock = await advance(order.wait, order.target);
-        const action = { ...order, sentAt: clock.at, accepted: [], status: 'unavailable' };
+        const impact = order.afterRamHit && clock.live ? await waitForRamImpact() : null;
+        const action = { ...order, sentAt: impact?.at ?? clock.at, accepted: [], status: 'unavailable' };
         actions.push(action);
-        if (!clock.live) continue;
-        if (order.ids) {
+        if (!clock.live || order.afterRamHit && !impact) continue;
+        if (impact) action.impact = impact;
+        if (order.name === 'observe') {
+          action.status = 'control';
+        } else if (order.name === 'hud-retarget') {
+          if (!await click(131)) continue;
+          await page.evaluate(() => ageOfAsh.ui.coreDamageReadback.update());
+          const view = page.locator('[data-source-kind="last"][data-source-action="view"]');
+          const attack = page.locator('[data-source-kind="last"][data-source-action="attack"]');
+          if (!await view.isVisible() || !await attack.isEnabled()) continue;
+          action.label = await attack.getAttribute('aria-label');
+          await view.click();
+          await page.evaluate(() => {
+            for (let frame = 0; frame < 90; frame++) ageOfAsh.game.updateCamera(1 / 60);
+          });
+          await attack.click();
+          action.after = await page.evaluate(() => {
+            const game = ageOfAsh.game, unit = game.units.find(u => u.id === 131);
+            return { targetId: unit.target?.id ?? null, manual: unit.manualAttack,
+              guard: game.units.filter(u => [16,24,70].includes(u.id) && u.tacticalOrder?.protectedId === 1).map(u => u.id),
+              wood: game.resources.wood };
+          });
+          action.status = action.after.manual && action.after.targetId === impact.target ? 'accepted' : 'rejected';
+        } else if (order.ids) {
           if (!await click(order.ids[0])) continue;
           await page.keyboard.down('Shift');
           try { for (const id of order.ids.slice(1)) await click(id); }
@@ -126,15 +174,17 @@ async function run() {
           action.status = JSON.stringify(action.before) === JSON.stringify(action.after) ? 'no-effect' : 'accepted';
         }
       }
-      const clock = await advance(limit);
+      const firstKill = await page.evaluate(() => sim.hits.find(hit => hit.target === 127 && hit.fatal) ?? null);
+      const deadline = plan.followSeconds && firstKill ? firstKill.tick / 60 + plan.followSeconds : limit;
+      const clock = await advance(deadline);
       const outcome = await page.evaluate(({ coreId }) => {
         const game = ageOfAsh.game;
         const core = game.buildings.find(b => b.id === coreId);
-        return { hp: Math.max(0, core?.hp ?? 0), phase: game.phase,
+        return { hp: Math.max(0, core?.hp ?? 0), phase: game.phase, wood: game.resources.wood,
           rams: game.units.filter(u => u.alive && u.team === 'enemy' && u.type === 'ram').map(u => [u.id, u.hp]),
           hits: sim.hits, guards: game.units.filter(u => u.tacticalOrder?.protectedId === coreId).map(u => u.id) };
       }, { coreId });
-      results.push({ item: index + 1, plan, actions, initial, clock, outcome, errors });
+      results.push({ item: index + 1, plan, actions, initial, firstKill, clock, outcome, errors });
       fs.writeFileSync(output, JSON.stringify({
         source: JSON.parse(fs.readFileSync(path.join(root, 'build-metadata.json'))).commit,
         snapshot: createHash('sha256').update(raw).digest('hex'), results,
