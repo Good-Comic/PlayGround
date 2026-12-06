@@ -2961,12 +2961,11 @@ export class Game {
         this.toast(t('toast.saracenRepaid'), 'good', 3000);
       } else {
         this.toast(t('toast.saracenDefault'), 'bad', 3000);
-        this.effects.saracenDefaulted = true;
       }
     }
 
     // Saracen new loan offer
-    if (this.civ.id === 'SAR' && !this.effects.saracenDefaulted) {
+    if (this.civ.id === 'SAR' && this.saracenDebt === 0) {
       this.saracenDebt = 100;
       this.resources.gold += 100;
       this.toast(t('toast.saracenLoan'), 'good', 3000);
