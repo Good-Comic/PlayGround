@@ -6,7 +6,9 @@ const { chromium } = require('/opt/codex/runtimes/codex-primary-runtime/dependen
 const redirect = process.argv.includes('--redirect');
 const reinforcement = process.argv.includes('--reinforce');
 const thirdRam = process.argv.includes('--third-ram');
-const plans = thirdRam ? require('../third-ram-8dc4/plans.cjs')
+const boss = process.argv.includes('--wave5-boss');
+const plans = boss ? require('../wave5-boss-279d/plans.cjs')
+  : thirdRam ? require('../third-ram-8dc4/plans.cjs')
   : reinforcement ? require('../reinforce-cost-9b2f/plans.cjs')
   : redirect ? require('../ram-redirect-95bd/plans.cjs') : require('./plans.cjs');
 
@@ -40,7 +42,7 @@ async function run() {
       await page.goto('http://localhost/');
       await page.waitForFunction(() => /^SHA256_MATCH_/.test(ageOfAsh?.playtestBuild?.resourceVerification || ''));
       await page.selectOption('#setup-locale', 'zh-Hant');
-      await page.evaluate(reinforcement => {
+      await page.evaluate(({ reinforcement, boss }) => {
         const game = ageOfAsh.game;
         window.sim = { step: game.update.bind(game), tick: 0, hits: [], births: [] };
         if (reinforcement) {
@@ -59,12 +61,13 @@ async function run() {
           const before = Math.max(0, target.hp);
           const result = apply.call(this, target, amount, actor, ...args);
           const damage = before - Math.max(0, target.hp);
-          if (damage > 0 && (target.type === 'core' || target.team === 'enemy' && target.type === 'ram')) {
+          if (damage > 0 && (target.type === 'core' || target.team === 'enemy' &&
+            (target.type === 'ram' || boss && [160, 161, 171].includes(target.id)))) {
             sim.hits.push({ target: target.id, source: actor?.id ?? null, damage, fatal: !target.alive, tick: sim.tick });
           }
           return result;
         };
-      }, reinforcement);
+      }, { reinforcement, boss });
       await page.click('#btn-continue');
       const initial = await page.evaluate(() => ({ time: ageOfAsh.game.time, rng: ageOfAsh.game.rng.state,
         core: ageOfAsh.game.getTownCenter().hp, wave: ageOfAsh.game.waveIndex }));
@@ -233,13 +236,16 @@ async function run() {
         [127, id].map(target => sim.hits.find(hit => hit.target === target && hit.fatal) ?? null), plan.followKill ?? 127);
       const deadline = plan.followSeconds && followKill ? followKill.tick / 60 + plan.followSeconds : limit;
       const clock = await advance(deadline);
-      const outcome = await page.evaluate(({ coreId }) => {
+      const outcome = await page.evaluate(({ coreId, boss }) => {
         const game = ageOfAsh.game;
         const core = game.buildings.find(b => b.id === coreId);
-        return { hp: Math.max(0, core?.hp ?? 0), phase: game.phase, wood: game.resources.wood,
+        const threats = boss ? game.units.filter(u => [160, 161, 171].includes(u.id)).map(u => ({
+          id: u.id, hp: Math.max(0, u.hp), alive: u.alive, rage: u.rageStage ?? 0,
+        })) : undefined;
+        return { hp: Math.max(0, core?.hp ?? 0), phase: game.phase, wood: game.resources.wood, threats,
           rams: game.units.filter(u => u.alive && u.team === 'enemy' && u.type === 'ram').map(u => [u.id, u.hp]),
           hits: sim.hits, births: sim.births, guards: game.units.filter(u => u.tacticalOrder?.protectedId === coreId).map(u => u.id) };
-      }, { coreId });
+      }, { coreId, boss });
       results.push({ item: index + 1, plan, actions, initial, firstKill, followKill, clock, outcome, errors });
       fs.writeFileSync(output, JSON.stringify({
         source: JSON.parse(fs.readFileSync(path.join(root, 'build-metadata.json'))).commit,
