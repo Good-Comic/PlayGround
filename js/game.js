@@ -1236,8 +1236,9 @@ export class Game {
       if (u.team === 'player' && u.typeDef.category !== 'villager' && this.effects.unitRegen > 0 && u.hp < u.maxHp) {
         u.hp = Math.min(u.maxHp, u.hp + u.maxHp * this.effects.unitRegen * dt);
       }
-      if (u.team === 'player' && u.typeDef.category === 'infantry' && this.effects.infantryRegen > 0 && u.hp < u.maxHp && this.time - (u.combatAt || -99) > 5) {
-        u.hp = Math.min(u.maxHp, u.hp + u.maxHp * this.effects.infantryRegen * dt);
+      if (u.team === 'player' && u.typeDef.category === 'infantry' && this.effects.infantryRegen > 0 && u.hp < u.maxHp) {
+        const recoveryTime = Math.min(dt, Math.max(0, this.time - (u.combatAt ?? -99) - 5));
+        u.hp = Math.min(u.maxHp, u.hp + u.maxHp * this.effects.infantryRegen * recoveryTime);
       }
       if (u.slowUntil > this.time && u.slowAmount >= 1) { u._progress = null; u._goalProgress = null; u._heading = null; u._yieldTo = null; u._trafficPriority = u.id; continue; }
       if (u.hero && this.heroControl && u.team === 'player') {
@@ -2290,6 +2291,9 @@ export class Game {
       damage -= absorbed;
       if (target.shield <= 0) target.shield = 0;
       if (damage <= 0) {
+        if (target.team === 'player' && target.typeDef?.category === 'infantry' && this.effects.infantryRegen > 0) {
+          target.combatAt = this.time;
+        }
         this.addFloating(target.x, target.y, 'shielded', 'rgba(147,197,220,ALPHA)');
         return;
       }
