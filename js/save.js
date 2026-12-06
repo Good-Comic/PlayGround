@@ -1,11 +1,17 @@
 const SAVE_KEY = 'riftwatch.playtest.v227.run.v1';
 
+function readSavedRun() {
+  const raw = localStorage.getItem(SAVE_KEY);
+  if (!raw) return null;
+  const snapshot = JSON.parse(raw);
+  if (snapshot?.version !== 1 || !Number.isInteger(snapshot.seed) ||
+      snapshot.seed < 0 || snapshot.seed > 0xffffffff || !snapshot.civId || !snapshot.biomeId) return null;
+  return snapshot;
+}
+
 export function hasSavedRun() {
   try {
-    const raw = localStorage.getItem(SAVE_KEY);
-    if (!raw) return false;
-    const snapshot = JSON.parse(raw);
-    return snapshot?.version === 1 && !!snapshot.seed && !!snapshot.civId && !!snapshot.biomeId;
+    return readSavedRun() !== null;
   } catch {
     return false;
   }
@@ -25,10 +31,8 @@ export function saveRun(game) {
 
 export function loadRun(game) {
   try {
-    const raw = localStorage.getItem(SAVE_KEY);
-    if (!raw) return false;
-    const snapshot = JSON.parse(raw);
-    if (snapshot?.version !== 1) return false;
+    const snapshot = readSavedRun();
+    if (!snapshot) return false;
     game.restore(snapshot);
     return true;
   } catch (error) {
