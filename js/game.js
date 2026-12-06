@@ -890,10 +890,6 @@ export class Game {
       else if (category === 'hero') cd /= this.effects.heroCooldownMul;
       if (!cd || !Number.isFinite(cd)) cd = u.typeDef.cooldown;
       cd /= this.effects.attackSpeedMul;
-      // Ottoman ammo penalty: gunpowder reload 15% slower if unpaid
-      if (this.civ?.id === 'TUR' && u.typeDef.family === 'R' && !this.ottomanAmmoPaid) {
-        cd *= 1.15;
-      }
     } else {
       cd /= u.eventAttackSpeedMul || 1;
       if (this.waveEnraged) cd /= 1.15;
