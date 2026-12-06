@@ -17,6 +17,7 @@ import {
 import { createWorld } from './world.js';
 import { NemesisDirector, unitThreat } from './director.js';
 import { t } from './i18n.js';
+import { pendingBoonIds } from './save.js';
 import { TILE_W, clamp, dist, dist2, iso, lerp, mulberry32, pick, pointInRect, pointSegmentDist, rand, randInt, seedFromDate, formatNumber, formatRepairHp } from './utils.js';
 import { visualDirectionFromVector } from './visuals.js';
 import { atlasBodyContains } from './sprite-atlas.js';
@@ -356,12 +357,8 @@ export class Game {
 
   restore(snapshot) {
     if (!snapshot || snapshot.version !== 1) throw new Error('Unsupported save version');
-    const offered = Array.isArray(snapshot.boonChoices) ? snapshot.boonChoices : [];
-    if (snapshot.phase === 'boon' && (!offered.length || offered.length > 3 ||
-      new Set(offered).size !== offered.length || offered.some(id =>
-        !BOONS.some(b => b.id === id) || snapshot.boons?.includes(id)))) {
-      throw new Error('Save is missing valid pending boon choices');
-    }
+    const offered = pendingBoonIds(snapshot);
+    if (!offered) throw new Error('Save is missing valid pending boon choices');
     const civ = CIVILIZATIONS.find(c => c.id === snapshot.civId);
     const biome = BIOMES.find(b => b.id === snapshot.biomeId);
     if (!civ || !biome) throw new Error('Save references unknown civilization or biome');
