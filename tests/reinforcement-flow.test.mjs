@@ -15,3 +15,19 @@ test('all four locales expose the five features without missing keys',()=>{for(c
 test('T1 corrected AZT recruiter actually finishes at the formal 14.4 seconds, with no extra payment',()=>{const{g,b}=setup('AZT','shrine');for(const t of g.world.tiles)t.terrain='grass';g.world.resources=[];const before={...g.resources},cost=g.unitCost('recruiter');g.trainUnit(b,'recruiter');g.updateBuildings(14.39);assert.equal(b.queue.length,1);g.updateBuildings(.02);assert.equal(b.queue.length,0);assert(g.units.some(u=>u.alive&&u.type==='recruiter'));assert.equal(g.resources.gold,before.gold-cost.gold);});
 test('T6 shrine continues healing while its paid recruiter queue progresses and deploys to rally',()=>{const{g,b}=setup('FRK','shrine');for(const tile of g.world.tiles)tile.terrain='grass';g.world.resources=[];const ally=g.units.find(u=>u.team==='player'&&u.type==='villager');ally.x=b.x+1;ally.y=b.y+1;ally.hp-=10;const hp=ally.hp;g.setRally(b,38,30);g.command('train:recruiter');const gold=g.resources.gold;g.updateBuildings(1);assert(ally.hp>hp);assert.equal(b.queue[0].remaining,17);g.updateBuildings(17.01);const unit=g.units.find(u=>u.type==='recruiter');assert(unit);assert.equal(b.queue.length,0);assert.equal(g.resources.gold,gold);assert.equal(unit.state,'move');assert(unit.targetPos);});
 test('T7 SAR market hires progress while native gold income continues, with one premium payment',()=>{const{g,b}=setup('SAR','market');for(const tile of g.world.tiles)tile.terrain='grass';g.world.resources=[];const start={...g.resources},ids=new Set(g.units.map(u=>u.id)),cost=g.unitCost('militia',true),pay=g.pay;let payments=0;g.pay=function(c){payments++;return pay.call(this,c);};g.command('train:militia');assert.equal(g.resources.food,start.food-cost.food);const paid=g.resources.gold;g.updateBuildings(4);assert.equal(b.queue[0].remaining,4);assert(b.goldStore>0);g.updateBuildings(4.01);assert.equal(b.queue.length,0);assert(g.units.some(u=>u.type==='militia'&&!ids.has(u.id))); assert.equal(payments,1);assert(g.resources.gold>=paid);});
+
+test('人工補兵提示區分文明硬上限與可用住房擴充的人口供給', () => {
+  setLocale('zh-Hant');
+  for (const civ of ['FRK','TEU']) {
+    const {g,b}=setup(civ);
+    const oldCap=g.militaryPopCap;
+    Object.defineProperty(g,'militaryPopulation',{get:()=>oldCap});
+    const before={...g.resources};
+    const help=trainingHelp(g,b,'guard');
+    assert(help.includes(civ==='FRK' ? '住房無法提高文明軍事上限' : '增加住房可提高軍事人口供給'));
+    assert.equal(g.command('train:guard'),0);
+    assert.deepEqual(g.resources,before);
+    g.addBuilding('house',12,12,true);
+    assert.equal(g.hasPopulationRoom('guard'),civ==='TEU');
+  }
+});

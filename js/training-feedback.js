@@ -24,7 +24,16 @@ export function trainingShortage(game, cost) {
 }
 export function trainingPopulation(game, type) {
   const economic=UNIT_TYPES[type]?.category==='villager';
-  return t('trainingFlow.population',{kind:t(economic?'trainingFlow.economy':'trainingFlow.military'),used:(economic?game.economicPopulation:game.militaryPopulation)+game.queuedPopulation(economic),cap:economic?game.economicPopCap:game.militaryPopCap});
+  const summary = t('trainingFlow.population', {
+    kind: t(economic ? 'trainingFlow.economy' : 'trainingFlow.military'),
+    used: (economic ? game.economicPopulation : game.militaryPopulation) + game.queuedPopulation(economic),
+    cap: economic ? game.economicPopCap : game.militaryPopCap,
+  });
+  if (economic) return summary;
+  const civilizationCap = game.effects.militaryPopCap;
+  const atCivilizationCap = civilizationCap > 0 && game.popCap >= civilizationCap;
+  const reason = t(atCivilizationCap ? 'trainingFlow.civilizationCap' : 'trainingFlow.housingCap');
+  return `${summary} · ${reason}`;
 }
 export function trainingHelp(game, building, type) {
   const view = manualTrainingState(game,building,type);

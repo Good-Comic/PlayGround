@@ -880,6 +880,13 @@ for (const [locale, values] of Object.entries({
  ja:['{kind}人口（待機列含む）{used}/{cap}：追加できません','経済','軍事'],
 })) ['population','economy','military'].forEach((key,i)=>STRINGS[locale]['trainingFlow.'+key]=values[i]);
 
+for (const [locale, reasons] of Object.entries({
+  'zh-Hant': ['住房無法提高文明軍事上限。', '增加住房可提高軍事人口供給。'],
+  'zh-Hans': ['住房无法提高文明军事上限。', '增加住房可提高军事人口供给。'],
+  en: ['Houses cannot raise this civilization’s military cap.', 'More housing can raise your military capacity.'],
+  ja: ['家を増やしても、この文明の軍事人口上限は増えません。', '家を増やすと軍事人口の収容数を増やせます。'],
+})) ['civilizationCap', 'housingCap'].forEach((key, index) => STRINGS[locale][`trainingFlow.${key}`] = reasons[index]);
+
 for(const [locale,text]of Object.entries({
  'zh-Hant':'先將施工範圍內的己方單位移開，再放置建築。',
  'zh-Hans':'先将施工范围内的己方单位移开，再放置建筑。',
