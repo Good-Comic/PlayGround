@@ -14,7 +14,7 @@ export const CIVILIZATIONS = [
   },
   {
     id: 'TEU', name: 'Teutons', epithet: 'Iron Covenant', accent: '#56616a',
-    trait: 'Houses shoot arrows · buildings reflect 10% melee damage · villagers move 10% slower.',
+    trait: 'The 8 houses closest to the Town Center shoot arrows · buildings reflect 10% melee damage · villagers move 10% slower.',
     bonuses: { houseArrows: true, thorns: 0.1, villagerSpeedMul: 0.9 },
   },
   {

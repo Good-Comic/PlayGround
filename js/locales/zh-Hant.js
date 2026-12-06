@@ -407,7 +407,7 @@ export const ui = {
 export const content = {
   civ: {
     MNG: { name: '蒙古', epithet: '草原騎手', trait: '移動城帳 · 擊殺敵人可獲食物與黃金（每波上限） · 農田 −20%。' },
-    TEU: { name: '條頓', epithet: '鐵之盟約', trait: '住房可射箭 · 建築反彈 10% 近戰傷害 · 村民移速 −10%。' },
+    TEU: { name: '條頓', epithet: '鐵之盟約', trait: '離城心最近的 8 座住房可射箭 · 建築反彈 10% 近戰傷害 · 村民移速 −10%。' },
     GOT: { name: '哥德', epithet: '無盡徵召', trait: '步兵佔一半人口、生命 −15% · 陣亡步兵退還 30% 食物，每波上限 120。' },
     FRK: { name: '法蘭克', epithet: '騎士血脈', trait: '軍事人口上限 40 · 騎兵生命 +60% · 步兵成本 −10%。' },
     SAR: { name: '薩拉森', epithet: '沙漠帳冊', trait: '市集可僱用各系通用兵，價格 +15% · 每波可借 100 金，下波還 115。' },

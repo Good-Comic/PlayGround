@@ -1069,6 +1069,16 @@ export class Game {
   updateBuildings(dt) {
     if (this.effects.flood > 0) this.effects.flood = Math.max(0, this.effects.flood - dt);
     const tc = this.getTownCenter();
+    let activeGuardHouses = null;
+    if (this.civ?.id === 'TEU' && this.effects.houseArrows) {
+      const eligible = this.buildings.filter(b => b.alive && b.team === 'player' && b.type === 'house' && b.construction >= 1);
+      if (tc && eligible.length > 8) {
+        const x = tc.x + tc.w / 2, y = tc.y + tc.h / 2;
+        const distance = b => dist2(x, y, b.x + b.w / 2, b.y + b.h / 2);
+        eligible.sort((a, b) => distance(a) - distance(b) || a.id - b.id);
+      }
+      activeGuardHouses = new Set(tc ? eligible.slice(0, 8) : []);
+    }
     if (tc && this.effects.tcRegen > 0 && tc.hp < tc.maxHp) {
       tc.hp = Math.min(tc.maxHp, tc.hp + this.effects.tcRegen * dt);
     }
@@ -1134,7 +1144,7 @@ export class Game {
           if (dist(u.x, u.y, b.x + b.w / 2, b.y + b.h / 2) <= radius) u.hp = Math.min(u.maxHp, u.hp + rate);
         }
       }
-      const shoots = b.type === 'core' || b.type === 'tower' || (b.type === 'house' && this.effects.houseArrows);
+      const shoots = b.type === 'core' || b.type === 'tower' || (b.type === 'house' && this.effects.houseArrows && (!activeGuardHouses || activeGuardHouses.has(b)));
       if (shoots) {
         b.cooldown -= dt;
         if (b.cooldown <= 0) {
