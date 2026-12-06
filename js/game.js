@@ -1069,6 +1069,8 @@ export class Game {
   updateBuildings(dt) {
     if (this.effects.flood > 0) this.effects.flood = Math.max(0, this.effects.flood - dt);
     const tc = this.getTownCenter();
+    const isViking = this.civ?.id === 'VIK';
+    let remainingVikingHuts = 4;
     let activeGuardHouses = null;
     if (this.civ?.id === 'TEU' && this.effects.houseArrows) {
       const eligible = this.buildings.filter(b => b.alive && b.team === 'player' && b.type === 'house' && b.construction >= 1);
@@ -1101,24 +1103,14 @@ export class Game {
         continue;
       }
       if (b.type === 'fishing_hut' && b.team === 'player') {
-        // Viking: fishing huts work on inland wells
-        const isViking = this.civ?.id === 'VIK';
-        const requiresWater = b.typeDef.requiresWater && !isViking;
-        if (!requiresWater || this.isNearWater(b.x, b.y, 5)) {
-          // Cap at 4 per player for Vikings, standard for others
-          const maxHuts = this.civ?.id === 'VIK' ? 4 : Infinity;
-          const hutCount = this.buildings.filter(b => b.alive && b.team === 'player' && b.type === 'fishing_hut').length;
-          if (hutCount <= maxHuts) {
-            b.foodStore = (b.foodStore || 0) + this.effects.farmMul * this.effects.foodMul * (b.typeDef.foodRate || 0.5) * dt;
-            if (b.foodStore > 1) {
-              const gain = b.foodStore;
-              b.foodStore -= gain;
-              this.resources.food += gain;
-              this.stats.gathered += gain;
-            }
-          }
+        if (isViking) {
+          if (remainingVikingHuts === 0) continue;
+          remainingVikingHuts--;
+        } else if (b.typeDef.requiresWater && !this.isNearWater(b.x, b.y, 5)) {
+          continue;
         }
-        continue;
+
+        b.foodStore = (b.foodStore || 0) + this.effects.farmMul * this.effects.foodMul * (b.typeDef.foodRate || 0.5) * dt;
         if (b.foodStore > 1) {
           const gain = b.foodStore;
           b.foodStore -= gain;
