@@ -50,14 +50,23 @@ export function installBattleActions(game,ui) {
     if(root.hidden!==!!hidden){root.hidden=!!hidden;center.classList.toggle('battle-active',!hidden);}if(hidden){clearPreview();signature='';return;}
     const now=performance.now();if(!force&&now-lastPaint<90)return;lastPaint=now;
     const context=battleSkillContext(game),army=battleArmy(game),h=game.hero,active=battleCanAct(game),mode=game.orderMode;
-    const state=[document.documentElement.lang,army.length,active,h?.alive,Math.ceil(h?.markCd||0),Math.ceil(h?.aegisCd||0),game.effects.heroCooldownMul,game.heroControl,!!context.markTarget,context.shieldCount,mode].join('|');
+    const markTarget=context.markTarget;
+    const state=[document.documentElement.lang,army.length,active,h?.alive,Math.ceil(h?.markCd||0),Math.ceil(h?.aegisCd||0),game.effects.heroCooldownMul,game.heroControl,markTarget?.id,context.shieldCount,mode].join('|');
     if(state===signature)return;signature=state;
     if(root.getAttribute('aria-label')!==t('battle.title'))root.setAttribute('aria-label',t('battle.title'));text(root.querySelector('.battle-caption'),t('battle.title'));
     for(const action of actions){
       const b=buttons.get(action),skill=action==='mark'||action==='aegis',cd=Math.ceil(h?.[action+'Cd']||0);
       const disabled=!active||(action==='hero'?!h?.alive:skill?(!h?.alive||cd>0||(action==='mark'&&!context.markTarget)):!army.length);if(b.disabled!==disabled)b.disabled=disabled;
       const label=skill?t('command.'+action):t('battle.'+action);
-      const detail=skill?((action==='mark'?'Q':'E')+' · '+(cd>0?cd+'s':action==='mark'&&!context.markTarget?t('battle.noTarget'):action==='aegis'?t('battle.shieldCount',{count:context.shieldCount}):t('battle.ready'))):action==='hero'?(game.heroControl?t('battle.direct'):'Tab'):action==='army'?String(army.length)+' · F2':action==='advance'?'Shift+A':'G';
+      let detail;
+      if (skill) {
+        const ready = action === 'aegis' ? t('battle.shieldCount', { count: context.shieldCount })
+          : markTarget ? t(`${markTarget.w ? 'building' : 'unit'}.${markTarget.type}.name`) : t('battle.noTarget');
+        detail = `${action === 'mark' ? 'Q' : 'E'} · ${cd > 0 ? `${cd}s` : ready}`;
+      } else {
+        detail = action === 'hero' ? (game.heroControl ? t('battle.direct') : 'Tab')
+          : action === 'army' ? `${army.length} · F2` : action === 'advance' ? 'Shift+A' : 'G';
+      }
       text(b.querySelector('.battle-label'),label);text(b.querySelector('small'),detail);
       const title=skill?t('command.'+action+'Tooltip',{seconds:Number(game.heroSkillCooldown(action).toFixed(2))}):t('battle.'+action+'Help');if(b.title!==title)b.title=title;
       const aria=label+' — '+detail;if(b.getAttribute('aria-label')!==aria)b.setAttribute('aria-label',aria);
