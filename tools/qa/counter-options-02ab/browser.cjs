@@ -5,7 +5,9 @@ const { createHash } = require('node:crypto');
 const { chromium } = require('/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright-core');
 const redirect = process.argv.includes('--redirect');
 const reinforcement = process.argv.includes('--reinforce');
-const plans = reinforcement ? require('../reinforce-cost-9b2f/plans.cjs')
+const thirdRam = process.argv.includes('--third-ram');
+const plans = thirdRam ? require('../third-ram-8dc4/plans.cjs')
+  : reinforcement ? require('../reinforce-cost-9b2f/plans.cjs')
   : redirect ? require('../ram-redirect-95bd/plans.cjs') : require('./plans.cjs');
 
 const [build, snapshot, output, startArg = '0', endArg = String(plans.length)] = process.argv.slice(2);
@@ -122,14 +124,30 @@ async function run() {
         });
       }
 
+      async function waitForKill(id) {
+        return page.evaluate(id => {
+          const game = ageOfAsh.game;
+          const read = () => sim.hits.find(hit => hit.target === id && hit.fatal);
+          let kill = read();
+          while (!kill && sim.tick < 65 * 60 && game.phase === 'wave') {
+            sim.tick++;
+            sim.step(1 / 60);
+            kill = read();
+          }
+          return { kill: kill ?? null, at: sim.tick / 60, live: game.phase === 'wave' };
+        }, id);
+      }
+
       for (const order of plan.orders) {
         let clock = await advance(order.at);
         if (clock.live && order.wait) clock = await advance(order.wait, order.target);
         const impact = order.afterRamHit && clock.live ? await waitForRamImpact() : null;
+        if (order.afterKill && clock.live) clock = await waitForKill(order.afterKill);
         const action = { ...order, sentAt: impact?.at ?? clock.at, accepted: [], status: 'unavailable' };
         actions.push(action);
-        if (!clock.live || order.afterRamHit && !impact) continue;
+        if (!clock.live || order.afterRamHit && !impact || order.afterKill && !clock.kill) continue;
         if (impact) action.impact = impact;
+        if (clock.kill) action.trigger = clock.kill;
         if (order.name === 'observe') {
           action.status = 'control';
         } else if (order.name === 'hud-retarget') {
@@ -211,8 +229,9 @@ async function run() {
           action.status = JSON.stringify(action.before) === JSON.stringify(action.after) ? 'no-effect' : 'accepted';
         }
       }
-      const firstKill = await page.evaluate(() => sim.hits.find(hit => hit.target === 127 && hit.fatal) ?? null);
-      const deadline = plan.followSeconds && firstKill ? firstKill.tick / 60 + plan.followSeconds : limit;
+      const [firstKill, followKill] = await page.evaluate(id =>
+        [127, id].map(target => sim.hits.find(hit => hit.target === target && hit.fatal) ?? null), plan.followKill ?? 127);
+      const deadline = plan.followSeconds && followKill ? followKill.tick / 60 + plan.followSeconds : limit;
       const clock = await advance(deadline);
       const outcome = await page.evaluate(({ coreId }) => {
         const game = ageOfAsh.game;
@@ -221,7 +240,7 @@ async function run() {
           rams: game.units.filter(u => u.alive && u.team === 'enemy' && u.type === 'ram').map(u => [u.id, u.hp]),
           hits: sim.hits, births: sim.births, guards: game.units.filter(u => u.tacticalOrder?.protectedId === coreId).map(u => u.id) };
       }, { coreId });
-      results.push({ item: index + 1, plan, actions, initial, firstKill, clock, outcome, errors });
+      results.push({ item: index + 1, plan, actions, initial, firstKill, followKill, clock, outcome, errors });
       fs.writeFileSync(output, JSON.stringify({
         source: JSON.parse(fs.readFileSync(path.join(root, 'build-metadata.json'))).commit,
         snapshot: createHash('sha256').update(raw).digest('hex'), results,
