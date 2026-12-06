@@ -23,6 +23,7 @@ import { visualDirectionFromVector } from './visuals.js';
 import { atlasBodyContains } from './sprite-atlas.js';
 import { ramBodyContains } from './ram-body-picking.js';
 import { HERO_SKILLS } from './hero-skills.js';
+import { commandAttackMode } from './focus-effect.js';
 const MAX_TARGET_BODY_RADIUS = Math.max(.2, ...Object.values(UNIT_TYPES).map(def => def.radius || .2));
 const MILITARY_BUILDINGS = new Set(['barracks', 'range', 'stable', 'workshop']);
 export { HERO_SKILLS } from './hero-skills.js';
@@ -346,7 +347,7 @@ export class Game {
       })),
       buildings: this.buildings.map(building => pick(building, buildingKeys)),
       projectiles: this.projectiles.map(p => ({
-        ...pick(p, ['x','y','tx','ty','team','damage','speed','alive','scale']),
+        ...pick(p, ['x','y','tx','ty','team','damage','speed','alive','scale','launchOrder']),
         target: ref(p.target), source: ref(p.source),
       })),
       zones: this.zones.map(z => ({
@@ -2181,7 +2182,7 @@ export class Game {
   spawnProjectile(x, y, target, damage, team, scale = 1, source = null) {
     this.projectiles.push({
       x, y, target, tx: target.x + (target.w ? target.w / 2 : 0), ty: target.y + (target.h ? target.h / 2 : 0),
-      team, damage, speed: 8.4, alive: true, scale, source,
+      team, damage, speed: 8.4, alive: true, scale, source, launchOrder: commandAttackMode(source, target),
     });
   }
 
@@ -2198,7 +2199,7 @@ export class Game {
       if (d < 0.24) {
         p.alive = false;
         const source = p.source;
-        this.applyDamage(target, p.damage, source, 'projectile');
+        this.applyDamage(target, p.damage, source, 'projectile', p.launchOrder);
         if (source?.typeDef?.family === 'S') {
           let hits = 0;
           for (const e of this.units) {
