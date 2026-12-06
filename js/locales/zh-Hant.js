@@ -484,7 +484,7 @@ export const content = {
     elephant_compact: { name: '戰象契約', desc: '解鎖戰象。若已解鎖，成本 -15%。' },
     patrol_depot: { name: '巡邏補給站', desc: '箭塔射程 +1 格、傷害 +20%。' },
     citizen_arms: { name: '公民武備', desc: '村民生命 +30、攻擊 +3。' },
-    wartime_rotation: { name: '戰時輪替', desc: '步兵生命 +12%，食物成本 -10%。' },
+    wartime_rotation: { name: '戰時輪替', desc: '步兵生命 +12%，訓練成本 -10%。' },
     heavy_arrowheads: { name: '重箭頭', desc: '遠程命中使目標減速 18%，持續 1.5 秒。' },
     fire_oil: { name: '火油罐', desc: '遠程命中對附近敵人濺射 45% 傷害。' },
     hooked_lines: { name: '倒鉤繩索', desc: '步兵命中使敵人減速 15%。' },

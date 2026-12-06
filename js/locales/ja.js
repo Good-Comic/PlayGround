@@ -485,7 +485,7 @@ export const content = {
     elephant_compact: { name: '戦象の契約', desc: '戦象を解放。既に解放済みならコスト -15%。' },
     patrol_depot: { name: '巡回補給所', desc: '塔の射程 +1、攻撃力 +20%。' },
     citizen_arms: { name: '市民の武具', desc: '村人の体力 +30、攻撃力 +3。' },
-    wartime_rotation: { name: '戦時交替', desc: '歩兵の体力 +12%、食料コスト -10%。' },
+    wartime_rotation: { name: '戦時交替', desc: '歩兵の体力 +12%、訓練コスト -10%。' },
     heavy_arrowheads: { name: '重い矢尻', desc: '遠距離攻撃が目標を1.5秒間18%減速。' },
     fire_oil: { name: '火油の壺', desc: '遠距離攻撃が周囲の敵に45%のダメージを飛散。' },
     hooked_lines: { name: '鉤付き綱', desc: '歩兵の攻撃が敵を15%減速。' },

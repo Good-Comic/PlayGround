@@ -400,7 +400,7 @@ export const BOONS = [
     'Villagers gain 30 health and 3 attack.',
     g => { g.effects.villagerHpBonus += 30; g.effects.villagerAttackBonus += 3; g.refreshPlayerStats(); }),
   CARD('wartime_rotation', 'Wartime Rotation', 'COMMON', 'hourglass',
-    'Infantry gain 12% health and cost 10% less food.',
+    'Infantry gain 12% health and cost 10% less to train.',
     g => { g.effects.infantryHpMul *= 1.12; g.effects.infantryCostMul *= 0.9; g.refreshPlayerStats(); }),
   CARD('heavy_arrowheads', 'Heavy Arrowheads', 'RARE', 'arrow',
     'Ranged hits slow their target by 18% for 1.5 seconds.',

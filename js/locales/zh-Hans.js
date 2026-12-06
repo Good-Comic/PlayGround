@@ -680,7 +680,7 @@ export const content = {
     },
     "wartime_rotation": {
       "name": "战时轮替",
-      "desc": "步兵生命 +12%，食物成本 -10%。"
+      "desc": "步兵生命 +12%，训练成本 -10%。"
     },
     "heavy_arrowheads": {
       "name": "重箭头",
