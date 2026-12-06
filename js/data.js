@@ -472,7 +472,7 @@ export const BOONS = [
     'Ranged soldiers deal 30% more damage but lose half a tile of range.',
     g => { g.effects.archerDamageMul *= 1.3; g.effects.archerRange -= 0.5; }),
   CARD('rift_echo', 'Rift Echo', 'LEGENDARY', 'cog',
-    'The Riftwarden gains 30% health, 20% attack, and refreshes abilities 25% faster.',
+    'The Riftwarden gains 30% health, 20% attack, and reduces ability cooldowns by 25%.',
     g => { g.effects.heroHpMul *= 1.3; g.effects.heroDamageMul *= 1.2; g.effects.heroCooldownMul *= 0.75; g.refreshPlayerStats(); }),
 ];
 

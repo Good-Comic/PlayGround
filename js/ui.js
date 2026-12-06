@@ -945,8 +945,8 @@ export class UI {
     const hero = playerSel.find(u => u.type === 'commander');
     if (hero) {
       commands.push({ id: 'hero:control', label: t(game.heroControl ? 'command.release' : 'command.control'), icon: 'control', tag: 'TAB', tooltip: t('command.controlTooltip') });
-      commands.push({ id: 'hero:mark', label: t('command.mark'), icon: 'mark', tag: hero.markCd > 0 ? `${Math.ceil(hero.markCd)}s` : 'Q', tooltip: t('command.markTooltip') });
-      commands.push({ id: 'hero:aegis', label: t('command.aegis'), icon: 'aegis', tag: hero.aegisCd > 0 ? `${Math.ceil(hero.aegisCd)}s` : 'E', tooltip: t('command.aegisTooltip') });
+      commands.push({ id: 'hero:mark', label: t('command.mark'), icon: 'mark', tag: hero.markCd > 0 ? `${Math.ceil(hero.markCd)}s` : 'Q', tooltip: t('command.markTooltip', { seconds: Number(game.heroSkillCooldown('mark').toFixed(2)) }) });
+      commands.push({ id: 'hero:aegis', label: t('command.aegis'), icon: 'aegis', tag: hero.aegisCd > 0 ? `${Math.ceil(hero.aegisCd)}s` : 'E', tooltip: t('command.aegisTooltip', { seconds: Number(game.heroSkillCooldown('aegis').toFixed(2)) }) });
     }
     if (playerSel.some(u => u.type !== 'villager')) {
       commands.push({ id: 'stop', label: t('command.stop'), icon: 'stop', tooltip: t('command.stopTooltip') });

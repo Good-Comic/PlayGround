@@ -8,7 +8,8 @@ export function heroCastVisual(unit) {
   if (!unit?.alive || unit.type !== 'commander') return null;
   const active = Object.entries(HERO_SKILLS).flatMap(([id, skill]) => {
     const remaining = unit[id === 'mark' ? 'markCd' : 'aegisCd'];
-    const elapsed = skill.cooldown - remaining;
+    const castCooldown = unit[`${id}CastCooldown`];
+    const elapsed = (Number.isFinite(castCooldown) ? castCooldown : skill.cooldown) - remaining;
     return Number.isFinite(elapsed) && remaining > 0 && elapsed >= 0 && elapsed < .6
       ? [{ id, progress: elapsed / .6, color: skill.rangeColor }] : [];
   });

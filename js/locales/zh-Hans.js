@@ -289,9 +289,9 @@ export const ui = {
   "command.release": "解除",
   "command.controlTooltip": "直接操控裂界守望者（Tab）。WASD 移动 · Q 标记 · E 神盾。",
   "command.mark": "标记",
-  "command.markTooltip": "标记附近敌人：士兵对其伤害 +10%，持续 6 秒。冷却 30 秒。",
+  "command.markTooltip": "标记附近敌人：士兵对其伤害 +10%，持续 6 秒。冷却 {seconds} 秒。",
   "command.aegis": "神盾",
-  "command.aegisTooltip": "为附近士兵提供 60 点护盾，持续 5 秒。冷却 60 秒。",
+  "command.aegisTooltip": "为附近士兵提供 60 点护盾，持续 5 秒。冷却 {seconds} 秒。",
   "command.stop": "停止",
   "command.stopTooltip": "停止当前命令（1）",
   "command.hold": "固守",
@@ -776,7 +776,7 @@ export const content = {
     },
     "rift_echo": {
       "name": "裂界回声",
-      "desc": "裂界守望者生命 +30%、攻击 +20%，技能冷却加快 25%。"
+      "desc": "裂界守望者生命 +30%、攻击 +20%，技能冷却 -25%。"
     }
   },
   "wave": {

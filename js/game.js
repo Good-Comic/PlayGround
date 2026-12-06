@@ -222,7 +222,7 @@ export class Game {
       'state', 'carry', 'carryType', 'cooldown', 'archerReadyAt', 'attackAnim', 'walkPhase', 'facing', 'visualDirection', 'deathAnim', 'hitFlash',
       'alive', 'retargetTimer', 'hold', 'idleTimer', 'buildingHint', 'hero', 'shield', 'shieldTime',
       'marked', 'slowUntil', 'slowAmount', 'shots', 'rescueUsed', 'expireIn', 'bossSkillTimer', 'rageStage',
-      'summoned', 'markCd', 'aegisCd', 'eventFlags', 'eventSpeedMul', 'eventAttackSpeedMul',
+      'summoned', 'markCd', 'aegisCd', 'markCastCooldown', 'aegisCastCooldown', 'eventFlags', 'eventSpeedMul', 'eventAttackSpeedMul',
       'eventRegen', 'buildingDamageMul', 'convertResist', 'eventRetreat', 'eventRetreatCd',
       'eventFireCd', 'duel', 'chargeReady', 'chargeCd', 'combatAt', 'kiteCount', 'kiteRetreatX', 'kiteRetreatY', 'chainHits', 'moraleUsed',
       'lureUsed', 'feintUsed', 'spawnGate', 'eventModsApplied', 'scale',
@@ -909,7 +909,6 @@ export class Game {
       const category = this.unitCategory(u);
       if (category === 'infantry') cd /= this.effects.infantryAttackSpeedMul;
       else if (category === 'ranged') cd /= this.effects.rangedAttackSpeedMul;
-      else if (category === 'hero') cd /= this.effects.heroCooldownMul;
       if (!cd || !Number.isFinite(cd)) cd = u.typeDef.cooldown;
       cd /= this.effects.attackSpeedMul;
     } else {
@@ -3306,6 +3305,10 @@ export class Game {
     this.heroSkillPreview = null;
   }
 
+  heroSkillCooldown(id) {
+    return HERO_SKILLS[id].cooldown * (this.effects.heroCooldownMul ?? 1);
+  }
+
   heroMark() {
     if (this.phase === 'victory' || this.phase === 'defeat') return;
     const hero = this.hero;
@@ -3315,7 +3318,7 @@ export class Game {
     const target = this.nearestEnemyAt(hero.x, hero.y, skill.radius);
     if (!target) { this.sound?.error(); this.toast(t('toast.noMarkTarget'), '', 2000); return; }
     target.marked = skill.duration;
-    hero.markCd = skill.cooldown;
+    hero.markCastCooldown = hero.markCd = this.heroSkillCooldown('mark');
     this.addCommandMarker(target.x + (target.w ? target.w / 2 : 0), target.y + (target.h ? target.h / 2 : 0), true);
     this.addParticles(target.x + (target.w ? target.w / 2 : 0), target.y + (target.h ? target.h / 2 : 0), 'ring', `rgba(${skill.rangeColor},ALPHA)`, 1.4, 6, 0.6);
     this.sound?.heroMark();
@@ -3336,7 +3339,7 @@ export class Game {
       u.shieldTime = Math.max(u.shieldTime, 5);
       count++;
     }
-    hero.aegisCd = skill.cooldown;
+    hero.aegisCastCooldown = hero.aegisCd = this.heroSkillCooldown('aegis');
     this.addParticles(hero.x, hero.y, 'ring', `rgba(${skill.rangeColor},ALPHA)`, 2.5, 12, 0.8);
     this.sound?.heroAegis();
     this.toast(t('toast.aegisShields', { count }), 'good', 2600);
