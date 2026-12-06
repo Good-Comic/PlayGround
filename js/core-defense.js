@@ -13,7 +13,7 @@ export function defendCore(g, blocked = false) {
   if (!battleCanAct(g, blocked)) return { ok: false, reason: 'unavailable' };
   const core = g.getTownCenter(), army = battleArmy(g);
   if (!core || !army.length) return { ok: false, reason: 'unavailable' };
-  const attackers = g.units.filter(u => u.alive && u.team === 'enemy' && g.isVisible(u) && u.target === core && u.state === 'attack' && g.distanceTo(u,core) <= g.unitRange(u) - .1)
+  const attackers = g.units.filter(u => u.alive && u.team === 'enemy' && g.isVisible(u) && u.target === core && u.state === 'attack' && g.distanceTo(u,core) <= g.unitRange(u))
     .sort((a,b) => g.distanceTo(a,core) - g.distanceTo(b,core) || unitThreat(b.type) - unitThreat(a.type) || a.id - b.id);
   let target = core, point = null;
   for (const attacker of attackers) { const p = defenseClickPoint(g,attacker); if (p) { target = attacker; point = p; break; } }
