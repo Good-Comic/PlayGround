@@ -6,8 +6,16 @@ export function updateWorkshop(g){
 }
 export function workshopReady(g){return !g.inMenu&&!g.paused&&!g.placement&&['prep','wave'].includes(g.phase)&&g.hero?.alive&&g.workshop&&!g.workshop.used&&Math.hypot(g.hero.x-g.workshop.x,g.hero.y-g.workshop.y)<=2;}
 export function sendWorkshop(g){const p=g.workshop;if(!p||p.used||g.inMenu||g.paused||g.placement||!g.hero?.alive||!['prep','wave'].includes(g.phase))return false;if(g.heroControl)g.toggleHeroControl();g.orderMode=null;g.setSelection([g.hero]);g.commandMove([g.hero],p.x,p.y);g.focusAt(p.x,p.y);return true;}
+export function workshopBlocker(g, type) {
+  if (!g.workshop || g.workshop.used || !['ram', 'mangonel'].includes(type)) return 'unavailable';
+  if (!g.hero?.alive) return 'hero';
+  if (g.inMenu || g.paused || g.placement || !['prep', 'wave'].includes(g.phase)) return 'unavailable';
+  if (!workshopReady(g)) return 'approach';
+  if (!g.canAfford({ wood: 80 })) return 'wood';
+  return g.hasPopulationRoom(type) ? null : 'population';
+}
 export function buyWorkshop(g,type){
-  if(!workshopReady(g)||!['ram','mangonel'].includes(type)||!g.canAfford({wood:80})||!g.hasPopulationRoom(type))return false;
+  if(workshopBlocker(g,type))return false;
   const p=g.workshop,def=UNIT_TYPES[type],probe={...g.hero,type,typeDef:def};
   const spot=[[1.2,0],[-1.2,0],[0,1.2],[0,-1.2],[1.2,1.2],[-1.2,-1.2]].find(([x,y])=>g.isWalkable(p.x+x,p.y+y,probe)&&!g.units.some(u=>u.alive&&Math.hypot(u.x-p.x-x,u.y-p.y-y)<(u.typeDef.radius||.25)+def.radius));
   if(!spot)return false;
@@ -21,7 +29,19 @@ export function installWorkshopUI(g,ui){
   let last=0;const old=ui.update.bind(ui);ui.update=(...a)=>{old(...a);const p=g.workshop;box.hidden=!p;if(!p||performance.now()-last<100)return;last=performance.now();
     const unit=g.units.find(u=>u.id===p.unitId&&u.alive),remaining=unit?Math.max(0,Math.ceil(unit.expireIn)):0;
     const set=(e,v)=>{if(e.textContent!==v)e.textContent=v;};set(box.querySelector('summary'),t('workshop.title'));
-    set(box.querySelector('p'),p.used?(remaining?t('workshop.remaining',{seconds:remaining}):t('workshop.done')):t('workshop.help')+(g.phase==='prep'?' '+t('workshop.prepWarning'):''));
-    for(const b of box.querySelectorAll('button')){const kind=b.dataset.workshop;set(b,kind==='go'?t('rescue.go'):t('workshop.borrow',{unit:t('unit.'+kind+'.name')}));b.disabled=kind==='go'?p.used||g.inMenu||g.paused||!!g.placement||!g.hero?.alive:!workshopReady(g)||!g.canAfford({wood:80})||!g.hasPopulationRoom(kind);}
+    const blockers = { ram: workshopBlocker(g, 'ram'), mangonel: workshopBlocker(g, 'mangonel') };
+    const commonBlocker = blockers.ram === blockers.mangonel ? blockers.ram : null;
+    const blockedText = reason => reason && reason !== 'unavailable'
+      ? t(`workshop.blocked.${reason}`, { missing: Math.ceil(80 - g.resources.wood) }) : '';
+    let message = t('workshop.help') + (g.phase === 'prep' ? ' ' + t('workshop.prepWarning') : '');
+    if (p.used) message = remaining ? t('workshop.remaining', { seconds: remaining }) : t('workshop.done');
+    else message = blockedText(commonBlocker) || message;
+    set(box.querySelector('p'), message);
+    for (const button of box.querySelectorAll('button')) {
+      const kind = button.dataset.workshop;
+      set(button, kind === 'go' ? t('rescue.go') : t('workshop.borrow', { unit: t(`unit.${kind}.name`) }));
+      button.disabled = kind === 'go' ? p.used || g.inMenu || g.paused || !!g.placement || !g.hero?.alive : !!blockers[kind];
+      button.title = kind === 'go' ? '' : blockedText(blockers[kind]);
+    }
   };
 }

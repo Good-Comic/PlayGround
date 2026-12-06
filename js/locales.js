@@ -642,6 +642,15 @@ for(const[l,a]of Object.entries({
  ja:['廃工房：木80／30秒','英雄で到着後、攻城兵器を1台借用。木80、受取から30シミュレーション秒、1回限り。軍事人口を使用。','木80：{unit}を借用','支援の残り {seconds}秒','支援は使用済み','{unit}が30秒間加入しました。']
 }))['title','help','borrow','remaining','done','started'].forEach((k,i)=>STRINGS[l]['workshop.'+k]=a[i]);
 
+for (const [locale, labels] of Object.entries({
+  'zh-Hant': ['英雄倒下，復起後可借用。', '讓英雄移到工坊旁即可借用。', '還少 {missing} 木材。', '軍事人口不足。請騰出名額，包含訓練佇列。'],
+  'zh-Hans': ['英雄倒下，复起后可借用。', '让英雄移到工坊旁即可借用。', '还少 {missing} 木材。', '军事人口不足。请腾出名额，包含训练队列。'],
+  en: ['Your hero must recover before borrowing.', 'Move your hero next to the workshop to borrow.', 'You need {missing} more wood.', 'Military population is full. Free slots, including queued units.'],
+  ja: ['英雄の復帰後に借用できます。', '英雄を工房のそばまで移動すると借用できます。', '木材があと {missing} 必要です。', '軍事人口が上限です。訓練待ちの分を含め、空きを作ってください。'],
+})) ['hero', 'approach', 'wood', 'population'].forEach((reason, index) => {
+  STRINGS[locale][`workshop.blocked.${reason}`] = labels[index];
+});
+
 for(const[l,v]of Object.entries({'zh-Hant':'備戰中：領取就開始倒數，可先抵達工坊、等交戰前夕再付款。','zh-Hans':'备战中：领取就开始倒计时，可先抵达工坊、等交战前夕再付款。',en:'Preparation: collection starts the timer. Reach the workshop now and pay nearer combat.',ja:'準備中：受取と同時に残り時間が減ります。先に到着し、交戦前に購入できます。'}))STRINGS[l]['workshop.prepWarning']=v;
 
 for (const [locale, values] of Object.entries({
