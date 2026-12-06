@@ -9,11 +9,16 @@ const raw = fs.readFileSync(snapshotPath, 'utf8'), snapshot = JSON.parse(raw);
 const key = 'riftwatch.playtest.v227.run.v1';
 const types = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png' };
 const rows = [];
+const response = process.argv.includes('--response') ? require('../wave5-response-70b1/compare.cjs') : null;
+const choiceIds = response ? ['retreat_standard'] : snapshot.boonChoices;
+const scenarios = response ? ['keep', 'counter', 'repair', 'aegis'] : ['compare-boons'];
 
 async function run() {
   const browser = await chromium.launch({ headless: true, executablePath: '/usr/bin/chromium', args: ['--no-sandbox'] });
   try {
-    for (const [index, id] of snapshot.boonChoices.entries()) {
+    for (const scenario of scenarios) for (const id of choiceIds) {
+      const index = snapshot.boonChoices.indexOf(id);
+      assert(index >= 0);
       const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
       const page = await context.newPage();
       const errors = [];
@@ -71,7 +76,7 @@ async function run() {
       assert.equal(paid.food, claimed.cost.food);
       assert.equal(paid.wood, claimed.cost.wood);
       assert(paid.order.manual);
-      const result = await page.evaluate(() => {
+      const result = response ? await response(page, scenario) : await page.evaluate(() => {
         const game = ageOfAsh.game, core = game.getTownCenter();
         const apply = game.applyDamage;
         let coreDamage = 0, waveTicks = 0, retreatAt = null, ticks = 0;
@@ -95,7 +100,7 @@ async function run() {
       assert.deepEqual(errors, []);
       rows.push({ index, id, text, claimed, paid, result, errors });
       fs.writeFileSync(output, JSON.stringify({ sha256: createHash('sha256').update(raw).digest('hex'), rows }, null, 2) + '\n');
-      console.log(id, paid.food, paid.wood, paid.order.total, result.phase, result.coreHP.toFixed(3));
+      console.log(response ? [scenario, result.issued, result.result.phase, result.result.core] : [id, paid.food, paid.wood, result.phase, result.coreHP]);
       await context.close();
     }
   } finally { await browser.close(); }
