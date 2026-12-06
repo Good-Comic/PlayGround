@@ -4,7 +4,9 @@ const assert = require('node:assert/strict');
 const { createHash } = require('node:crypto');
 const { chromium } = require('/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright-core');
 const redirect = process.argv.includes('--redirect');
-const plans = redirect ? require('../ram-redirect-95bd/plans.cjs') : require('./plans.cjs');
+const reinforcement = process.argv.includes('--reinforce');
+const plans = reinforcement ? require('../reinforce-cost-9b2f/plans.cjs')
+  : redirect ? require('../ram-redirect-95bd/plans.cjs') : require('./plans.cjs');
 
 const [build, snapshot, output, startArg = '0', endArg = String(plans.length)] = process.argv.slice(2);
 const root = path.resolve(build);
@@ -36,9 +38,19 @@ async function run() {
       await page.goto('http://localhost/');
       await page.waitForFunction(() => /^SHA256_MATCH_/.test(ageOfAsh?.playtestBuild?.resourceVerification || ''));
       await page.selectOption('#setup-locale', 'zh-Hant');
-      await page.evaluate(() => {
+      await page.evaluate(reinforcement => {
         const game = ageOfAsh.game;
-        window.sim = { step: game.update.bind(game), tick: 0, hits: [] };
+        window.sim = { step: game.update.bind(game), tick: 0, hits: [], births: [] };
+        if (reinforcement) {
+          const spawn = game.spawnUnit;
+          game.spawnUnit = function (type, x, y, team, ...args) {
+            const producer = team === 'player' && this.buildings.find(building => building.alive &&
+              building.queue[0]?.manual && building.queue[0].type === type && building.queue[0].remaining <= 0);
+            const unit = spawn.call(this, type, x, y, team, ...args);
+            if (producer && unit) sim.births.push({ id: unit.id, type, producer: producer.id, tick: sim.tick });
+            return unit;
+          };
+        }
         game.update = () => {};
         const apply = game.applyDamage;
         game.applyDamage = function (target, amount, actor, ...args) {
@@ -50,7 +62,7 @@ async function run() {
           }
           return result;
         };
-      });
+      }, reinforcement);
       await page.click('#btn-continue');
       const initial = await page.evaluate(() => ({ time: ageOfAsh.game.time, rng: ageOfAsh.game.rng.state,
         core: ageOfAsh.game.getTownCenter().hp, wave: ageOfAsh.game.waveIndex }));
@@ -139,6 +151,31 @@ async function run() {
               wood: game.resources.wood };
           });
           action.status = action.after.manual && action.after.targetId === impact.target ? 'accepted' : 'rejected';
+        } else if (order.name === 'train') {
+          if (!await click(order.buildingId)) continue;
+          await page.evaluate(() => {
+            const { game, ui } = ageOfAsh;
+            ui.renderCommands(game);
+            ui.updateCommandAffordability(game);
+          });
+          const button = page.locator(`[data-command="train:${order.unitType}"]`);
+          if (!await button.isVisible() || !await button.isEnabled()) continue;
+          const read = () => page.evaluate(({ buildingId, unitType }) => {
+            const game = ageOfAsh.game, building = game.buildings.find(b => b.id === buildingId);
+            return { resources: { ...game.resources }, queue: building.queue.map(item => ({ ...item })),
+              cost: game.unitCost(unitType) };
+          }, order);
+          action.before = await read();
+          action.hud = await button.getAttribute('title');
+          await button.click({ modifiers: order.batch ? ['Shift'] : [] });
+          action.after = await read();
+          action.paid = Object.fromEntries(Object.keys(action.before.cost)
+            .map(resource => [resource, action.before.resources[resource] - action.after.resources[resource]]));
+          const added = action.after.queue.length - action.before.queue.length;
+          action.status = added > 0 ? 'accepted' : 'rejected';
+          if (added > 0) for (const [resource, cost] of Object.entries(action.before.cost)) {
+            assert(Math.abs(action.paid[resource] - cost * added) < 1e-6);
+          }
         } else if (order.ids) {
           if (!await click(order.ids[0])) continue;
           await page.keyboard.down('Shift');
@@ -182,7 +219,7 @@ async function run() {
         const core = game.buildings.find(b => b.id === coreId);
         return { hp: Math.max(0, core?.hp ?? 0), phase: game.phase, wood: game.resources.wood,
           rams: game.units.filter(u => u.alive && u.team === 'enemy' && u.type === 'ram').map(u => [u.id, u.hp]),
-          hits: sim.hits, guards: game.units.filter(u => u.tacticalOrder?.protectedId === coreId).map(u => u.id) };
+          hits: sim.hits, births: sim.births, guards: game.units.filter(u => u.tacticalOrder?.protectedId === coreId).map(u => u.id) };
       }, { coreId });
       results.push({ item: index + 1, plan, actions, initial, firstKill, clock, outcome, errors });
       fs.writeFileSync(output, JSON.stringify({
