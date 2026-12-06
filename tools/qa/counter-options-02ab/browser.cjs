@@ -7,7 +7,10 @@ const redirect = process.argv.includes('--redirect');
 const reinforcement = process.argv.includes('--reinforce');
 const thirdRam = process.argv.includes('--third-ram');
 const boss = process.argv.includes('--wave5-boss');
-const plans = boss ? require('../wave5-boss-279d/plans.cjs')
+const followUp = process.argv.includes('--wave5-guard-followup');
+const screenshots = process.argv.find(arg => arg.startsWith('--screenshots='))?.slice('--screenshots='.length);
+const plans = followUp ? require('../wave5-guard-followup-143c/plans.cjs')
+  : boss ? require('../wave5-boss-279d/plans.cjs')
   : thirdRam ? require('../third-ram-8dc4/plans.cjs')
   : reinforcement ? require('../reinforce-cost-9b2f/plans.cjs')
   : redirect ? require('../ram-redirect-95bd/plans.cjs') : require('./plans.cjs');
@@ -67,7 +70,7 @@ async function run() {
           }
           return result;
         };
-      }, { reinforcement, boss });
+      }, { reinforcement, boss: boss || followUp });
       await page.click('#btn-continue');
       const initial = await page.evaluate(() => ({ time: ageOfAsh.game.time, rng: ageOfAsh.game.rng.state,
         core: ageOfAsh.game.getTownCenter().hp, wave: ageOfAsh.game.waveIndex }));
@@ -245,13 +248,17 @@ async function run() {
         return { hp: Math.max(0, core?.hp ?? 0), phase: game.phase, wood: game.resources.wood, threats,
           rams: game.units.filter(u => u.alive && u.team === 'enemy' && u.type === 'ram').map(u => [u.id, u.hp]),
           hits: sim.hits, births: sim.births, guards: game.units.filter(u => u.tacticalOrder?.protectedId === coreId).map(u => u.id) };
-      }, { coreId, boss });
+      }, { coreId, boss: boss || followUp });
       results.push({ item: index + 1, plan, actions, initial, firstKill, followKill, clock, outcome, errors });
       fs.writeFileSync(output, JSON.stringify({
         source: JSON.parse(fs.readFileSync(path.join(root, 'build-metadata.json'))).commit,
         snapshot: createHash('sha256').update(raw).digest('hex'), results,
       }, null, 2) + '\n');
       console.log(index + 1, plan.label, actions.map(x => x.status).join('/'), outcome.hp.toFixed(3));
+      if (screenshots) {
+        fs.mkdirSync(screenshots, { recursive: true });
+        await page.screenshot({ path: path.join(screenshots, `scenario-${index + 1}.png`) });
+      }
       await context.close();
     }
   } finally { await browser.close(); }
