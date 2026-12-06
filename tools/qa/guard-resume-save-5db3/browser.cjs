@@ -4,7 +4,7 @@ const path = require('node:path');
 const { gunzipSync } = require('node:zlib');
 const { chromium } = require('/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright-core');
 
-const [build, screenshot] = process.argv.slice(2);
+const [build, screenshot, followReport] = process.argv.slice(2);
 const root = path.resolve(build);
 const archive = path.resolve(__dirname, '../../../docs/feedback/workshop-resume-6f82d4a1/combat-checkpoint.json.gz');
 const key = 'riftwatch.playtest.v227.run.v1';
@@ -105,6 +105,15 @@ async function main() {
     }, ids);
     phase('EFFECT_OBSERVED', { threatRemoved: true, checkpoint, resumed, errors });
     assert.deepEqual(resumed, ids.map(id => ({ id, guard: protectedId, pending: null })));
+    if (followReport) {
+      const followGuard = require('../guard-spatial-2fe4/follow.cjs');
+      const report = await page.evaluate(followGuard, { ids, seconds: 20 });
+      fs.writeFileSync(followReport, JSON.stringify(report, null, 2) + '\n');
+      assert.equal(report.protectedId, protectedId);
+      assert.equal(report.phase, 'wave');
+      assert(Math.abs(report.end - report.start - 20) < 1e-6);
+      assert(report.guards.every(guard => guard.traveled > 0 && guard.hits.length > 0 && guard.guardAtEnd === protectedId));
+    }
     assert.deepEqual(errors, []);
     if (screenshot) await page.screenshot({ path: screenshot, animations: 'disabled' });
   } finally {
