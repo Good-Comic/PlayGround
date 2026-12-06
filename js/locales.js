@@ -802,6 +802,13 @@ for (const [locale, values] of Object.entries({
  ja: ['修理', '手動修理：10 HPごとに木材1（端数切り上げ）、ペルシアは15%増。町の中心は1回最大30 HP、次の修理までシミュレーション時間で1秒必要。', '建物のHPは最大です。', '次の修理まで{seconds}シミュレーション秒。', '{cost}で{hp} HP回復。']
 })) ['repair', 'repairHelp', 'repairFull', 'repairWait', 'repairBatch'].forEach((key, i) => STRINGS[locale]['command.' + key] = values[i]);
 
+for (const [locale, label] of Object.entries({
+  'zh-Hant': '缺 {wood} 木',
+  'zh-Hans': '缺 {wood} 木',
+  en: 'Need {wood} wood',
+  ja: '木材が {wood} 不足',
+})) STRINGS[locale]['command.repairMissing'] = label;
+
 for (const [locale, values] of Object.entries({
  'zh-Hant': ['目前沒有待確認計畫', '立即升級至{target} · {cost}', '確認建造{target} · {cost}', '{resource}：需{cost}／現有{stock}／缺{gap}', '此按鈕會依已套用的計畫立即扣款並送出升級或建造，不是查看詳情。尚未套用的設定會保留為草稿，仍須按「儲存規劃」才會生效。'],
  'zh-Hans': ['目前没有待确认计划', '立即升级至{target} · {cost}', '确认建造{target} · {cost}', '{resource}：需{cost}／现有{stock}／缺{gap}', '此按钮会按已应用的计划立即扣款并发出升级或建造，不是查看详情。未应用的设置会保留为草稿，仍须点击“保存规划”才会生效。'],

@@ -968,10 +968,17 @@ export class UI {
       if (id === 'repair') {
         const plan = game.repairPlan(game.selection[0]);
         cost = { wood: plan.wood };
-        b.disabled = !plan.hp || plan.wait > 0 || !game.canAfford(cost);
-        b.title = t('command.repairHelp') + ' ' + (!plan.hp ? t('command.repairFull') : plan.wait > 0 ? t('command.repairWait', { seconds: Math.ceil(plan.wait) }) : t('command.repairBatch', { hp: formatRepairHp(plan.hp), cost: shortCost(cost) }));
+        const missing = Math.max(0, plan.wood - game.resources.wood);
+        const wait = plan.wait > 0 ? formatRepairHp(plan.wait) : '';
+        const shortage = missing > 0 ? t('command.repairMissing', { wood: formatRepairHp(missing) }) : '';
+        const batch = plan.hp ? t('command.repairBatch', { hp: formatRepairHp(plan.hp), cost: shortCost(cost) }) : t('command.repairFull');
+        b.disabled = !plan.hp || !!wait || !!shortage;
+        b.title = [t('command.repairHelp'), batch, shortage, wait && t('command.repairWait', { seconds: wait })].filter(Boolean).join(' ');
         const readout = b.querySelector('.cmd-cost');
-        if (readout) readout.textContent = plan.wait > 0 ? `${Math.ceil(plan.wait)}s` : shortCost(cost);
+        if (readout) {
+          const label = shortage || (wait ? `${wait}s` : shortCost(cost));
+          if (readout.textContent !== label) readout.textContent = label;
+        }
       }
       else if (id.startsWith('train:')) {
         const building = game.selection.length === 1 ? game.selection[0] : null;
