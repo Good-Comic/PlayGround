@@ -5,7 +5,7 @@ import { updateWorkshop } from './workshop-expedition.js';
 import { updateRescue } from './expeditions.js';
 import { scoredTarget } from './targeting.js';
 import { defaultStewards, restoreStewards, assignWorkers, updatePlans, trainArmy, canSpend, MILITARY_CHECK_INTERVAL } from './stewards.js';
-import { sightRadius, canSee, teamSees } from './visibility.js';
+import { baseSightRadius, sightRadius, canSee, teamSees } from './visibility.js';
 import { difficultyId, preparationSeconds, applyDifficulty, applyCycle } from './campaign.js';
 import { Crowd } from './crowd.js';
 import { findPath, segmentClear, crossesRect } from './navigation.js';
@@ -948,7 +948,7 @@ export class Game {
     const cost = { ...def.cost };
     let mul = viaMarket ? this.effects.marketHireCostMul : 1;
     if (def.category === 'infantry') mul *= this.effects.infantryCostMul;
-    if (def.category === 'cavalry') mul *= this.effects.cavalryCostMul;
+    if (type === 'light_cavalry') mul *= this.effects.cavalryCostMul ?? 1;
     if (def.category === 'siege') mul *= this.effects.siegeCostMul;
     if (type === 'elephant') mul *= this.effects.elephantCostMul;
     if (type === 'recruiter') mul *= this.effects.recruiterCostMul;
@@ -1566,7 +1566,7 @@ export class Game {
     }
     if (u.state === 'idle') {
       if (u.type !== 'villager' && u.stance !== 'passive') {
-        const sight = u.typeDef.sight + (u.typeDef.category === 'ranged' ? this.effects.archerSight : 0) + (u.typeDef.category === 'cavalry' ? this.effects.cavalrySight : 0);
+        const sight = baseSightRadius(this, u);
         const near = this.acquireTarget(u, u.stance === 'hold' ? this.unitRange(u) : sight * 0.72);
         if (near) {
           u.guardOrigin ||= { x: u.x, y: u.y };
