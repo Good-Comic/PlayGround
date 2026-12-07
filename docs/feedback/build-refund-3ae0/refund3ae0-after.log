@@ -1,0 +1,154 @@
+TAP version 13
+# Subtest: 選取高麗未完工塔即可取消，按加價後造價退 80%
+ok 1 - 選取高麗未完工塔即可取消，按加價後造價退 80%
+  ---
+  duration_ms: 55.922092
+  type: 'test'
+  ...
+# Subtest: 拆除完工塔按文明造價退 35%，城心不可拆除
+ok 2 - 拆除完工塔按文明造價退 35%，城心不可拆除
+  ---
+  duration_ms: 32.019154
+  type: 'test'
+  ...
+# Subtest: 放大城心仍有旗幟與煙柱可見時，不因錨點超過250像素而消失
+ok 3 - 放大城心仍有旗幟與煙柱可見時，不因錨點超過250像素而消失
+  ---
+  duration_ms: 0.319078
+  type: 'test'
+  ...
+# Subtest: 縮小與1倍縮放保留既有250像素界線
+ok 4 - 縮小與1倍縮放保留既有250像素界線
+  ---
+  duration_ms: 0.380641
+  type: 'test'
+  ...
+# Subtest: 施工與完成建築均使用同一保守界線，畫面內部路徑不變
+ok 5 - 施工與完成建築均使用同一保守界線，畫面內部路徑不變
+  ---
+  duration_ms: 0.241622
+  type: 'test'
+  ...
+# Subtest: 城心只收本次30HP費用，同秒連點無效，零時刻亦受限
+ok 6 - 城心只收本次30HP費用，同秒連點無效，零時刻亦受限
+  ---
+  duration_ms: 7.09207
+  type: 'test'
+  ...
+# Subtest: 木材只夠本批仍可修，波斯加價與不足費用不扣款
+ok 7 - 木材只夠本批仍可修，波斯加價與不足費用不扣款
+  ---
+  duration_ms: 27.420931
+  type: 'test'
+  ...
+# Subtest: 尾數及一般建築按實際補血計價，拒絕敵軍／死者／未完工
+ok 8 - 尾數及一般建築按實際補血計價，拒絕敵軍／死者／未完工
+  ---
+  duration_ms: 16.766311
+  type: 'test'
+  ...
+# Subtest: 存讀保留城心節流，舊存檔無此欄位仍可讀
+ok 9 - 存讀保留城心節流，舊存檔無此欄位仍可讀
+  ---
+  duration_ms: 17.684737
+  type: 'test'
+  ...
+# Subtest: 四語維修入口、所有城心生產項目不被六格上限遮掉
+ok 10 - 四語維修入口、所有城心生產項目不被六格上限遮掉
+  ---
+  duration_ms: 5.623379
+  type: 'test'
+  ...
+# Subtest: 讀取維修方案及四語HUD不消耗任一RNG，手動維修不新增自動行為
+ok 11 - 讀取維修方案及四語HUD不消耗任一RNG，手動維修不新增自動行為
+  ---
+  duration_ms: 4.077472
+  type: 'test'
+  ...
+# Subtest: 城心跨時代多頁生產完整可達，維修與升級不擠掉兵種
+ok 12 - 城心跨時代多頁生產完整可達，維修與升級不擠掉兵種
+  ---
+  duration_ms: 17.840246
+  type: 'test'
+  ...
+# Subtest: full same-resource worker deposits before visiting newly assigned mine and resumes it
+ok 13 - full same-resource worker deposits before visiting newly assigned mine and resumes it
+  ---
+  duration_ms: 17.840401
+  type: 'test'
+  ...
+# Subtest: partial same-kind cargo keeps gathering, different-kind partial cargo still unloads first
+ok 14 - partial same-kind cargo keeps gathering, different-kind partial cargo still unloads first
+  ---
+  duration_ms: 29.189342
+  type: 'test'
+  ...
+# Subtest: capacity bonus is respected and a full wood load applies native yield only once
+ok 15 - capacity bonus is respected and a full wood load applies native yield only once
+  ---
+  duration_ms: 5.49073
+  type: 'test'
+  ...
+# Subtest: Save Load retains return cargo and intended mine without inventing resources
+ok 16 - Save Load retains return cargo and intended mine without inventing resources
+  ---
+  duration_ms: 10.890423
+  type: 'test'
+  ...
+# Subtest: without a dropoff full cargo stays on the worker; no free income
+ok 17 - without a dropoff full cargo stays on the worker; no free income
+  ---
+  duration_ms: 5.37774
+  type: 'test'
+  ...
+# Subtest: construction cannot cover a friendly worker or soldier including body clearance; no charge or RNG
+ok 18 - construction cannot cover a friendly worker or soldier including body clearance; no charge or RNG
+  ---
+  duration_ms: 25.929411
+  type: 'test'
+  ...
+# Subtest: moving friendly obstruction out restores legal placement; dead units do not block
+ok 19 - moving friendly obstruction out restores legal placement; dead units do not block
+  ---
+  duration_ms: 4.338834
+  type: 'test'
+  ...
+# Subtest: unseen enemy positions are not leaked by the new friendly-unit placement check
+ok 20 - unseen enemy positions are not leaked by the new friendly-unit placement check
+  ---
+  duration_ms: 3.936731
+  type: 'test'
+  ...
+# Subtest: stationary placement preview follows friendly movement without another mouse move
+ok 21 - stationary placement preview follows friendly movement without another mouse move
+  ---
+  duration_ms: 15.841004
+  type: 'test'
+  ...
+# Subtest: Spanish combat worker clears its old enemy before returning full cargo
+ok 22 - Spanish combat worker clears its old enemy before returning full cargo
+  ---
+  duration_ms: 4.940024
+  type: 'test'
+  ...
+# Subtest: 敵軍占住施工點時不放置 wall，迷霧預覽保留原資訊
+ok 23 - 敵軍占住施工點時不放置 wall，迷霧預覽保留原資訊
+  ---
+  duration_ms: 4.278593
+  type: 'test'
+  ...
+# Subtest: 敵軍占住施工點時不放置 gate，迷霧預覽保留原資訊
+ok 24 - 敵軍占住施工點時不放置 gate，迷霧預覽保留原資訊
+  ---
+  duration_ms: 4.014227
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 515.179045
