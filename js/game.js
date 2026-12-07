@@ -152,6 +152,7 @@ export class Game {
     this.dragBox = null;
     this.placement = null;
     this.commandMarkers = [];
+    this.workerAttackAlert = null;
     this.rng = mulberry32(seed ^ 0x5f3759df);
     this.visualRng = mulberry32(seed ^ 0x31a7c5e9);
     this.time = 0;
@@ -407,6 +408,7 @@ export class Game {
     this.particles = [];
     this.zones = [];
     this.commandMarkers = [];
+    this.workerAttackAlert = null;
     this.selection = [];
     this.selected = null;
     this.hovered = null;
@@ -2373,6 +2375,11 @@ export class Game {
     target.combatAt = this.time;
     target.hp -= damage;
     target.hitFlash = 1;
+    if (target.team === 'player' && target.type === 'villager' && source?.team === 'enemy' &&
+        ['prep', 'wave'].includes(this.phase) && (this.workerAttackAlert?.until ?? 0) <= this.time) {
+      this.workerAttackAlert = { x: target.x, y: target.y, until: this.time + 5 };
+      this.toast(t('toast.workerAttacked'), 'bad', 2600);
+    }
     if(source && (source.typeDef?.category==='siege'||source.typeDef?.boss||['brute','elephant'].includes(source.type))) this.hooks.combatVfx?.({kind:'blunt-hit',x:target.x+(target.w||0)/2,y:target.y+(target.h||0)/2,angle:0,scale:.6*Math.min(1.5,target.typeDef?.scale||1),layer:'front',priority:source.typeDef?.boss||target===this.hero?4:2,opacity:.82});
     // 實際穿過護盾與格擋後才呈現重甲最低傷害；沿用粒子數與隨機抽樣。
     const armorLimited = source?.team === 'player' && target.team === 'enemy' && !target.w

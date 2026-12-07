@@ -1252,6 +1252,15 @@ export class UI {
     fog.width=W;fog.height=H;const fc=fog.getContext('2d');fc.fillStyle='#10150e';fc.fillRect(0,0,W,H);fc.globalCompositeOperation='destination-out';
     for(const e of [...game.units,...game.buildings])if(e.alive&&e.team==='player'){const p=toMap(e.x+(e.w||0)/2,e.y+(e.h||0)/2),r=game.sightRadius(e);fc.beginPath();fc.ellipse(p.x,p.y,r/game.world.size*W,r/game.world.size*H,0,0,Math.PI*2);fc.fill();}
     ctx.drawImage(fog,0,0);
+    const alert = game.workerAttackAlert;
+    if (alert?.until > game.time && ['prep', 'wave'].includes(game.phase)) {
+      const point = toMap(alert.x, alert.y);
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#ffad67';
+      ctx.beginPath();
+      ctx.arc(point.x, point.y, 5 + (alert.until - game.time), 0, Math.PI * 2);
+      ctx.stroke();
+    }
     const corners = [
       this.screenToWorld(game, 0, 64), this.screenToWorld(game, this.el.minimap.ownerDocument.defaultView.innerWidth, 64),
       this.screenToWorld(game, this.el.minimap.ownerDocument.defaultView.innerWidth, this.el.minimap.ownerDocument.defaultView.innerHeight - 200),

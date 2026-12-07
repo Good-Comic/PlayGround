@@ -938,3 +938,10 @@ for (const [locale, [label, help]] of Object.entries({
   STRINGS[locale]['command.cancelConstruction'] = label;
   STRINGS[locale]['command.cancelConstructionHelp'] = help;
 }
+
+for (const [locale, message] of Object.entries({
+  'zh-Hant': '村民遇襲！小地圖標出受擊位置。',
+  'zh-Hans': '村民遇袭！小地图标出受击位置。',
+  en: 'Villagers under attack! Check the minimap for the impact location.',
+  ja: '村人が襲撃されています。ミニマップに被弾した位置を表示します。',
+})) STRINGS[locale]['toast.workerAttacked'] = message;
