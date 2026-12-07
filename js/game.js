@@ -175,6 +175,7 @@ export class Game {
     this.stewards = defaultStewards();
     this.speed = this.speed || 1;
     this.retreatUsed = false;
+    this.rescueWritUsed = false;
     this.killFoodEarned = 0;
     this.killGoldEarned = 0;
     this.buildInitialBase();
@@ -291,6 +292,7 @@ export class Game {
       heroControl: this.heroControl,
       heroReviveTimer: this.heroReviveTimer,
       retreatUsed: this.retreatUsed,
+      ...(this.rescueWritUsed ? { rescueWritUsed: true } : {}),
       killFoodEarned: this.killFoodEarned,
       killGoldEarned: this.killGoldEarned,
       infantryRefunded: this.infantryRefunded,
@@ -439,6 +441,8 @@ export class Game {
     this.heroReviveTimer = snapshot.heroReviveTimer || 0;
     this.heroSkillPreview = null;
     this.retreatUsed = !!snapshot.retreatUsed;
+    this.rescueWritUsed = snapshot.rescueWritUsed === true ||
+      (snapshot.units || []).some(unit => unit?.team === 'player' && unit.rescueUsed === true);
     this.killFoodEarned = snapshot.killFoodEarned || 0;
     this.killGoldEarned = snapshot.killGoldEarned || 0;
     this.infantryRefunded = snapshot.infantryRefunded || 0;
@@ -2350,7 +2354,8 @@ export class Game {
     }
     if (target.hp <= 0) {
       const elite = target.hero || ['knight', 'elephant', 'prototype', 'warlord', 'warlord2'].includes(target.type);
-      if (target.team === 'player' && this.effects.rescue && elite && !target.rescueUsed) {
+      if (target.team === 'player' && this.effects.rescue && elite && !this.rescueWritUsed) {
+        this.rescueWritUsed = true;
         target.rescueUsed = true;
         target.hp = 1;
         target.shield = 80;
@@ -2523,6 +2528,7 @@ export class Game {
   }
 
   startWave() {
+    this.rescueWritUsed = false;
     this.bossExtensionActive=false;
     this.bossExtensionReinforcements=0;
     this.bossExtensionWarned=false;
