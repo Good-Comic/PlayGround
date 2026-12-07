@@ -9,3 +9,21 @@ test('存讀檔保留一次性、剩餘時間，原生到期離隊',()=>{const g
 test('試用投石車使用原生彈道造成傷害',()=>{const g=fresh();arrive(g);buyWorkshop(g,'mangonel');const u=g.units.find(u=>u.id===g.workshop.unitId),e=g.spawnUnit('militia',u.x+3,u.y,'enemy');let hits=0;const native=g.applyDamage.bind(g);g.applyDamage=(target,amount,source,kind)=>{if(source===u)hits++;return native(target,amount,source,kind)};u.target=e;u.state='attack';u.cooldown=0;for(let i=0;i<80&&!hits;i++){g.updateUnits(.05);g.updateProjectiles(.05)}assert.ok(hits>0);});
 
 test('借用後由英雄直控轉為操控攻城單位，取消舊落點',()=>{const g=fresh();arrive(g);g.toggleHeroControl();g.orderMode='attackMove';assert.equal(buyWorkshop(g,'ram'),true);assert.equal(g.heroControl,false);assert.equal(g.orderMode,null);assert.equal(g.selection[0].id,g.workshop.unitId);});
+
+test('工坊落點被堵時說明原因，讓出部署空間才扣款', () => {
+  const game = fresh();
+  arrive(game);
+  const messages = [];
+  game.hook('toast', message => messages.push(message));
+  const startWood = game.resources.wood;
+  const originalWalkable = game.isWalkable;
+  game.isWalkable = () => false;
+  assert.equal(buyWorkshop(game, 'ram'), false);
+  assert.equal(game.resources.wood, startWood);
+  assert.equal(game.workshop.used, false);
+  assert(messages.some(message => /部署|deploy|配置/.test(message)));
+
+  game.isWalkable = originalWalkable;
+  assert.equal(buyWorkshop(game, 'ram'), true);
+  assert.equal(game.resources.wood, startWood - 80);
+});

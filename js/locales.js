@@ -651,6 +651,13 @@ for (const [locale, labels] of Object.entries({
   STRINGS[locale][`workshop.blocked.${reason}`] = labels[index];
 });
 
+for (const [locale, message] of Object.entries({
+  'zh-Hant': '工坊沒有部署空間。請讓出工坊周圍的空地後再借用。',
+  'zh-Hans': '工坊没有部署空间。请让出工坊周围的空地后再借用。',
+  en: 'No room to deploy. Clear space around the workshop and try again.',
+  ja: '配置する場所がありません。工房の周囲を空けてから再度お試しください。',
+})) STRINGS[locale]['workshop.blocked.clearance'] = message;
+
 for(const[l,v]of Object.entries({'zh-Hant':'備戰中：領取就開始倒數，可先抵達工坊、等交戰前夕再付款。','zh-Hans':'备战中：领取就开始倒计时，可先抵达工坊、等交战前夕再付款。',en:'Preparation: collection starts the timer. Reach the workshop now and pay nearer combat.',ja:'準備中：受取と同時に残り時間が減ります。先に到着し、交戦前に購入できます。'}))STRINGS[l]['workshop.prepWarning']=v;
 
 for (const [locale, values] of Object.entries({
