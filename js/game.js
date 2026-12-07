@@ -2348,7 +2348,7 @@ export class Game {
     if (source?.team === 'player' && source.kind === 'unit' && source.typeDef?.category !== 'villager' && source.alive && this.effects.lifesteal > 0) {
       source.hp = Math.min(source.maxHp, source.hp + damage * this.effects.lifesteal);
     }
-    if (target.team === 'player' && target.w && this.effects.thorns > 0 && source?.team === 'enemy' && !source.typeDef?.projectile) {
+    if (damageKind === 'melee' && target.team === 'player' && target.w && this.effects.thorns > 0 && source?.team === 'enemy') {
       this.applyDamage(source, damage * this.effects.thorns, null);
     }
     if (target.hp <= 0) {
