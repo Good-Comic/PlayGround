@@ -1,0 +1,256 @@
+TAP version 13
+# Subtest: 真實近戰鏈的護甲後HP差、RNG及整份snapshot與未裝版相同
+ok 1 - 真實近戰鏈的護甲後HP差、RNG及整份snapshot與未裝版相同
+  ---
+  duration_ms: 74.329721
+  type: 'test'
+  ...
+# Subtest: 完全護盾不誤報、部分護盾只算實際HP而非輸入amount
+ok 2 - 完全護盾不誤報、部分護盾只算實際HP而非輸入amount
+  ---
+  duration_ms: 8.489235
+  type: 'test'
+  ...
+# Subtest: 投射物抵達才記錄，絕不把射手現在位置當發射來向
+ok 3 - 投射物抵達才記錄，絕不把射手現在位置當發射來向
+  ---
+  duration_ms: 9.1159
+  type: 'test'
+  ...
+# Subtest: 原生zone傷害只記真實城心失血，不推測火焰方向
+ok 4 - 原生zone傷害只記真實城心失血，不推測火焰方向
+  ---
+  duration_ms: 30.773555
+  type: 'test'
+  ...
+# Subtest: 過量致命傷只記剩餘HP，死亡／敗北原流程完全不變
+ok 5 - 過量致命傷只記剩餘HP，死亡／敗北原流程完全不變
+  ---
+  duration_ms: 38.657677
+  type: 'test'
+  ...
+# Subtest: source在受傷當時已死／未見／不在世界時只顯自己的HP損失
+ok 6 - source在受傷當時已死／未見／不在世界時只顯自己的HP損失
+  ---
+  duration_ms: 49.326545
+  type: 'test'
+  ...
+# Subtest: 受傷後死亡或失視野立即去掉身分／方向，再看見也不重建追蹤
+ok 7 - 受傷後死亡或失視野立即去掉身分／方向，再看見也不重建追蹤
+  ---
+  duration_ms: 11.016677
+  type: 'test'
+  ...
+# Subtest: 只是瞄準／攻擊意圖、修復或其他單位受傷不假造城心傷害
+ok 8 - 只是瞄準／攻擊意圖、修復或其他單位受傷不假造城心傷害
+  ---
+  duration_ms: 3.150374
+  type: 'test'
+  ...
+# Subtest: 反覆查看與暫停不改任何模擬狀態或額外消耗兩種RNG
+ok 9 - 反覆查看與暫停不改任何模擬狀態或額外消耗兩種RNG
+  ---
+  duration_ms: 12.280035
+  type: 'test'
+  ...
+# Subtest: Save/Load、新局、換world及獎勵結算清除舊UI，不改存檔schema
+ok 10 - Save/Load、新局、換world及獎勵結算清除舊UI，不改存檔schema
+  ---
+  duration_ms: 26.201729
+  type: 'test'
+  ...
+# Subtest: 觀察失敗不攔截致命原生傷害，原生命令異常仍原樣拋出
+ok 11 - 觀察失敗不攔截致命原生傷害，原生命令異常仍原樣拋出
+  ---
+  duration_ms: 7.043266
+  type: 'test'
+  ...
+# Subtest: 四語具名／未知來源及微量損失格式正確，不把箭頭當投射方向
+ok 12 - 四語具名／未知來源及微量損失格式正確，不把箭頭當投射方向
+  ---
+  duration_ms: 3.277433
+  type: 'test'
+  ...
+# Subtest: 大傷後的小傷不蓋掉本波已記錄最大一擊，兩筆保留各自時間
+ok 13 - 大傷後的小傷不蓋掉本波已記錄最大一擊，兩筆保留各自時間
+  ---
+  duration_ms: 3.164274
+  type: 'test'
+  ...
+# Subtest: 未知來源大傷也計最大值，不因之後可見小傷而補猜歷史身分
+ok 14 - 未知來源大傷也計最大值，不因之後可見小傷而補猜歷史身分
+  ---
+  duration_ms: 3.97876
+  type: 'test'
+  ...
+# Subtest: last與max各自失視野去身分；不能用另一筆來源替代或重辨識
+ok 15 - last與max各自失視野去身分；不能用另一筆來源替代或重辨識
+  ---
+  duration_ms: 6.617139
+  type: 'test'
+  ...
+# Subtest: 最大值以waveIndex分界；讀檔不猜未觀察到的本波歷史
+ok 16 - 最大值以waveIndex分界；讀檔不猜未觀察到的本波歷史
+  ---
+  duration_ms: 7.402642
+  type: 'test'
+  ...
+# Subtest: 最大單次不是DPS或同來源加總，同值保留先記錄且UI不重複
+ok 17 - 最大單次不是DPS或同來源加總，同值保留先記錄且UI不重複
+  ---
+  duration_ms: 3.401589
+  type: 'test'
+  ...
+# Subtest: 同額但不同可見敵軍的城心傷害保留兩個可選來源
+ok 18 - 同額但不同可見敵軍的城心傷害保留兩個可選來源
+  ---
+  duration_ms: 3.780414
+  type: 'test'
+  ...
+# Subtest: HUNT spear chooses nearby cavalry then immediately stops following when it leaves six tiles
+ok 19 - HUNT spear chooses nearby cavalry then immediately stops following when it leaves six tiles
+  ---
+  duration_ms: 4.198318
+  type: 'test'
+  ...
+# Subtest: HUNT fallback does not reacquire cavalry outside six tiles
+ok 20 - HUNT fallback does not reacquire cavalry outside six tiles
+  ---
+  duration_ms: 8.450998
+  type: 'test'
+  ...
+# Subtest: non-HUNT enemy pursuit keeps existing seven-tile behavior
+ok 21 - non-HUNT enemy pursuit keeps existing seven-tile behavior
+  ---
+  duration_ms: 8.362134
+  type: 'test'
+  ...
+# Subtest: six-tile boundary remains eligible and higher-priority breach is preserved
+ok 22 - six-tile boundary remains eligible and higher-priority breach is preserved
+  ---
+  duration_ms: 8.112112
+  type: 'test'
+  ...
+# Subtest: repeated seeded HUNT boundary transitions are deterministic
+ok 23 - repeated seeded HUNT boundary transitions are deterministic
+  ---
+  duration_ms: 15.378501
+  type: 'test'
+  ...
+# Subtest: kite retreats away from nearby melee even when the spawn camp is behind the attacker
+ok 24 - kite retreats away from nearby melee even when the spawn camp is behind the attacker
+  ---
+  duration_ms: 6.615446
+  type: 'test'
+  ...
+# Subtest: non-kite event retreat retains its existing camp target
+ok 25 - non-kite event retreat retains its existing camp target
+  ---
+  duration_ms: 5.511199
+  type: 'test'
+  ...
+# Subtest: in-flight retreat destination survives save and reload
+ok 26 - in-flight retreat destination survives save and reload
+  ---
+  duration_ms: 7.938733
+  type: 'test'
+  ...
+# Subtest: coincident threat has finite bounded destination and no additional simulation draw
+ok 27 - coincident threat has finite bounded destination and no additional simulation draw
+  ---
+  duration_ms: 3.244664
+  type: 'test'
+  ...
+# Subtest: RAID drops camp target immediately after twenty seconds
+ok 28 - RAID drops camp target immediately after twenty seconds
+  ---
+  duration_ms: 5.953199
+  type: 'test'
+  ...
+# Subtest: RAID drops camp target immediately beyond eight tiles
+ok 29 - RAID drops camp target immediately beyond eight tiles
+  ---
+  duration_ms: 7.773617
+  type: 'test'
+  ...
+# Subtest: non-RAID and higher-priority BREACH retain their existing target behavior
+ok 30 - non-RAID and higher-priority BREACH retain their existing target behavior
+  ---
+  duration_ms: 4.435241
+  type: 'test'
+  ...
+# Subtest: eight-tile and twenty-second boundaries remain eligible
+ok 31 - eight-tile and twenty-second boundaries remain eligible
+  ---
+  duration_ms: 2.676807
+  type: 'test'
+  ...
+# Subtest: same seed and same raid expiry are reproducible
+ok 32 - same seed and same raid expiry are reproducible
+  ---
+  duration_ms: 5.808853
+  type: 'test'
+  ...
+# Subtest: 衝車持續命中城心時不因停在原地而回撤
+ok 33 - 衝車持續命中城心時不因停在原地而回撤
+  ---
+  duration_ms: 4.114443
+  type: 'test'
+  ...
+# Subtest: 120s cleanup completes with a living legal carryover instead of waiting forever
+ok 34 - 120s cleanup completes with a living legal carryover instead of waiting forever
+  ---
+  duration_ms: 4.308182
+  type: 'test'
+  ...
+# Subtest: 110s wave withdrawal remains active beyond temporary tactical-retreat timeout
+ok 35 - 110s wave withdrawal remains active beyond temporary tactical-retreat timeout
+  ---
+  duration_ms: 5.517337
+  type: 'test'
+  ...
+# Subtest: carryover cap uses ORIGINAL wave threat, not only surviving units
+ok 36 - carryover cap uses ORIGINAL wave threat, not only surviving units
+  ---
+  duration_ms: 3.646495
+  type: 'test'
+  ...
+# Subtest: actual arrival at exit withdraws without kill credit or loot
+ok 37 - actual arrival at exit withdraws without kill credit or loot
+  ---
+  duration_ms: 2.999157
+  type: 'test'
+  ...
+# Subtest: 5percent original-threat hold requires continuous3seconds and pending spawns prevent early settlement
+ok 38 - 5percent original-threat hold requires continuous3seconds and pending spawns prevent early settlement
+  ---
+  duration_ms: 5.48595
+  type: 'test'
+  ...
+# Subtest: new wave resets cleanup flags; SaveLoad preserves withdrawal and original threat
+ok 39 - new wave resets cleanup flags; SaveLoad preserves withdrawal and original threat
+  ---
+  duration_ms: 7.494599
+  type: 'test'
+  ...
+# Subtest: Boss still blocks120s cleanup; destroyed core wins over cleanup
+ok 40 - Boss still blocks120s cleanup; destroyed core wins over cleanup
+  ---
+  duration_ms: 7.553087
+  type: 'test'
+  ...
+# Subtest: boon reading freezes remaining-enemy combat and economy without erasing carryover
+ok 41 - boon reading freezes remaining-enemy combat and economy without erasing carryover
+  ---
+  duration_ms: 3.638843
+  type: 'test'
+  ...
+1..41
+# tests 41
+# suites 0
+# pass 41
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 570.899727
