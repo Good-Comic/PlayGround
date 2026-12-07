@@ -1233,6 +1233,7 @@ export class Game {
     const previous = this.navigationStats || {};
     this.navigationStats = { searches: 0, expanded: 0, ms: 0, directRoutes: 0, routeReuses: 0, totalDirectRoutes: previous.totalDirectRoutes || 0, totalSearches: previous.totalSearches || 0 };
     this.navigationBudget = 2; // Avoid an A* stampede; waiting units retain their orders.
+    const constructionCrews = new Map();
     for (const u of this.units) {
       if (!u.alive) { u.deathAnim = Math.max(0, (u.deathAnim || 0) - dt); continue; }
       u._movementAttempted = false;
@@ -1272,7 +1273,7 @@ export class Game {
         continue;
       }
       if (u.team === 'enemy') this.updateEnemy(u, dt);
-      else this.updatePlayerUnit(u, dt);
+      else this.updatePlayerUnit(u, dt, constructionCrews);
       // 停留、交戰或暫停移動的時間，不算在下一次移動的壅塞計時內。
       if (!u._movementAttempted) { u._progress = null; u._goalProgress = null; u._heading = null; u._yieldTo = null; u._trafficPriority = u.id; }
     }
@@ -1566,13 +1567,13 @@ export class Game {
     return scoredTarget(this,u,[...candidates,...this.buildings],radius,eligible);
   }
 
-  updatePlayerUnit(u, dt) {
+  updatePlayerUnit(u, dt, constructionCrews) {
     if (u.suspendedGuard && (!u.manualAttack || !u.target?.alive || u.target.team !== 'enemy' || (!this.units.includes(u.target) && !this.buildings.includes(u.target)) || !this.isVisible(u.target))) resumeGuard(this, u);
     if(u.target?.alive&&u.target.team==='enemy'&&!this.isVisible(u.target)){u.target=null;u.manualAttack=false;u.targetPos=u.stance==='defensive'&&u.guardOrigin?{...u.guardOrigin}:null;u.state=u.targetPos?'move':'idle';u._nav=null;return;}
     if (u.tacticalOrder && this.updateTacticalOrder(u,dt)) return;
     if (u.state === 'gather') return this.updateGather(u, dt);
     if (u.state === 'return') return this.updateReturn(u, dt);
-    if (u.state === 'build') return this.updateBuild(u, dt);
+    if (u.state === 'build') return this.updateBuild(u, dt, constructionCrews);
     if (u.state === 'attack') {
       if (!u.target?.alive || u.target.team === u.team) {
         u.target = null; u.manualAttack = false;
@@ -1822,7 +1823,7 @@ export class Game {
     return true;
   }
 
-  updateBuild(u, dt) {
+  updateBuild(u, dt, constructionCrews) {
     const b = u.buildTarget;
     if (!b || !b.alive || b.construction >= 1) {
       u.state = 'idle';
@@ -1840,8 +1841,11 @@ export class Game {
     // must return to the steward; manual placement/orders already lock workers.
     u.state = 'build';
     const buildTime = b.typeDef.buildTime * (b.type === 'core' ? 0.7 : 1);
+    const previousWorkers = constructionCrews?.get(b) || 0;
+    constructionCrews?.set(b, previousWorkers + 1);
+    const contribution = previousWorkers === 0 ? 1 : previousWorkers < 4 ? 0.5 : 0;
     const priorHealth = constructionHealth(b.maxHp, b.construction);
-    b.construction = Math.min(1, b.construction + dt * this.effects.buildSpeedMul / Math.max(2, buildTime));
+    b.construction = Math.min(1, b.construction + contribution * dt * this.effects.buildSpeedMul / Math.max(2, buildTime));
     const builtHealth = constructionHealth(b.maxHp, b.construction) - priorHealth;
     b.hp = Math.min(b.maxHp, b.hp + builtHealth);
     u.walkPhase += dt * 7;
