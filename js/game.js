@@ -396,7 +396,8 @@ export class Game {
     }
     this.resources = { ...snapshot.resources };
     this.effects = { ...snapshot.effects };
-    this.boons = BOONS.filter(boon => snapshot.boons?.includes(boon.id));
+    const owned = Array.isArray(snapshot.boons) ? [...new Set(snapshot.boons)] : [];
+    this.boons = owned.map(id => BOONS.find(boon => boon.id === id)).filter(Boolean);
     this.boonChoices = offered.map(id => BOONS.find(b => b.id === id)).filter(Boolean);
     this.boonRerolls = Number.isSafeInteger(snapshot.boonRerolls) && snapshot.boonRerolls >= 0 ? snapshot.boonRerolls : 0;
     this.stats = { ...snapshot.stats };
