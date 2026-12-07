@@ -1,0 +1,268 @@
+TAP version 13
+# Subtest: dead attack target is replaced on the next player update
+ok 1 - dead attack target is replaced on the next player update
+  ---
+  duration_ms: 15.990465
+  type: 'test'
+  ...
+# Subtest: dead target with no replacement returns to idle
+ok 2 - dead target with no replacement returns to idle
+  ---
+  duration_ms: 10.83331
+  type: 'test'
+  ...
+# Subtest: manual move and attack take precedence over automatic acquisition
+ok 3 - manual move and attack take precedence over automatic acquisition
+  ---
+  duration_ms: 10.732097
+  type: 'test'
+  ...
+# Subtest: passive never acquires or retaliates automatically
+ok 4 - passive never acquires or retaliates automatically
+  ---
+  duration_ms: 11.255886
+  type: 'test'
+  ...
+# Subtest: hold position can attack in range without pursuing
+ok 5 - hold position can attack in range without pursuing
+  ---
+  duration_ms: 2.913916
+  type: 'test'
+  ...
+# Subtest: defensive units return to guard origin after leash is exceeded
+ok 6 - defensive units return to guard origin after leash is exceeded
+  ---
+  duration_ms: 3.540624
+  type: 'test'
+  ...
+# Subtest: idle defensive unit retaliates; moving unit keeps manual order
+ok 7 - idle defensive unit retaliates; moving unit keeps manual order
+  ---
+  duration_ms: 3.690499
+  type: 'test'
+  ...
+# Subtest: enemy opportunistic attack cannot target itself or friendly units
+ok 8 - enemy opportunistic attack cannot target itself or friendly units
+  ---
+  duration_ms: 2.672122
+  type: 'test'
+  ...
+# Subtest: stances persist in snapshots and old saves default to defensive
+ok 9 - stances persist in snapshots and old saves default to defensive
+  ---
+  duration_ms: 13.295277
+  type: 'test'
+  ...
+# Subtest: single stance command cycles through all four stances, including for heroes
+ok 10 - single stance command cycles through all four stances, including for heroes
+  ---
+  duration_ms: 3.022468
+  type: 'test'
+  ...
+# Subtest: macro matches actual native select hero → G → same core point
+ok 11 - macro matches actual native select hero → G → same core point
+  ---
+  duration_ms: 52.23462
+  type: 'test'
+  ...
+# Subtest: only hero changes: military/workers, resources, HP, skills, both RNG and selection preserved
+ok 12 - only hero changes: military/workers, resources, HP, skills, both RNG and selection preserved
+  ---
+  duration_ms: 26.626718
+  type: 'test'
+  ...
+# Subtest: reject unrescued without changing selection or orders
+ok 13 - reject unrescued without changing selection or orders
+  ---
+  duration_ms: 17.287357
+  type: 'test'
+  ...
+# Subtest: reject missingExpedition without changing selection or orders
+ok 14 - reject missingExpedition without changing selection or orders
+  ---
+  duration_ms: 39.885771
+  type: 'test'
+  ...
+# Subtest: reject deadHero without changing selection or orders
+ok 15 - reject deadHero without changing selection or orders
+  ---
+  duration_ms: 11.62854
+  type: 'test'
+  ...
+# Subtest: reject enemyHero without changing selection or orders
+ok 16 - reject enemyHero without changing selection or orders
+  ---
+  duration_ms: 6.956993
+  type: 'test'
+  ...
+# Subtest: reject missingHero without changing selection or orders
+ok 17 - reject missingHero without changing selection or orders
+  ---
+  duration_ms: 7.393826
+  type: 'test'
+  ...
+# Subtest: reject notHero without changing selection or orders
+ok 18 - reject notHero without changing selection or orders
+  ---
+  duration_ms: 6.579066
+  type: 'test'
+  ...
+# Subtest: reject deadCore without changing selection or orders
+ok 19 - reject deadCore without changing selection or orders
+  ---
+  duration_ms: 6.068491
+  type: 'test'
+  ...
+# Subtest: reject enemyCore without changing selection or orders
+ok 20 - reject enemyCore without changing selection or orders
+  ---
+  duration_ms: 18.485242
+  type: 'test'
+  ...
+# Subtest: reject missingCore without changing selection or orders
+ok 21 - reject missingCore without changing selection or orders
+  ---
+  duration_ms: 14.000784
+  type: 'test'
+  ...
+# Subtest: reject paused without changing selection or orders
+ok 22 - reject paused without changing selection or orders
+  ---
+  duration_ms: 11.229382
+  type: 'test'
+  ...
+# Subtest: reject menu without changing selection or orders
+ok 23 - reject menu without changing selection or orders
+  ---
+  duration_ms: 10.681051
+  type: 'test'
+  ...
+# Subtest: reject placement without changing selection or orders
+ok 24 - reject placement without changing selection or orders
+  ---
+  duration_ms: 8.632693
+  type: 'test'
+  ...
+# Subtest: reject boon without changing selection or orders
+ok 25 - reject boon without changing selection or orders
+  ---
+  duration_ms: 5.383574
+  type: 'test'
+  ...
+# Subtest: reject victory without changing selection or orders
+ok 26 - reject victory without changing selection or orders
+  ---
+  duration_ms: 4.564488
+  type: 'test'
+  ...
+# Subtest: reject defeat without changing selection or orders
+ok 27 - reject defeat without changing selection or orders
+  ---
+  duration_ms: 4.057128
+  type: 'test'
+  ...
+# Subtest: reject blocked without changing selection or orders
+ok 28 - reject blocked without changing selection or orders
+  ---
+  duration_ms: 5.189003
+  type: 'test'
+  ...
+# Subtest: reject noPoint without changing selection or orders
+ok 29 - reject noPoint without changing selection or orders
+  ---
+  duration_ms: 4.380232
+  type: 'test'
+  ...
+# Subtest: successful guard exits native direct control and preserves prior pending mode
+ok 30 - successful guard exits native direct control and preserves prior pending mode
+  ---
+  duration_ms: 3.925291
+  type: 'test'
+  ...
+# Subtest: manual movement wins permanently without reissuing guard
+ok 31 - manual movement wins permanently without reissuing guard
+  ---
+  duration_ms: 37.092857
+  type: 'test'
+  ...
+# Subtest: manual direct control takes over native guard movement
+ok 32 - manual direct control takes over native guard movement
+  ---
+  duration_ms: 18.698791
+  type: 'test'
+  ...
+# Subtest: Save/Load keeps native protectedId without adding automation state
+ok 33 - Save/Load keeps native protectedId without adding automation state
+  ---
+  duration_ms: 10.658197
+  type: 'test'
+  ...
+# Subtest: four locales have complete non-key labels and accurate issued text
+ok 34 - four locales have complete non-key labels and accurate issued text
+  ---
+  duration_ms: 0.429593
+  type: 'test'
+  ...
+# Subtest: right-click ground exits direct control and preserves hero move through update
+ok 35 - right-click ground exits direct control and preserves hero move through update
+  ---
+  duration_ms: 13.266685
+  type: 'test'
+  ...
+# Subtest: right-click enemy exits direct control and keeps explicit attack
+ok 36 - right-click enemy exits direct control and keeps explicit attack
+  ---
+  duration_ms: 13.785892
+  type: 'test'
+  ...
+# Subtest: villager-only command or mixed gathering does not exit unassigned hero direct control
+ok 37 - villager-only command or mixed gathering does not exit unassigned hero direct control
+  ---
+  duration_ms: 5.58055
+  type: 'test'
+  ...
+# Subtest: mixed hero, melee, ranged and villager attack assigns eligible units and preserves villager work
+ok 38 - mixed hero, melee, ranged and villager attack assigns eligible units and preserves villager work
+  ---
+  duration_ms: 3.934224
+  type: 'test'
+  ...
+# Subtest: 主將沒有合法落點時保留黃金，解除堵塞後只扣款一次
+ok 39 - 主將沒有合法落點時保留黃金，解除堵塞後只扣款一次
+  ---
+  duration_ms: 7.454368
+  type: 'test'
+  ...
+# Subtest: save mid-flight and during boss telegraph preserves remaining damage, timers and entity references
+ok 40 - save mid-flight and during boss telegraph preserves remaining damage, timers and entity references
+  ---
+  duration_ms: 8.131982
+  type: 'test'
+  ...
+# Subtest: resolved zones do not damage twice and legacy saves remain loadable
+ok 41 - resolved zones do not damage twice and legacy saves remain loadable
+  ---
+  duration_ms: 9.536016
+  type: 'test'
+  ...
+# Subtest: SaveLoad preserves full stun and partial slow strength until their original expiry
+ok 42 - SaveLoad preserves full stun and partial slow strength until their original expiry
+  ---
+  duration_ms: 12.88337
+  type: 'test'
+  ...
+# Subtest: native pause and card-choice overlays do not expire absolute-time combat statuses
+ok 43 - native pause and card-choice overlays do not expire absolute-time combat statuses
+  ---
+  duration_ms: 7.924942
+  type: 'test'
+  ...
+1..43
+# tests 43
+# suites 0
+# pass 43
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3815.493808
