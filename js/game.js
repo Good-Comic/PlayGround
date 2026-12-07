@@ -755,17 +755,34 @@ export class Game {
   }
 
   spawnUnit(type, x, y, team = 'player', options = {}) {
-    const u = this.createUnit(type, x, y, team, options);
-    if (!u) return null;
-    const freeSpawn = (px,py) => this.isWalkable(px,py,u) && this.units.every(v=>!v.alive || dist(px,py,v.x,v.y)>=(u.typeDef.radius||.24)+(v.typeDef.radius||.24));
-    if (!freeSpawn(u.x,u.y)) {
-      let spawn = null;
-      for (let r=.5;r<=5 && !spawn;r+=.5) for(let i=0;i<24;i++) {
-        const a=i*Math.PI/12, px=x+Math.cos(a)*r, py=y+Math.sin(a)*r;
-        if(freeSpawn(px,py)) {spawn={x:px,y:py};break;}
+    const typeDef = UNIT_TYPES[type];
+    if (!typeDef) return null;
+    const probe = { typeDef, team };
+    const radius = typeDef.radius || .24;
+    const freeSpawn = (px, py) => this.isWalkable(px, py, probe) && this.units.every(other =>
+      !other.alive || dist(px, py, other.x, other.y) >= radius + (other.typeDef.radius || .24));
+    const initialX = clamp(x, 0.6, this.world.size - 0.6);
+    const initialY = clamp(y, 0.6, this.world.size - 0.6);
+    let alternate = null;
+    if (!freeSpawn(initialX, initialY)) {
+      for (let r = .5; r <= 5 && !alternate; r += .5) {
+        for (let i = 0; i < 24; i++) {
+          const angle = i * Math.PI / 12;
+          const px = x + Math.cos(angle) * r, py = y + Math.sin(angle) * r;
+          if (freeSpawn(px, py)) {
+            alternate = { x: px, y: py };
+            break;
+          }
+        }
       }
-      if (!spawn) return null;
-      u.x=spawn.x;u.y=spawn.y;u.guardOrigin={...spawn};
+      if (!alternate) return null;
+    }
+    // Reserve IDs and draw unit randomness only after finding legal placement.
+    const u = this.createUnit(type, x, y, team, options);
+    if (alternate) {
+      u.x = alternate.x;
+      u.y = alternate.y;
+      u.guardOrigin = alternate;
     }
     this.units.push(u);
     this.crowd?.insert(u);
