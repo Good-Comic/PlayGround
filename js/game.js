@@ -1390,8 +1390,16 @@ export class Game {
     }
     u.retargetTimer -= dt;
 
-    // Stuck handling: 8s no progress -> recalculate, 16s -> escape to gate
-    if (u.target && u.targetValid !== false) {
+    // A unit that can keep attacking from its position is not stuck on a route.
+    const intended = u.target;
+    const inAttackRange = intended?.alive && this.distanceTo(u, intended) <=
+      this.unitRange(u) + (intended.w ? 0 : intended.typeDef.radius || 0.2);
+    if (inAttackRange) {
+      u._stuckTimer = 0;
+      u._recalculated = false;
+      u._lastTargetDist = undefined;
+    } else if (intended?.alive) {
+      // Stuck handling: 8s no progress -> recalculate, 16s -> escape to gate
       const prevDist = u._lastTargetDist || Infinity;
       const currDist = dist2(u.x, u.y, u.target.x, u.target.y);
       if (currDist >= prevDist - 0.01) {
