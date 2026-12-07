@@ -602,7 +602,9 @@ export class Renderer {
     for (const zone of game.zones) {
       const p = this.screen(game, zone.x, zone.y);
       const strike = bossStrikeVisual(zone);
-      const rx = (strike?.radiusX ?? zone.r * 32) * z, ry = (strike?.radiusY ?? zone.r * 16) * z;
+      const projectedRadius = zone.r * Math.SQRT2;
+      const rx = (strike?.radiusX ?? projectedRadius * HALF_W) * z;
+      const ry = (strike?.radiusY ?? projectedRadius * HALF_H) * z;
       const persist = !!zone.persist;
       const progress = persist ? 1 : Math.min(1, zone.elapsed / zone.delay);
       const alpha = persist ? 0.18 : zone.done ? Math.max(0, 1 - (zone.elapsed - zone.delay) / 0.9) : 0.12 + progress * 0.2;
