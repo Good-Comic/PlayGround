@@ -1,0 +1,124 @@
+TAP version 13
+# Subtest: 選取高麗未完工塔即可取消，按加價後造價退 80%
+ok 1 - 選取高麗未完工塔即可取消，按加價後造價退 80%
+  ---
+  duration_ms: 22.220757
+  type: 'test'
+  ...
+# Subtest: 拆除完工塔按文明造價退 35%，城心不可拆除
+ok 2 - 拆除完工塔按文明造價退 35%，城心不可拆除
+  ---
+  duration_ms: 11.005125
+  type: 'test'
+  ...
+# Subtest: 放大城心仍有旗幟與煙柱可見時，不因錨點超過250像素而消失
+ok 3 - 放大城心仍有旗幟與煙柱可見時，不因錨點超過250像素而消失
+  ---
+  duration_ms: 0.404343
+  type: 'test'
+  ...
+# Subtest: 縮小與1倍縮放保留既有250像素界線
+ok 4 - 縮小與1倍縮放保留既有250像素界線
+  ---
+  duration_ms: 0.378944
+  type: 'test'
+  ...
+# Subtest: 施工與完成建築均使用同一保守界線，畫面內部路徑不變
+ok 5 - 施工與完成建築均使用同一保守界線，畫面內部路徑不變
+  ---
+  duration_ms: 0.153262
+  type: 'test'
+  ...
+# Subtest: 施工隊 1 人有效倍率為 1
+ok 6 - 施工隊 1 人有效倍率為 1
+  ---
+  duration_ms: 17.823685
+  type: 'test'
+  ...
+# Subtest: 施工隊 2 人有效倍率為 1.5
+ok 7 - 施工隊 2 人有效倍率為 1.5
+  ---
+  duration_ms: 14.869319
+  type: 'test'
+  ...
+# Subtest: 施工隊 4 人有效倍率為 2.5
+ok 8 - 施工隊 4 人有效倍率為 2.5
+  ---
+  duration_ms: 8.572408
+  type: 'test'
+  ...
+# Subtest: 施工隊 6 人有效倍率為 2.5
+ok 9 - 施工隊 6 人有效倍率為 2.5
+  ---
+  duration_ms: 19.808392
+  type: 'test'
+  ...
+# Subtest: 施工進度與完工不會把攻擊造成的實際損傷清除
+ok 10 - 施工進度與完工不會把攻擊造成的實際損傷清除
+  ---
+  duration_ms: 28.943604
+  type: 'test'
+  ...
+# Subtest: 閒置中的地基不會自行回復，即使讀檔也保留已承受的傷害
+ok 11 - 閒置中的地基不會自行回復，即使讀檔也保留已承受的傷害
+  ---
+  duration_ms: 13.641468
+  type: 'test'
+  ...
+# Subtest: 採集逐人重新計算比例，手動工人與搬運不被覆蓋 / distribute idle workers with cargo and manual priority
+ok 12 - 採集逐人重新計算比例，手動工人與搬運不被覆蓋 / distribute idle workers with cargo and manual priority
+  ---
+  duration_ms: 9.067298
+  type: 'test'
+  ...
+# Subtest: 升級預留不阻擋手動支出，自動等待與正常研究 / age reserve, ask and ordinary research
+ok 13 - 升級預留不阻擋手動支出，自動等待與正常研究 / age reserve, ask and ordinary research
+  ---
+  duration_ms: 6.758961
+  type: 'test'
+  ...
+# Subtest: SaveLoad 保留設定、鎖定、手動佇列及 RNG 位元 / persist plans locks manual queues and RNG bits
+ok 14 - SaveLoad 保留設定、鎖定、手動佇列及 RNG 位元 / persist plans locks manual queues and RNG bits
+  ---
+  duration_ms: 12.246856
+  type: 'test'
+  ...
+# Subtest: 逐建築目標上限、合法兵種與手動佇列 / legal military targets and manual queue priority
+ok 15 - 逐建築目標上限、合法兵種與手動佇列 / legal military targets and manual queue priority
+  ---
+  duration_ms: 6.792442
+  type: 'test'
+  ...
+# Subtest: 自動建築包含施工數量且不打斷手動放置 / construction count and manual placement precedence
+ok 16 - 自動建築包含施工數量且不打斷手動放置 / construction count and manual placement precedence
+  ---
+  duration_ms: 5.047087
+  type: 'test'
+  ...
+# Subtest: 安全建築使用真實施工流程，暫停不推進計畫 / safe placement uses normal construction and pause freezes plans
+ok 17 - 安全建築使用真實施工流程，暫停不推進計畫 / safe placement uses normal construction and pause freezes plans
+  ---
+  duration_ms: 89.548978
+  type: 'test'
+  ...
+# Subtest: 相同規劃與輸入維持模擬確定性 / same plans and inputs produce deterministic simulation
+ok 18 - 相同規劃與輸入維持模擬確定性 / same plans and inputs produce deterministic simulation
+  ---
+  duration_ms: 93.223706
+  type: 'test'
+  ...
+# Subtest: 等待升級確認不阻擋可負擔的自動建築 / pending age confirmation does not block affordable independent buildings
+ok 19 - 等待升級確認不阻擋可負擔的自動建築 / pending age confirmation does not block affordable independent buildings
+  ---
+  duration_ms: 11.906781
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3710.8485
