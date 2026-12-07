@@ -1713,10 +1713,12 @@ export class Game {
 
   beginReturn(u) {
     u._nav = null;
-    const candidates=this.buildings.filter(b=>b.alive && b.team==='player' && b.construction>=1 && b.typeDef.dropoff && (u.unreachableDropoffs?.[b.id]||0)<=this.time);
+    const dropoffs = this.buildings.filter(b => b.alive && b.team === 'player' && b.construction >= 1 && b.typeDef.dropoff);
+    const candidates = dropoffs.filter(b => (u.unreachableDropoffs?.[b.id] || 0) <= this.time);
     candidates.sort((a,b)=>this.distanceTo(u,a)-this.distanceTo(u,b));
     u.dropTarget=candidates[0]||null;
-    u.state=u.dropTarget?'return':'idle';
+    u.state = u.dropTarget || (dropoffs.length && u.carry > 0) ? 'return' : 'idle';
+    u._dropoffRetryAt = u.dropTarget ? 0 : this.time + 1;
     u.targetPos=null;
   }
 
@@ -1776,7 +1778,10 @@ export class Game {
 
   updateReturn(u, dt) {
     const drop = u.dropTarget;
-    if (!drop?.alive || !drop.typeDef.dropoff || drop.construction<1) {this.beginReturn(u);return;}
+    if (!drop?.alive || !drop.typeDef.dropoff || drop.construction < 1) {
+      if (drop || this.time >= (u._dropoffRetryAt || 0)) this.beginReturn(u);
+      return;
+    }
     if (this.distanceTo(u,drop) > .8) {
       const status=this.stepToward(u,drop.x+drop.w/2,drop.y+drop.h/2,dt,.75,drop);
       if(status==='unreachable') {
