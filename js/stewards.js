@@ -184,6 +184,8 @@ export function trainArmy(g) {
   // successful producer, retaining the existing one-order-per-cycle limit.
   const buildings=g.buildings,previous=buildings.findIndex(b=>b.id===s.lastMilitaryProducerId);
   const first=previous<0?0:(previous+1)%buildings.length;
+  let budgetBlocked = false;
+  let populationBlocked = false;
   for(let offset=0;offset<buildings.length;offset++){
     const b=buildings[(first+offset)%buildings.length];
     if(!b.alive||b.team!=='player'||b.construction<1||b.type==='core'||b.type==='market')continue;
@@ -191,7 +193,7 @@ export function trainArmy(g) {
     if(p?.enabled===false || (b.manualProductionUntil||0)>g.time || b.queue.some(q=>q.manual))continue;
     const limit=Math.max(1,Math.min(5,p?.queue||1));if(b.queue.length>=limit)continue;
     let choices=p?.units?.length?p.units:g.trainableFor(b).filter(t=>!UNIT_TYPES[t].noAttack);
-    choices=choices.filter(t=>g.trainableFor(b).includes(t)&&g.canTrainNow(t));
+    choices=choices.filter(t=>g.trainableFor(b).includes(t)&&!g.trainingRestriction(t));
     const score=t=>{
       const entry=p?.targets?.[t],n=counts[t]||0;
       if(entry && n>=entry.count)return -Infinity;
@@ -202,12 +204,13 @@ export function trainArmy(g) {
     };
     choices.sort((a,b)=>score(b)-score(a));
     for(const type of choices){if(!Number.isFinite(score(type)))continue;
+      if(!g.canTrainNow(type)){populationBlocked=true;continue;}
       const extra=Object.fromEntries(RESOURCES.map((r,i)=>[r,Number(p?.budget?.[i])||0]));
-      if(!canSpend(g,g.unitCost(type),extra)){s.status='budget';continue;}
+      if(!canSpend(g,g.unitCost(type),extra)){budgetBlocked=true;continue;}
       const before=b.queue.length;g.trainUnit(b,type,true);if(b.queue.length>before){s.lastMilitaryProducerId=b.id;s.status='training';return;}
     }
-    s.status=g.militaryPopulation>=g.militaryPopCap?'population':'blocked';
   }
+  s.status=budgetBlocked?'budget':populationBlocked?'population':'blocked';
 }
 
 // Read-only explanation for the same production gates used by trainArmy.
