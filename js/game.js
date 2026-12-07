@@ -880,9 +880,8 @@ export class Game {
       if (u.typeDef.family !== 'R') r -= this.civ?.bonuses.archerRange ?? 0;
     }
     if (u.team === 'player' && u.typeDef.category === 'siege') r += this.effects.siegeRange;
-    const smoke = this.insideZone(u.x, u.y, 'smoke');
-    if (smoke) r -= 1;
-    return Math.max(smoke ? 2 : 0.5, r);
+    if (r > 2 && this.insideZone(u.x, u.y, 'smoke')) r = Math.max(2, r - 1);
+    return Math.max(0.5, r);
   }
 
   insideZone(x, y, kind) {
