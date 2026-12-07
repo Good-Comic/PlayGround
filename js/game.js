@@ -1307,9 +1307,13 @@ export class Game {
         this.toast(t('toast.heroGold'), 'bad', 2600);
         return;
       }
+      const revived = this.spawnUnit('commander', tc.x + tc.w / 2 + 1.2, tc.y + tc.h + 0.8);
+      if (!revived) {
+        this.heroReviveTimer = 1;
+        return;
+      }
       this.pay(cost);
-      this.hero = this.spawnUnit('commander', tc.x + tc.w / 2 + 1.2, tc.y + tc.h + 0.8);
-      this.hero.hp = Math.round(this.hero.maxHp * 0.6);
+      revived.hp = Math.round(revived.maxHp * 0.6);
       this.toast(t('toast.heroReturn'), 'good', 3000);
       this.sound?.complete();
     }
