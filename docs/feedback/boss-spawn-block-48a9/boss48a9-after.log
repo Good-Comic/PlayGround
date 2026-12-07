@@ -1,0 +1,221 @@
+BOSS_SPAWN [{"id":22,"x":27,"y":20,"type":"militia","target":20,"hp":73},{"id":23,"x":24,"y":23,"type":"militia","target":20,"hp":73},{"id":24,"x":21,"y":20,"type":"militia","target":20,"hp":73},{"id":25,"x":24,"y":17,"type":"militia","target":20,"hp":73}]
+TAP version 13
+# Subtest: A3-BOSS-ID-01 creates4 registered M infantry with valid hostile orders and ordinary stats
+ok 1 - A3-BOSS-ID-01 creates4 registered M infantry with valid hostile orders and ordinary stats
+  ---
+  duration_ms: 45.153143
+  type: 'test'
+  ...
+# Subtest: extension generates4 at150/180/210 only, caps at3 rounds and does not double spawn per tick
+ok 2 - extension generates4 at150/180/210 only, caps at3 rounds and does not double spawn per tick
+  ---
+  duration_ms: 29.48254
+  type: 'test'
+  ...
+# Subtest: starting wave10 clears wave5 extension counters; warning and each round can occur again
+ok 3 - starting wave10 clears wave5 extension counters; warning and each round can occur again
+  ---
+  duration_ms: 6.166301
+  type: 'test'
+  ...
+# Subtest: Save/Load preserves an already consumed round and seeded later reinforcement spawns
+ok 4 - Save/Load preserves an already consumed round and seeded later reinforcement spawns
+  ---
+  duration_ms: 44.179574
+  type: 'test'
+  ...
+# Subtest: no living Boss cannot create reinforcement units
+ok 5 - no living Boss cannot create reinforcement units
+  ---
+  duration_ms: 24.489758
+  type: 'test'
+  ...
+# Subtest: 部署受阻的末波首領不會被當成擊殺，讀檔後補生一次
+ok 6 - 部署受阻的末波首領不會被當成擊殺，讀檔後補生一次
+  ---
+  duration_ms: 43.388669
+  type: 'test'
+  ...
+# Subtest: 永久受阻的首領仍遵守末波既有失敗時限
+ok 7 - 永久受阻的首領仍遵守末波既有失敗時限
+  ---
+  duration_ms: 5.974753
+  type: 'test'
+  ...
+# Subtest: 同一批普通敵軍不因首領候補而重複生成
+ok 8 - 同一批普通敵軍不因首領候補而重複生成
+  ---
+  duration_ms: 5.21805
+  type: 'test'
+  ...
+# Subtest: Normal is exactly the existing director plan across all ten waves and three Seeds
+ok 9 - Normal is exactly the existing director plan across all ten waves and three Seeds
+  ---
+  duration_ms: 231.717702
+  type: 'test'
+  ...
+# Subtest: Easy and Hard round aggregate ordinary counts, preserve Boss and actual total/intel
+ok 10 - Easy and Hard round aggregate ordinary counts, preserve Boss and actual total/intel
+  ---
+  duration_ms: 80.335173
+  type: 'test'
+  ...
+# Subtest: difficulty SaveLoad preserves queued plan without scaling it twice; legacy defaults Normal
+ok 11 - difficulty SaveLoad preserves queued plan without scaling it twice; legacy defaults Normal
+  ---
+  duration_ms: 23.442139
+  type: 'test'
+  ...
+# Subtest: 正式規則固定4格、15模擬秒、1.1；文明波次表不變
+ok 12 - 正式規則固定4格、15模擬秒、1.1；文明波次表不變
+  ---
+  duration_ms: 0.182414
+  type: 'test'
+  ...
+# Subtest: 整份原生波次優先精銳，否則同類最低威脅，不改組成
+ok 13 - 整份原生波次優先精銳，否則同類最低威脅，不改組成
+  ---
+  duration_ms: 0.262954
+  type: 'test'
+  ...
+# Subtest: 不額外產兵、不消耗RNG或資源、不改原生生命／傷害
+ok 14 - 不額外產兵、不消耗RNG或資源、不改原生生命／傷害
+  ---
+  duration_ms: 6.285378
+  type: 'test'
+  ...
+# Subtest: 等待正式波次中精銳出場，不提前給小兵旗幟或轉派
+ok 15 - 等待正式波次中精銳出場，不提前給小兵旗幟或轉派
+  ---
+  duration_ms: 2.943862
+  type: 'test'
+  ...
+# Subtest: 啟動前無加成，半徑內含邊界、半徑外不加成，Boss及玩家不加成
+ok 16 - 啟動前無加成，半徑內含邊界、半徑外不加成，Boss及玩家不加成
+  ---
+  duration_ms: 3.992383
+  type: 'test'
+  ...
+# Subtest: 原生冷卻下限及其他倍率不變，不重設正在運作的攻擊冷卻
+ok 17 - 原生冷卻下限及其他倍率不變，不重設正在運作的攻擊冷卻
+  ---
+  duration_ms: 3.464942
+  type: 'test'
+  ...
+# Subtest: 旗手死亡或改變陣營立即解除，沒有額外獎勵或重生
+ok 18 - 旗手死亡或改變陣營立即解除，沒有額外獎勵或重生
+  ---
+  duration_ms: 6.022314
+  type: 'test'
+  ...
+# Subtest: 15模擬秒到期，不依現實時間延長或縮短
+ok 19 - 15模擬秒到期，不依現實時間延長或縮短
+  ---
+  duration_ms: 17.847735
+  type: 'test'
+  ...
+# Subtest: 暫停與選卡不推進集結時間，恢復後原生更新繼續
+ok 20 - 暫停與選卡不推進集結時間，恢復後原生更新繼續
+  ---
+  duration_ms: 34.615782
+  type: 'test'
+  ...
+# Subtest: Save/Load保留旗手、剩餘時間、原冷卻及RNG位元，不新增15秒
+ok 21 - Save/Load保留旗手、剩餘時間、原冷卻及RNG位元，不新增15秒
+  ---
+  duration_ms: 9.931533
+  type: 'test'
+  ...
+# Subtest: 死旗手讀檔不復活、不重新指定；無效計時資料不重啟效果
+ok 22 - 死旗手讀檔不復活、不重新指定；無效計時資料不重啟效果
+  ---
+  duration_ms: 13.222044
+  type: 'test'
+  ...
+# Subtest: 舊RALLY存檔保留原波原行為，不猜測舊旗手或重新計時
+ok 23 - 舊RALLY存檔保留原波原行為，不猜測舊旗手或重新計時
+  ---
+  duration_ms: 9.083421
+  type: 'test'
+  ...
+# Subtest: 所有其他事件與玩家單位逐一保持原生冷卻，重開清除旗手狀態
+ok 24 - 所有其他事件與玩家單位逐一保持原生冷卻，重開清除旗手狀態
+  ---
+  duration_ms: 4.386473
+  type: 'test'
+  ...
+# Subtest: 查看機制狀態與存檔不消耗模擬RNG；回傳狀態不能修改內部資料
+ok 25 - 查看機制狀態與存檔不消耗模擬RNG；回傳狀態不能修改內部資料
+  ---
+  duration_ms: 23.108739
+  type: 'test'
+  ...
+# Subtest: 本波結束後存活殘兵不攜帶舊RALLY全域加成到下一波
+ok 26 - 本波結束後存活殘兵不攜帶舊RALLY全域加成到下一波
+  ---
+  duration_ms: 3.074347
+  type: 'test'
+  ...
+# Subtest: 相同種子與固定輸入步長重播，旗手、原生戰鬥及RNG一致
+ok 27 - 相同種子與固定輸入步長重播，旗手、原生戰鬥及RNG一致
+  ---
+  duration_ms: 526.094492
+  type: 'test'
+  ...
+# Subtest: 120s cleanup completes with a living legal carryover instead of waiting forever
+ok 28 - 120s cleanup completes with a living legal carryover instead of waiting forever
+  ---
+  duration_ms: 6.701212
+  type: 'test'
+  ...
+# Subtest: 110s wave withdrawal remains active beyond temporary tactical-retreat timeout
+ok 29 - 110s wave withdrawal remains active beyond temporary tactical-retreat timeout
+  ---
+  duration_ms: 6.123005
+  type: 'test'
+  ...
+# Subtest: carryover cap uses ORIGINAL wave threat, not only surviving units
+ok 30 - carryover cap uses ORIGINAL wave threat, not only surviving units
+  ---
+  duration_ms: 5.465399
+  type: 'test'
+  ...
+# Subtest: actual arrival at exit withdraws without kill credit or loot
+ok 31 - actual arrival at exit withdraws without kill credit or loot
+  ---
+  duration_ms: 3.728648
+  type: 'test'
+  ...
+# Subtest: 5percent original-threat hold requires continuous3seconds and pending spawns prevent early settlement
+ok 32 - 5percent original-threat hold requires continuous3seconds and pending spawns prevent early settlement
+  ---
+  duration_ms: 6.544508
+  type: 'test'
+  ...
+# Subtest: new wave resets cleanup flags; SaveLoad preserves withdrawal and original threat
+ok 33 - new wave resets cleanup flags; SaveLoad preserves withdrawal and original threat
+  ---
+  duration_ms: 8.229632
+  type: 'test'
+  ...
+# Subtest: Boss still blocks120s cleanup; destroyed core wins over cleanup
+ok 34 - Boss still blocks120s cleanup; destroyed core wins over cleanup
+  ---
+  duration_ms: 8.355832
+  type: 'test'
+  ...
+# Subtest: boon reading freezes remaining-enemy combat and economy without erasing carryover
+ok 35 - boon reading freezes remaining-enemy combat and economy without erasing carryover
+  ---
+  duration_ms: 4.73843
+  type: 'test'
+  ...
+1..35
+# tests 35
+# suites 0
+# pass 35
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1386.431928
