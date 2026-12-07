@@ -289,7 +289,16 @@ window.addEventListener('keydown', e => {
 window.addEventListener('keyup', e => {
   game.keys.delete(e.key.toLowerCase());
 });
-window.addEventListener('blur', () => game.keys.clear());
+function cancelBattlefieldGesture() {
+  game.dragBox = null;
+  game.grabbing = false;
+  game.panning = null;
+}
+window.addEventListener('blur', () => {
+  game.keys.clear();
+  cancelBattlefieldGesture();
+});
+window.addEventListener('pointercancel', cancelBattlefieldGesture);
 
 function localPos(e) {
   const rect = canvas.getBoundingClientRect();
