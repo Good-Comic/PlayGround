@@ -945,3 +945,10 @@ for (const [locale, message] of Object.entries({
   en: 'Villagers under attack! Check the minimap for the impact location.',
   ja: '村人が襲撃されています。ミニマップに被弾した位置を表示します。',
 })) STRINGS[locale]['toast.workerAttacked'] = message;
+
+for (const [locale, message] of Object.entries({
+  'zh-Hant': '裂界原型等待部署。請讓出城心周圍的空間。',
+  'zh-Hans': '裂界原型等待部署。请让出城心周围的空间。',
+  en: 'Rift Prototype is waiting to deploy. Clear space around the Town Center.',
+  ja: '裂界の試作機が配置を待っています。町の中心の周囲を空けてください。',
+})) STRINGS[locale]['toast.prototypeBlocked'] = message;

@@ -169,6 +169,7 @@ export class Game {
     this.hero = null;
     this.heroControl = false;
     this.heroReviveTimer = 0;
+    this.prototypeRetryAt = null;
     this.heroSkillPreview = null;
     this.autoEconomy = true;
     this.autoMilitary = true;
@@ -292,6 +293,7 @@ export class Game {
       workshop:this.workshop?{...this.workshop}:null,workshopInitialized:!!this.workshopInitialized,
       heroControl: this.heroControl,
       heroReviveTimer: this.heroReviveTimer,
+      prototypeRetryAt: this.prototypeRetryAt,
       retreatUsed: this.retreatUsed,
       ...(this.rescueWritUsed ? { rescueWritUsed: true } : {}),
       killFoodEarned: this.killFoodEarned,
@@ -442,6 +444,8 @@ export class Game {
     this.workshopInitialized=!!snapshot.workshopInitialized;
     this.heroControl = !!snapshot.heroControl;
     this.heroReviveTimer = snapshot.heroReviveTimer || 0;
+    this.prototypeRetryAt = Number.isFinite(snapshot.prototypeRetryAt) && snapshot.prototypeRetryAt >= 0
+      ? snapshot.prototypeRetryAt : null;
     this.heroSkillPreview = null;
     this.retreatUsed = !!snapshot.retreatUsed;
     this.rescueWritUsed = snapshot.rescueWritUsed === true ||
@@ -849,10 +853,15 @@ export class Game {
     const x = tc ? tc.x + tc.w + 1.5 : this.world.base.x + 3;
     const y = tc ? tc.y + 1 : this.world.base.y + 3;
     const u = this.spawnUnit('prototype', x, y);
-    if (u) {
-      this.sound?.prototype?.();
-      this.toast(t('toast.prototype'), 'good', 3600);
+    if (!u) {
+      const firstAttempt = this.prototypeRetryAt === null;
+      this.prototypeRetryAt = this.time + 1;
+      if (firstAttempt) this.toast(t('toast.prototypeBlocked'), 'bad', 3000);
+      return null;
     }
+    this.prototypeRetryAt = null;
+    this.sound?.prototype?.();
+    this.toast(t('toast.prototype'), 'good', 3600);
     return u;
   }
 
@@ -1062,6 +1071,7 @@ export class Game {
     updateWorkshop(this);
     this.updateAutoAids(dt);
     this.updateHeroLife(dt);
+    if (this.prototypeRetryAt !== null && this.time >= this.prototypeRetryAt) this.spawnPrototype();
     this.updateBuildings(dt);
     this.updateUnits(dt);
     if (this.placement && this.time >= (this._placementCheckAt || 0)) { this.updatePlacementValidity(); this._placementCheckAt = this.time + .1; }

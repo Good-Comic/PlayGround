@@ -26,3 +26,24 @@ test('Rift Prototype spawns alive on a walkable free tile and plays its awakenin
   assert.equal(game.isWalkable(unit.x, unit.y, unit), true);
   assert.equal(cues, 1);
 });
+
+test('原型恩賜遭堵塞仍留在存檔，通道清空後補發一次', async () => {
+  const { BOONS } = await import('../js/data.js');
+  const game = new Game();
+  game.newRun(42, { civ: 'FRK', biome: 'steppe' });
+  const card = BOONS.find(boon => boon.id === 'rift_prototype');
+  game.phase = 'boon';
+  game.boonChoices = [card];
+  game.isWalkable = () => false;
+  game.chooseBoon(card);
+  assert.equal(game.units.filter(unit => unit.type === 'prototype').length, 0);
+
+  const restored = new Game();
+  restored.restore(JSON.parse(JSON.stringify(game.snapshot())));
+  restored.inMenu = false;
+  for (let i = 0; i < 50; i++) restored.update(0.05);
+  const deployed = restored.units.filter(unit => unit.type === 'prototype' && unit.alive);
+  assert.equal(deployed.length, 1);
+  assert.equal(restored.prototypeRetryAt, null);
+  assert.equal(restored.boons.at(-1).id, card.id);
+});
