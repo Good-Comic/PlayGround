@@ -1,0 +1,148 @@
+TAP version 13
+# Subtest: pending reward preserves offered order, paid reroll count, RNG and next reroll
+ok 1 - pending reward preserves offered order, paid reroll count, RNG and next reroll
+  ---
+  duration_ms: 58.796517
+  type: 'test'
+  ...
+# Subtest: claim after restored pending choice advances exactly once without replaying wave rewards
+ok 2 - claim after restored pending choice advances exactly once without replaying wave rewards
+  ---
+  duration_ms: 16.866332
+  type: 'test'
+  ...
+# Subtest: unrecoverable legacy pending choices fail before mutating a live game; normal legacy saves still load
+ok 3 - unrecoverable legacy pending choices fail before mutating a live game; normal legacy saves still load
+  ---
+  duration_ms: 53.421572
+  type: 'test'
+  ...
+# Subtest: Normal is exactly the existing director plan across all ten waves and three Seeds
+ok 4 - Normal is exactly the existing director plan across all ten waves and three Seeds
+  ---
+  duration_ms: 171.320263
+  type: 'test'
+  ...
+# Subtest: Easy and Hard round aggregate ordinary counts, preserve Boss and actual total/intel
+ok 5 - Easy and Hard round aggregate ordinary counts, preserve Boss and actual total/intel
+  ---
+  duration_ms: 64.606541
+  type: 'test'
+  ...
+# Subtest: difficulty SaveLoad preserves queued plan without scaling it twice; legacy defaults Normal
+ok 6 - difficulty SaveLoad preserves queued plan without scaling it twice; legacy defaults Normal
+  ---
+  duration_ms: 26.961692
+  type: 'test'
+  ...
+# Subtest: 32張真實卡與16文明完整映射，關聯不建立卡池限制 / all32 cards and16 civilizations mapped without pool restrictions
+ok 7 - 32張真實卡與16文明完整映射，關聯不建立卡池限制 / all32 cards and16 civilizations mapped without pool restrictions
+  ---
+  duration_ms: 0.52219
+  type: 'test'
+  ...
+# Subtest: 圖鑑狀態讀取實際候選及持有，不消耗RNG或改變效果 / codex derives offers and owned state without RNG or effect changes
+ok 8 - 圖鑑狀態讀取實際候選及持有，不消耗RNG或改變效果 / codex derives offers and owned state without RNG or effect changes
+  ---
+  duration_ms: 7.400302
+  type: 'test'
+  ...
+# Subtest: 閱讀圖鑑不影響下一次重抽或費用 / browsing does not change next reroll or its fee
+ok 9 - 閱讀圖鑑不影響下一次重抽或費用 / browsing does not change next reroll or its fee
+  ---
+  duration_ms: 11.342384
+  type: 'test'
+  ...
+# Subtest: 正式時代沿用費用、前置及研究狀態，示意科技不可研究 / native age costs prerequisites and research states; prototype nodes have no research API
+ok 10 - 正式時代沿用費用、前置及研究狀態，示意科技不可研究 / native age costs prerequisites and research states; prototype nodes have no research API
+  ---
+  duration_ms: 4.865052
+  type: 'test'
+  ...
+# Subtest: UI明確領取只呼叫正式流程一次；過期候選不得領取 / explicit UI claim invokes native flow once and rejects stale offers
+ok 11 - UI明確領取只呼叫正式流程一次；過期候選不得領取 / explicit UI claim invokes native flow once and rejects stale offers
+  ---
+  duration_ms: 10.236311
+  type: 'test'
+  ...
+# Subtest: dead attack target is replaced on the next player update
+ok 12 - dead attack target is replaced on the next player update
+  ---
+  duration_ms: 2.95019
+  type: 'test'
+  ...
+# Subtest: dead target with no replacement returns to idle
+ok 13 - dead target with no replacement returns to idle
+  ---
+  duration_ms: 2.839003
+  type: 'test'
+  ...
+# Subtest: manual move and attack take precedence over automatic acquisition
+ok 14 - manual move and attack take precedence over automatic acquisition
+  ---
+  duration_ms: 3.231039
+  type: 'test'
+  ...
+# Subtest: passive never acquires or retaliates automatically
+ok 15 - passive never acquires or retaliates automatically
+  ---
+  duration_ms: 1.897166
+  type: 'test'
+  ...
+# Subtest: hold position can attack in range without pursuing
+ok 16 - hold position can attack in range without pursuing
+  ---
+  duration_ms: 1.595194
+  type: 'test'
+  ...
+# Subtest: defensive units return to guard origin after leash is exceeded
+ok 17 - defensive units return to guard origin after leash is exceeded
+  ---
+  duration_ms: 1.49914
+  type: 'test'
+  ...
+# Subtest: idle defensive unit retaliates; moving unit keeps manual order
+ok 18 - idle defensive unit retaliates; moving unit keeps manual order
+  ---
+  duration_ms: 1.450599
+  type: 'test'
+  ...
+# Subtest: enemy opportunistic attack cannot target itself or friendly units
+ok 19 - enemy opportunistic attack cannot target itself or friendly units
+  ---
+  duration_ms: 1.493032
+  type: 'test'
+  ...
+# Subtest: stances persist in snapshots and old saves default to defensive
+ok 20 - stances persist in snapshots and old saves default to defensive
+  ---
+  duration_ms: 4.725063
+  type: 'test'
+  ...
+# Subtest: single stance command cycles through all four stances, including for heroes
+ok 21 - single stance command cycles through all four stances, including for heroes
+  ---
+  duration_ms: 1.627423
+  type: 'test'
+  ...
+# Subtest: 戰象契約 FRK 只給已能生產戰象的文明折扣
+ok 22 - 戰象契約 FRK 只給已能生產戰象的文明折扣
+  ---
+  duration_ms: 6.196382
+  type: 'test'
+  ...
+# Subtest: 戰象契約 PER 只給已能生產戰象的文明折扣
+ok 23 - 戰象契約 PER 只給已能生產戰象的文明折扣
+  ---
+  duration_ms: 6.373818
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 583.183238
