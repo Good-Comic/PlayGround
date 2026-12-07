@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: 放大城心仍有旗幟與煙柱可見時，不因錨點超過250像素而消失
+ok 1 - 放大城心仍有旗幟與煙柱可見時，不因錨點超過250像素而消失
+  ---
+  duration_ms: 2.074893
+  type: 'test'
+  ...
+# Subtest: 縮小與1倍縮放保留既有250像素界線
+ok 2 - 縮小與1倍縮放保留既有250像素界線
+  ---
+  duration_ms: 0.536492
+  type: 'test'
+  ...
+# Subtest: 施工與完成建築均使用同一保守界線，畫面內部路徑不變
+ok 3 - 施工與完成建築均使用同一保守界線，畫面內部路徑不變
+  ---
+  duration_ms: 0.243995
+  type: 'test'
+  ...
+# Subtest: 施工進度與完工不會把攻擊造成的實際損傷清除
+ok 4 - 施工進度與完工不會把攻擊造成的實際損傷清除
+  ---
+  duration_ms: 80.153523
+  type: 'test'
+  ...
+# Subtest: 閒置中的地基不會自行回復，即使讀檔也保留已承受的傷害
+ok 5 - 閒置中的地基不會自行回復，即使讀檔也保留已承受的傷害
+  ---
+  duration_ms: 23.070177
+  type: 'test'
+  ...
+# Subtest: full same-resource worker deposits before visiting newly assigned mine and resumes it
+ok 6 - full same-resource worker deposits before visiting newly assigned mine and resumes it
+  ---
+  duration_ms: 28.29592
+  type: 'test'
+  ...
+# Subtest: partial same-kind cargo keeps gathering, different-kind partial cargo still unloads first
+ok 7 - partial same-kind cargo keeps gathering, different-kind partial cargo still unloads first
+  ---
+  duration_ms: 58.277342
+  type: 'test'
+  ...
+# Subtest: capacity bonus is respected and a full wood load applies native yield only once
+ok 8 - capacity bonus is respected and a full wood load applies native yield only once
+  ---
+  duration_ms: 6.487972
+  type: 'test'
+  ...
+# Subtest: Save Load retains return cargo and intended mine without inventing resources
+ok 9 - Save Load retains return cargo and intended mine without inventing resources
+  ---
+  duration_ms: 24.757819
+  type: 'test'
+  ...
+# Subtest: without a dropoff full cargo stays on the worker; no free income
+ok 10 - without a dropoff full cargo stays on the worker; no free income
+  ---
+  duration_ms: 18.029118
+  type: 'test'
+  ...
+# Subtest: construction cannot cover a friendly worker or soldier including body clearance; no charge or RNG
+ok 11 - construction cannot cover a friendly worker or soldier including body clearance; no charge or RNG
+  ---
+  duration_ms: 24.292444
+  type: 'test'
+  ...
+# Subtest: moving friendly obstruction out restores legal placement; dead units do not block
+ok 12 - moving friendly obstruction out restores legal placement; dead units do not block
+  ---
+  duration_ms: 6.366931
+  type: 'test'
+  ...
+# Subtest: unseen enemy positions are not leaked by the new friendly-unit placement check
+ok 13 - unseen enemy positions are not leaked by the new friendly-unit placement check
+  ---
+  duration_ms: 5.224603
+  type: 'test'
+  ...
+# Subtest: stationary placement preview follows friendly movement without another mouse move
+ok 14 - stationary placement preview follows friendly movement without another mouse move
+  ---
+  duration_ms: 13.655358
+  type: 'test'
+  ...
+# Subtest: Spanish combat worker clears its old enemy before returning full cargo
+ok 15 - Spanish combat worker clears its old enemy before returning full cargo
+  ---
+  duration_ms: 6.129225
+  type: 'test'
+  ...
+# Subtest: 敵軍占住施工點時不放置 wall，迷霧預覽保留原資訊
+ok 16 - 敵軍占住施工點時不放置 wall，迷霧預覽保留原資訊
+  ---
+  duration_ms: 5.468968
+  type: 'test'
+  ...
+# Subtest: 敵軍占住施工點時不放置 gate，迷霧預覽保留原資訊
+ok 17 - 敵軍占住施工點時不放置 gate，迷霧預覽保留原資訊
+  ---
+  duration_ms: 5.105714
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 484.222782
