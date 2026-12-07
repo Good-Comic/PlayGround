@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: 完全堵塞的部署重試保留單位編號和模擬 RNG
+ok 1 - 完全堵塞的部署重試保留單位編號和模擬 RNG
+  ---
+  duration_ms: 72.262801
+  type: 'test'
+  ...
+# Subtest: pending reward preserves offered order, paid reroll count, RNG and next reroll
+ok 2 - pending reward preserves offered order, paid reroll count, RNG and next reroll
+  ---
+  duration_ms: 17.205792
+  type: 'test'
+  ...
+# Subtest: claim after restored pending choice advances exactly once without replaying wave rewards
+ok 3 - claim after restored pending choice advances exactly once without replaying wave rewards
+  ---
+  duration_ms: 18.115902
+  type: 'test'
+  ...
+# Subtest: unrecoverable legacy pending choices fail before mutating a live game; normal legacy saves still load
+ok 4 - unrecoverable legacy pending choices fail before mutating a live game; normal legacy saves still load
+  ---
+  duration_ms: 47.76671
+  type: 'test'
+  ...
+# Subtest: 已領恩賜按原始取得順序讀檔，保留卡牌歷程
+ok 5 - 已領恩賜按原始取得順序讀檔，保留卡牌歷程
+  ---
+  duration_ms: 34.305195
+  type: 'test'
+  ...
+# Subtest: 主將沒有合法落點時保留黃金，解除堵塞後只扣款一次
+ok 6 - 主將沒有合法落點時保留黃金，解除堵塞後只扣款一次
+  ---
+  duration_ms: 15.959629
+  type: 'test'
+  ...
+# Subtest: NG+ is gated behind completed victory and validates owned unique maximum-three cards before mutation
+ok 7 - NG+ is gated behind completed victory and validates owned unique maximum-three cards before mutation
+  ---
+  duration_ms: 28.100213
+  type: 'test'
+  ...
+# Subtest: NG+ resets economy entities technology and stats, applies only selected cards once and announces flank
+ok 8 - NG+ resets economy entities technology and stats, applies only selected cards once and announces flank
+  ---
+  duration_ms: 11.219694
+  type: 'test'
+  ...
+# Subtest: NG+ frontier and RNG are repeatable; SaveLoad does not reapply inherited effects or alter plan
+ok 9 - NG+ frontier and RNG are repeatable; SaveLoad does not reapply inherited effects or alter plan
+  ---
+  duration_ms: 24.673496
+  type: 'test'
+  ...
+# Subtest: inherited immediate Prototype card uses its real effect; no prior entities are carried
+ok 10 - inherited immediate Prototype card uses its real effect; no prior entities are carried
+  ---
+  duration_ms: 7.682555
+  type: 'test'
+  ...
+# Subtest: legacy SaveLoad defaults cycle one and no inherited cards, leaving Boss stats unchanged
+ok 11 - legacy SaveLoad defaults cycle one and no inherited cards, leaving Boss stats unchanged
+  ---
+  duration_ms: 20.846405
+  type: 'test'
+  ...
+# Subtest: every shipped card can be inherited once on a fresh frontier and restored without effect duplication
+ok 12 - every shipped card can be inherited once on a fresh frontier and restored without effect duplication
+  ---
+  duration_ms: 325.566298
+  type: 'test'
+  ...
+# Subtest: Rift Prototype spawns alive on a walkable free tile and plays its awakening cue once
+ok 13 - Rift Prototype spawns alive on a walkable free tile and plays its awakening cue once
+  ---
+  duration_ms: 2.911827
+  type: 'test'
+  ...
+# Subtest: 原型恩賜遭堵塞仍留在存檔，通道清空後補發一次
+ok 14 - 原型恩賜遭堵塞仍留在存檔，通道清空後補發一次
+  ---
+  duration_ms: 57.467243
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 813.225897
