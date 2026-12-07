@@ -866,7 +866,10 @@ export class Game {
 
   unitRange(u) {
     let r = u.typeDef.range;
-    if (u.team === 'player' && u.typeDef.category === 'ranged') r += this.effects.archerRange;
+    if (u.team === 'player' && u.typeDef.category === 'ranged') {
+      r += this.effects.archerRange;
+      if (u.typeDef.family !== 'R') r -= this.civ?.bonuses.archerRange ?? 0;
+    }
     if (u.team === 'player' && u.typeDef.category === 'siege') r += this.effects.siegeRange;
     const smoke = this.insideZone(u.x, u.y, 'smoke');
     if (smoke) r -= 1;

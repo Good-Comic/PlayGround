@@ -2,7 +2,10 @@
 export function baseSightRadius(game, entity) {
   let radius = entity.typeDef?.sight ?? 6;
   if (!entity.w && entity.team === 'player') {
-    if (entity.typeDef?.category === 'ranged') radius += game.effects.archerSight || 0;
+    if (entity.typeDef?.category === 'ranged') {
+      radius += game.effects.archerSight || 0;
+      if (entity.typeDef.family !== 'R') radius -= game.civ?.bonuses?.archerSight ?? 0;
+    }
     if (entity.type === 'light_cavalry') radius += game.effects.cavalrySight || 0;
   }
   return Math.max(0, radius);
