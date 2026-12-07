@@ -3108,7 +3108,7 @@ export class Game {
     this.hooks.placement?.(null);
   }
 
-  updatePlacementValidity() {
+  updatePlacementValidity(confirm = false) {
     if (!this.placement) return;
     const def = BUILDING_TYPES[this.placement.type];
     const { x, y } = this.placement;
@@ -3134,13 +3134,23 @@ export class Game {
       }
     }
     this.placement.blockedByUnits = false;
+    let hiddenEnemyBlocks = false;
     if (valid) {
-      this.placement.blockedByUnits = this.units.some(u => {
-        if (!u.alive || u.team !== 'player') return false;
-        const r = u.typeDef?.radius ?? .24;
-        return u.x > x-r-.02 && u.x < x+def.w+r+.02 && u.y > y-r-.02 && u.y < y+def.h+r+.02;
-      });
-      if (this.placement.blockedByUnits) valid = false;
+      const fortification = this.placement.type === 'wall' || this.placement.type === 'gate';
+      for (const unit of this.units) {
+        if (!unit.alive || (unit.team !== 'player' && !(fortification && unit.team === 'enemy'))) continue;
+        const r = unit.typeDef?.radius ?? .24;
+        const overlaps = unit.x > x-r-.02 && unit.x < x+def.w+r+.02 &&
+          unit.y > y-r-.02 && unit.y < y+def.h+r+.02;
+        if (!overlaps) continue;
+        if (unit.team === 'player') {
+          this.placement.blockedByUnits = true;
+          valid = false;
+          break;
+        }
+        if (this.isVisible(unit)) valid = false;
+        else hiddenEnemyBlocks = true;
+      }
     }
     if (valid && def.requiresWater && !(this.placement.type === 'fishing_hut' && this.effects.fishingHutAnywhere)) {
       let coast = false;
@@ -3154,6 +3164,8 @@ export class Game {
     }
     if (valid && !this.canAfford(this.buildingCost(this.placement.type))) valid = false;
     this.placement.valid = valid;
+    // Hidden occupants can prevent construction but never change the preview.
+    return valid && !(confirm && hiddenEnemyBlocks);
   }
 
   placeCurrent() {
@@ -3162,8 +3174,7 @@ export class Game {
     if (!builders.length) {
       this.sound?.error(); this.toast(t('toast.selectVillager'), 'bad', 2200); return false;
     }
-    this.updatePlacementValidity();
-    if (!this.placement.valid) {
+    if (!this.updatePlacementValidity(true)) {
       this.sound?.error();
       this.toast(t(this.placement.blockedByUnits ? 'toast.unitOccupiesSite' : 'toast.cannotPlace'), 'bad', 2200);
       return false;
