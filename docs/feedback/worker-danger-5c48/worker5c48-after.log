@@ -1,0 +1,190 @@
+TAP version 13
+# Subtest: 唯一交貨點暫時不可達，工人等待後仍自動送達原貨物
+ok 1 - 唯一交貨點暫時不可達，工人等待後仍自動送達原貨物
+  ---
+  duration_ms: 78.165071
+  type: 'test'
+  ...
+# Subtest: dead attack target is replaced on the next player update
+ok 2 - dead attack target is replaced on the next player update
+  ---
+  duration_ms: 5.061088
+  type: 'test'
+  ...
+# Subtest: dead target with no replacement returns to idle
+ok 3 - dead target with no replacement returns to idle
+  ---
+  duration_ms: 3.10324
+  type: 'test'
+  ...
+# Subtest: manual move and attack take precedence over automatic acquisition
+ok 4 - manual move and attack take precedence over automatic acquisition
+  ---
+  duration_ms: 4.066891
+  type: 'test'
+  ...
+# Subtest: passive never acquires or retaliates automatically
+ok 5 - passive never acquires or retaliates automatically
+  ---
+  duration_ms: 3.393024
+  type: 'test'
+  ...
+# Subtest: hold position can attack in range without pursuing
+ok 6 - hold position can attack in range without pursuing
+  ---
+  duration_ms: 10.316837
+  type: 'test'
+  ...
+# Subtest: defensive units return to guard origin after leash is exceeded
+ok 7 - defensive units return to guard origin after leash is exceeded
+  ---
+  duration_ms: 11.793385
+  type: 'test'
+  ...
+# Subtest: idle defensive unit retaliates; moving unit keeps manual order
+ok 8 - idle defensive unit retaliates; moving unit keeps manual order
+  ---
+  duration_ms: 11.468599
+  type: 'test'
+  ...
+# Subtest: enemy opportunistic attack cannot target itself or friendly units
+ok 9 - enemy opportunistic attack cannot target itself or friendly units
+  ---
+  duration_ms: 11.165817
+  type: 'test'
+  ...
+# Subtest: stances persist in snapshots and old saves default to defensive
+ok 10 - stances persist in snapshots and old saves default to defensive
+  ---
+  duration_ms: 13.601418
+  type: 'test'
+  ...
+# Subtest: single stance command cycles through all four stances, including for heroes
+ok 11 - single stance command cycles through all four stances, including for heroes
+  ---
+  duration_ms: 2.899485
+  type: 'test'
+  ...
+# Subtest: 真實近戰鏈的護甲後HP差、RNG及整份snapshot與未裝版相同
+ok 12 - 真實近戰鏈的護甲後HP差、RNG及整份snapshot與未裝版相同
+  ---
+  duration_ms: 16.835264
+  type: 'test'
+  ...
+# Subtest: 完全護盾不誤報、部分護盾只算實際HP而非輸入amount
+ok 13 - 完全護盾不誤報、部分護盾只算實際HP而非輸入amount
+  ---
+  duration_ms: 23.407762
+  type: 'test'
+  ...
+# Subtest: 投射物抵達才記錄，絕不把射手現在位置當發射來向
+ok 14 - 投射物抵達才記錄，絕不把射手現在位置當發射來向
+  ---
+  duration_ms: 19.081422
+  type: 'test'
+  ...
+# Subtest: 原生zone傷害只記真實城心失血，不推測火焰方向
+ok 15 - 原生zone傷害只記真實城心失血，不推測火焰方向
+  ---
+  duration_ms: 5.464201
+  type: 'test'
+  ...
+# Subtest: 過量致命傷只記剩餘HP，死亡／敗北原流程完全不變
+ok 16 - 過量致命傷只記剩餘HP，死亡／敗北原流程完全不變
+  ---
+  duration_ms: 11.06117
+  type: 'test'
+  ...
+# Subtest: source在受傷當時已死／未見／不在世界時只顯自己的HP損失
+ok 17 - source在受傷當時已死／未見／不在世界時只顯自己的HP損失
+  ---
+  duration_ms: 19.426914
+  type: 'test'
+  ...
+# Subtest: 受傷後死亡或失視野立即去掉身分／方向，再看見也不重建追蹤
+ok 18 - 受傷後死亡或失視野立即去掉身分／方向，再看見也不重建追蹤
+  ---
+  duration_ms: 12.085702
+  type: 'test'
+  ...
+# Subtest: 只是瞄準／攻擊意圖、修復或其他單位受傷不假造城心傷害
+ok 19 - 只是瞄準／攻擊意圖、修復或其他單位受傷不假造城心傷害
+  ---
+  duration_ms: 4.154142
+  type: 'test'
+  ...
+# Subtest: 反覆查看與暫停不改任何模擬狀態或額外消耗兩種RNG
+ok 20 - 反覆查看與暫停不改任何模擬狀態或額外消耗兩種RNG
+  ---
+  duration_ms: 16.774954
+  type: 'test'
+  ...
+# Subtest: Save/Load、新局、換world及獎勵結算清除舊UI，不改存檔schema
+ok 21 - Save/Load、新局、換world及獎勵結算清除舊UI，不改存檔schema
+  ---
+  duration_ms: 22.585281
+  type: 'test'
+  ...
+# Subtest: 觀察失敗不攔截致命原生傷害，原生命令異常仍原樣拋出
+ok 22 - 觀察失敗不攔截致命原生傷害，原生命令異常仍原樣拋出
+  ---
+  duration_ms: 6.594731
+  type: 'test'
+  ...
+# Subtest: 四語具名／未知來源及微量損失格式正確，不把箭頭當投射方向
+ok 23 - 四語具名／未知來源及微量損失格式正確，不把箭頭當投射方向
+  ---
+  duration_ms: 3.469929
+  type: 'test'
+  ...
+# Subtest: 大傷後的小傷不蓋掉本波已記錄最大一擊，兩筆保留各自時間
+ok 24 - 大傷後的小傷不蓋掉本波已記錄最大一擊，兩筆保留各自時間
+  ---
+  duration_ms: 3.249969
+  type: 'test'
+  ...
+# Subtest: 未知來源大傷也計最大值，不因之後可見小傷而補猜歷史身分
+ok 25 - 未知來源大傷也計最大值，不因之後可見小傷而補猜歷史身分
+  ---
+  duration_ms: 5.187317
+  type: 'test'
+  ...
+# Subtest: last與max各自失視野去身分；不能用另一筆來源替代或重辨識
+ok 26 - last與max各自失視野去身分；不能用另一筆來源替代或重辨識
+  ---
+  duration_ms: 3.562046
+  type: 'test'
+  ...
+# Subtest: 最大值以waveIndex分界；讀檔不猜未觀察到的本波歷史
+ok 27 - 最大值以waveIndex分界；讀檔不猜未觀察到的本波歷史
+  ---
+  duration_ms: 5.214007
+  type: 'test'
+  ...
+# Subtest: 最大單次不是DPS或同來源加總，同值保留先記錄且UI不重複
+ok 28 - 最大單次不是DPS或同來源加總，同值保留先記錄且UI不重複
+  ---
+  duration_ms: 3.059996
+  type: 'test'
+  ...
+# Subtest: 同額但不同可見敵軍的城心傷害保留兩個可選來源
+ok 29 - 同額但不同可見敵軍的城心傷害保留兩個可選來源
+  ---
+  duration_ms: 3.401597
+  type: 'test'
+  ...
+# Subtest: 村民實際挨打才發警示，節流且記下我方受擊位置
+ok 30 - 村民實際挨打才發警示，節流且記下我方受擊位置
+  ---
+  duration_ms: 7.190031
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3777.662226
