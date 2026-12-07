@@ -392,7 +392,10 @@ export const BOONS = [
     g => { g.effects.militarySpeedMul *= 1.06; g.effects.trainSpeedMul *= 1.08; }),
   CARD('elephant_compact', 'Elephant Compact', 'RARE', 'elephant',
     'Unlock war elephants. If already unlocked, they cost 15% less.',
-    g => { g.effects.elephantUnlocked = true; g.effects.elephantCostMul *= 0.85; }),
+    g => {
+      if (g.effects.elephantUnlocked) g.effects.elephantCostMul *= 0.85;
+      else g.effects.elephantUnlocked = true;
+    }),
   CARD('patrol_depot', 'Patrol Depot', 'COMMON', 'tower',
     'Towers gain one tile of range and 20% damage.',
     g => { g.effects.towerRange += 1; g.effects.towerDamageMul *= 1.2; }),
