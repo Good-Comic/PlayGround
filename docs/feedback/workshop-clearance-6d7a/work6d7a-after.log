@@ -1,0 +1,154 @@
+TAP version 13
+# Subtest: dead attack target is replaced on the next player update
+ok 1 - dead attack target is replaced on the next player update
+  ---
+  duration_ms: 27.169625
+  type: 'test'
+  ...
+# Subtest: dead target with no replacement returns to idle
+ok 2 - dead target with no replacement returns to idle
+  ---
+  duration_ms: 15.330235
+  type: 'test'
+  ...
+# Subtest: manual move and attack take precedence over automatic acquisition
+ok 3 - manual move and attack take precedence over automatic acquisition
+  ---
+  duration_ms: 23.273283
+  type: 'test'
+  ...
+# Subtest: passive never acquires or retaliates automatically
+ok 4 - passive never acquires or retaliates automatically
+  ---
+  duration_ms: 13.257127
+  type: 'test'
+  ...
+# Subtest: hold position can attack in range without pursuing
+ok 5 - hold position can attack in range without pursuing
+  ---
+  duration_ms: 3.53435
+  type: 'test'
+  ...
+# Subtest: defensive units return to guard origin after leash is exceeded
+ok 6 - defensive units return to guard origin after leash is exceeded
+  ---
+  duration_ms: 4.264412
+  type: 'test'
+  ...
+# Subtest: idle defensive unit retaliates; moving unit keeps manual order
+ok 7 - idle defensive unit retaliates; moving unit keeps manual order
+  ---
+  duration_ms: 3.550585
+  type: 'test'
+  ...
+# Subtest: enemy opportunistic attack cannot target itself or friendly units
+ok 8 - enemy opportunistic attack cannot target itself or friendly units
+  ---
+  duration_ms: 3.112751
+  type: 'test'
+  ...
+# Subtest: stances persist in snapshots and old saves default to defensive
+ok 9 - stances persist in snapshots and old saves default to defensive
+  ---
+  duration_ms: 40.62596
+  type: 'test'
+  ...
+# Subtest: single stance command cycles through all four stances, including for heroes
+ok 10 - single stance command cycles through all four stances, including for heroes
+  ---
+  duration_ms: 9.3164
+  type: 'test'
+  ...
+# Subtest: 救援點可達、穩定且不消耗RNG
+ok 11 - 救援點可達、穩定且不消耗RNG
+  ---
+  duration_ms: 47.523903
+  type: 'test'
+  ...
+# Subtest: 抵達才獲得兩名工人且不能重複領取
+ok 12 - 抵達才獲得兩名工人且不能重複領取
+  ---
+  duration_ms: 32.685394
+  type: 'test'
+  ...
+# Subtest: 人口滿時保留救援，空出名額後接續
+ok 13 - 人口滿時保留救援，空出名額後接續
+  ---
+  duration_ms: 18.298789
+  type: 'test'
+  ...
+# Subtest: 暫停與存讀檔維持進度，新局重設
+ok 14 - 暫停與存讀檔維持進度，新局重設
+  ---
+  duration_ms: 28.599861
+  type: 'test'
+  ...
+# Subtest: 出征使用原生移動，暫停與完成狀態拒絕下令
+ok 15 - 出征使用原生移動，暫停與完成狀態拒絕下令
+  ---
+  duration_ms: 12.197243
+  type: 'test'
+  ...
+# Subtest: 只剩一個人口時分批救援，讀檔後不重複第一名
+ok 16 - 只剩一個人口時分批救援，讀檔後不重複第一名
+  ---
+  duration_ms: 19.188039
+  type: 'test'
+  ...
+# Subtest: 分批救援後地圖標記顯示實際剩餘人數，完成後移除標記
+ok 17 - 分批救援後地圖標記顯示實際剩餘人數，完成後移除標記
+  ---
+  duration_ms: 13.377877
+  type: 'test'
+  ...
+# Subtest: 獨立可達工坊不消耗RNG、不覆蓋救援
+ok 18 - 獨立可達工坊不消耗RNG、不覆蓋救援
+  ---
+  duration_ms: 9.432002
+  type: 'test'
+  ...
+# Subtest: 抵達才可花80木借用一次30秒單位
+ok 19 - 抵達才可花80木借用一次30秒單位
+  ---
+  duration_ms: 17.488949
+  type: 'test'
+  ...
+# Subtest: 資源、人口、暫停、選卡、放置狀態不扣款
+ok 20 - 資源、人口、暫停、選卡、放置狀態不扣款
+  ---
+  duration_ms: 44.699463
+  type: 'test'
+  ...
+# Subtest: 存讀檔保留一次性、剩餘時間，原生到期離隊
+ok 21 - 存讀檔保留一次性、剩餘時間，原生到期離隊
+  ---
+  duration_ms: 70.220002
+  type: 'test'
+  ...
+# Subtest: 試用投石車使用原生彈道造成傷害
+ok 22 - 試用投石車使用原生彈道造成傷害
+  ---
+  duration_ms: 25.221562
+  type: 'test'
+  ...
+# Subtest: 借用後由英雄直控轉為操控攻城單位，取消舊落點
+ok 23 - 借用後由英雄直控轉為操控攻城單位，取消舊落點
+  ---
+  duration_ms: 8.45969
+  type: 'test'
+  ...
+# Subtest: 工坊落點被堵時說明原因，讓出部署空間才扣款
+ok 24 - 工坊落點被堵時說明原因，讓出部署空間才扣款
+  ---
+  duration_ms: 30.948328
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3924.709906
