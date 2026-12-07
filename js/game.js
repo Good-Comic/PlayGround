@@ -327,7 +327,7 @@ export class Game {
       saracenDebt: this.saracenDebt,
       saracenDebtDue: this.saracenDebtDue,
       ottomanAmmoPaid: this.ottomanAmmoPaid,
-      waveSpawns: this.waveSpawns.map(group => ({ ...group, units: { ...group.units } })),
+      waveSpawns: this.waveSpawns.map(group => ({ ...group, units: { ...group.units }, ...(group.pendingBosses ? { pendingBosses: { ...group.pendingBosses } } : {}) })),
       camera: { ...this.camera },
       rngState: this.rng.state,
       visualRngState: this.visualRng.state >>> 0,
@@ -482,7 +482,7 @@ export class Game {
     this.saracenDebt = snapshot.saracenDebt || 0;
     this.saracenDebtDue = snapshot.saracenDebtDue || 0;
     this.ottomanAmmoPaid = !!snapshot.ottomanAmmoPaid;
-    this.waveSpawns = (snapshot.waveSpawns || []).map(group => ({ ...group, units: { ...group.units } }));
+    this.waveSpawns = (snapshot.waveSpawns || []).map(group => ({ ...group, units: { ...group.units }, ...(group.pendingBosses ? { pendingBosses: { ...group.pendingBosses } } : {}) }));
     this.camera = { ...snapshot.camera };
     this.director = new NemesisDirector(snapshot.director?.seed ?? this.seed);
     if (snapshot.director) {
@@ -2674,9 +2674,16 @@ export class Game {
       }
     }
     for (const group of this.waveSpawns) {
-      if (!group.spawned && this.waveClock >= group.at) {
-        group.spawned = true;
-        this.spawnWaveGroup(group);
+      if (!group.spawned && this.waveClock >= (group.bossRetryAt ?? group.at)) {
+        const pendingBosses = this.spawnWaveGroup(group);
+        if (pendingBosses) {
+          group.pendingBosses = pendingBosses;
+          group.bossRetryAt = this.waveClock + 1;
+        } else {
+          group.spawned = true;
+          delete group.pendingBosses;
+          delete group.bossRetryAt;
+        }
       }
     }
     if (!this.waveEnraged && this.waveClock >= wave.duration) {
@@ -2715,12 +2722,12 @@ export class Game {
           this.toast(t('toast.bossReinforcement', { count: this.bossExtensionReinforcements }), 'bad', 3500);
         }
 
-        // Hard limit at 240s - wave failed
-        if (this.waveClock >= maxDuration) {
-          this.toast(t('toast.bossTimeout'), 'bad', 4500);
-          this.triggerDefeat();
-          return;
-        }
+      }
+      const awaitingBoss = this.waveSpawns.some(group => group.pendingBosses);
+      if (this.waveClock >= maxDuration && (this.bossAlive || awaitingBoss)) {
+        this.toast(t('toast.bossTimeout'), 'bad', 4500);
+        this.triggerDefeat();
+        return;
       }
     }
 
@@ -2954,7 +2961,8 @@ export class Game {
     const camp = this.world.camps[group.gate % this.world.camps.length];
     if (!camp) return;
     let index = 0;
-    for (const [type, count] of Object.entries(group.units)) {
+    let pendingBosses = null;
+    for (const [type, count] of Object.entries(group.pendingBosses ?? group.units)) {
       for (let i = 0; i < count; i++) {
         const angle = this.rng() * Math.PI * 2;
         const radius = 1.1 + this.rng() * 2.6;
@@ -2965,7 +2973,13 @@ export class Game {
           sy = camp.y + rand(this.rng, -1.2, 1.2);
         }
         const u = this.spawnUnit(type, sx, sy, 'enemy');
-        if (!u) continue;
+        if (!u) {
+          if (UNIT_TYPES[type]?.boss) {
+            pendingBosses ??= {};
+            pendingBosses[type] = (pendingBosses[type] || 0) + 1;
+          }
+          continue;
+        }
         u.eventFlags = [...(group.eventFlags || [])];
         u.spawnGate = group.gate;
         if (this.waveEventActive) {
@@ -2988,6 +3002,7 @@ export class Game {
     if (index > 0) {
       this.addParticles(camp.x, camp.y, 'smoke', 'rgba(89,56,40,ALPHA)', 4, 8, 1.0);
     }
+    return pendingBosses;
   }
 
   completeWave() {
