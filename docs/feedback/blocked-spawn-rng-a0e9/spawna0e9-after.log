@@ -1,0 +1,244 @@
+TAP version 13
+# Subtest: 完全堵塞的部署重試保留單位編號和模擬 RNG
+ok 1 - 完全堵塞的部署重試保留單位編號和模擬 RNG
+  ---
+  duration_ms: 85.34668
+  type: 'test'
+  ...
+# Subtest: dead attack target is replaced on the next player update
+ok 2 - dead attack target is replaced on the next player update
+  ---
+  duration_ms: 6.664575
+  type: 'test'
+  ...
+# Subtest: dead target with no replacement returns to idle
+ok 3 - dead target with no replacement returns to idle
+  ---
+  duration_ms: 5.547855
+  type: 'test'
+  ...
+# Subtest: manual move and attack take precedence over automatic acquisition
+ok 4 - manual move and attack take precedence over automatic acquisition
+  ---
+  duration_ms: 5.272563
+  type: 'test'
+  ...
+# Subtest: passive never acquires or retaliates automatically
+ok 5 - passive never acquires or retaliates automatically
+  ---
+  duration_ms: 8.102474
+  type: 'test'
+  ...
+# Subtest: hold position can attack in range without pursuing
+ok 6 - hold position can attack in range without pursuing
+  ---
+  duration_ms: 17.347037
+  type: 'test'
+  ...
+# Subtest: defensive units return to guard origin after leash is exceeded
+ok 7 - defensive units return to guard origin after leash is exceeded
+  ---
+  duration_ms: 14.051279
+  type: 'test'
+  ...
+# Subtest: idle defensive unit retaliates; moving unit keeps manual order
+ok 8 - idle defensive unit retaliates; moving unit keeps manual order
+  ---
+  duration_ms: 15.704311
+  type: 'test'
+  ...
+# Subtest: enemy opportunistic attack cannot target itself or friendly units
+ok 9 - enemy opportunistic attack cannot target itself or friendly units
+  ---
+  duration_ms: 15.411073
+  type: 'test'
+  ...
+# Subtest: stances persist in snapshots and old saves default to defensive
+ok 10 - stances persist in snapshots and old saves default to defensive
+  ---
+  duration_ms: 16.418088
+  type: 'test'
+  ...
+# Subtest: single stance command cycles through all four stances, including for heroes
+ok 11 - single stance command cycles through all four stances, including for heroes
+  ---
+  duration_ms: 11.10846
+  type: 'test'
+  ...
+# Subtest: 檢視、取消與未武裝確認不改模擬、候選波次或RNG
+ok 12 - 檢視、取消與未武裝確認不改模擬、候選波次或RNG
+  ---
+  duration_ms: 38.472063
+  type: 'test'
+  ...
+# Subtest: 提前迎戰與原生startWave完全相同，不給資源、時間或冷卻優惠；只生效一次
+ok 13 - 提前迎戰與原生startWave完全相同，不給資源、時間或冷卻優惠；只生效一次
+  ---
+  duration_ms: 33.870141
+  type: 'test'
+  ...
+# Subtest: 暫停、選卡、結算、選單、放置與對話框阻止開戰且消除確認
+ok 14 - 暫停、選卡、結算、選單、放置與對話框阻止開戰且消除確認
+  ---
+  duration_ms: 30.19699
+  type: 'test'
+  ...
+# Subtest: 自然倒數仍開戰，舊確認無法重開或跨波次／新局使用
+ok 15 - 自然倒數仍開戰，舊確認無法重開或跨波次／新局使用
+  ---
+  duration_ms: 44.976087
+  type: 'test'
+  ...
+# Subtest: 提前迎戰存讀檔保留原生波次、RNG與相對生成時刻，確認不入存檔
+ok 16 - 提前迎戰存讀檔保留原生波次、RNG與相對生成時刻，確認不入存檔
+  ---
+  duration_ms: 6.679287
+  type: 'test'
+  ...
+# Subtest: 16文明均沿用原生波次計畫、特性、傷害與RNG，不提供文明特惠
+ok 17 - 16文明均沿用原生波次計畫、特性、傷害與RNG，不提供文明特惠
+  ---
+  duration_ms: 113.773858
+  type: 'test'
+  ...
+# Subtest: 準備期殘敵只計當下可見活敵，結算／選單不洩漏資訊
+ok 18 - 準備期殘敵只計當下可見活敵，結算／選單不洩漏資訊
+  ---
+  duration_ms: 0.311996
+  type: 'test'
+  ...
+# Subtest: 殘敵摘要不改雙RNG、資源、命令或存檔，四語均有明確警示
+ok 19 - 殘敵摘要不改雙RNG、資源、命令或存檔，四語均有明確警示
+  ---
+  duration_ms: 4.05926
+  type: 'test'
+  ...
+# Subtest: 主將沒有合法落點時保留黃金，解除堵塞後只扣款一次
+ok 20 - 主將沒有合法落點時保留黃金，解除堵塞後只扣款一次
+  ---
+  duration_ms: 10.80761
+  type: 'test'
+  ...
+# Subtest: B1-RALLY-01 only complete allied production buildings accept finite legal rally
+ok 21 - B1-RALLY-01 only complete allied production buildings accept finite legal rally
+  ---
+  duration_ms: 4.557814
+  type: 'test'
+  ...
+# Subtest: trained soldier uses rally; old villagers retain automatic wood order without rally
+ok 22 - trained soldier uses rally; old villagers retain automatic wood order without rally
+  ---
+  duration_ms: 3.078753
+  type: 'test'
+  ...
+# Subtest: trained unit exits on the rally-facing side instead of first walking away
+ok 23 - trained unit exits on the rally-facing side instead of first walking away
+  ---
+  duration_ms: 2.164046
+  type: 'test'
+  ...
+# Subtest: villager resource rally gathers; depleted resource falls back to move; clear preserves legacy behavior
+ok 24 - villager resource rally gathers; depleted resource falls back to move; clear preserves legacy behavior
+  ---
+  duration_ms: 2.305427
+  type: 'test'
+  ...
+# Subtest: full spawn region keeps paid queue item and training statistics until spawn succeeds
+ok 25 - full spawn region keeps paid queue item and training statistics until spawn succeeds
+  ---
+  duration_ms: 2.457254
+  type: 'test'
+  ...
+# Subtest: rally survives real Game snapshot/restore and older saves without a rally remain valid
+ok 26 - rally survives real Game snapshot/restore and older saves without a rally remain valid
+  ---
+  duration_ms: 11.565042
+  type: 'test'
+  ...
+# Subtest: unreachable rally is reported without crossing water or dropping orders silently
+ok 27 - unreachable rally is reported without crossing water or dropping orders silently
+  ---
+  duration_ms: 14.626159
+  type: 'test'
+  ...
+# Subtest: rally clear does not consume a training shortcut or hide an existing market entry
+ok 28 - rally clear does not consume a training shortcut or hide an existing market entry
+  ---
+  duration_ms: 7.147116
+  type: 'test'
+  ...
+# Subtest: save mid-flight and during boss telegraph preserves remaining damage, timers and entity references
+ok 29 - save mid-flight and during boss telegraph preserves remaining damage, timers and entity references
+  ---
+  duration_ms: 11.698552
+  type: 'test'
+  ...
+# Subtest: resolved zones do not damage twice and legacy saves remain loadable
+ok 30 - resolved zones do not damage twice and legacy saves remain loadable
+  ---
+  duration_ms: 14.328254
+  type: 'test'
+  ...
+# Subtest: SaveLoad preserves full stun and partial slow strength until their original expiry
+ok 31 - SaveLoad preserves full stun and partial slow strength until their original expiry
+  ---
+  duration_ms: 19.824301
+  type: 'test'
+  ...
+# Subtest: native pause and card-choice overlays do not expire absolute-time combat statuses
+ok 32 - native pause and card-choice overlays do not expire absolute-time combat statuses
+  ---
+  duration_ms: 12.396986
+  type: 'test'
+  ...
+# Subtest: 獨立可達工坊不消耗RNG、不覆蓋救援
+ok 33 - 獨立可達工坊不消耗RNG、不覆蓋救援
+  ---
+  duration_ms: 15.496971
+  type: 'test'
+  ...
+# Subtest: 抵達才可花80木借用一次30秒單位
+ok 34 - 抵達才可花80木借用一次30秒單位
+  ---
+  duration_ms: 21.282562
+  type: 'test'
+  ...
+# Subtest: 資源、人口、暫停、選卡、放置狀態不扣款
+ok 35 - 資源、人口、暫停、選卡、放置狀態不扣款
+  ---
+  duration_ms: 48.350222
+  type: 'test'
+  ...
+# Subtest: 存讀檔保留一次性、剩餘時間，原生到期離隊
+ok 36 - 存讀檔保留一次性、剩餘時間，原生到期離隊
+  ---
+  duration_ms: 62.814249
+  type: 'test'
+  ...
+# Subtest: 試用投石車使用原生彈道造成傷害
+ok 37 - 試用投石車使用原生彈道造成傷害
+  ---
+  duration_ms: 25.90279
+  type: 'test'
+  ...
+# Subtest: 借用後由英雄直控轉為操控攻城單位，取消舊落點
+ok 38 - 借用後由英雄直控轉為操控攻城單位，取消舊落點
+  ---
+  duration_ms: 9.571041
+  type: 'test'
+  ...
+# Subtest: 工坊落點被堵時說明原因，讓出部署空間才扣款
+ok 39 - 工坊落點被堵時說明原因，讓出部署空間才扣款
+  ---
+  duration_ms: 8.738336
+  type: 'test'
+  ...
+1..39
+# tests 39
+# suites 0
+# pass 39
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4189.081123
