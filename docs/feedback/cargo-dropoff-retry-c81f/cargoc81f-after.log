@@ -1,0 +1,238 @@
+TAP version 13
+# Subtest: 唯一交貨點暫時不可達，工人等待後仍自動送達原貨物
+ok 1 - 唯一交貨點暫時不可達，工人等待後仍自動送達原貨物
+  ---
+  duration_ms: 83.85358
+  type: 'test'
+  ...
+# Subtest: dead attack target is replaced on the next player update
+ok 2 - dead attack target is replaced on the next player update
+  ---
+  duration_ms: 6.307409
+  type: 'test'
+  ...
+# Subtest: dead target with no replacement returns to idle
+ok 3 - dead target with no replacement returns to idle
+  ---
+  duration_ms: 8.066781
+  type: 'test'
+  ...
+# Subtest: manual move and attack take precedence over automatic acquisition
+ok 4 - manual move and attack take precedence over automatic acquisition
+  ---
+  duration_ms: 5.683995
+  type: 'test'
+  ...
+# Subtest: passive never acquires or retaliates automatically
+ok 5 - passive never acquires or retaliates automatically
+  ---
+  duration_ms: 5.347312
+  type: 'test'
+  ...
+# Subtest: hold position can attack in range without pursuing
+ok 6 - hold position can attack in range without pursuing
+  ---
+  duration_ms: 8.570786
+  type: 'test'
+  ...
+# Subtest: defensive units return to guard origin after leash is exceeded
+ok 7 - defensive units return to guard origin after leash is exceeded
+  ---
+  duration_ms: 7.483719
+  type: 'test'
+  ...
+# Subtest: idle defensive unit retaliates; moving unit keeps manual order
+ok 8 - idle defensive unit retaliates; moving unit keeps manual order
+  ---
+  duration_ms: 5.024418
+  type: 'test'
+  ...
+# Subtest: enemy opportunistic attack cannot target itself or friendly units
+ok 9 - enemy opportunistic attack cannot target itself or friendly units
+  ---
+  duration_ms: 7.282317
+  type: 'test'
+  ...
+# Subtest: stances persist in snapshots and old saves default to defensive
+ok 10 - stances persist in snapshots and old saves default to defensive
+  ---
+  duration_ms: 13.691849
+  type: 'test'
+  ...
+# Subtest: single stance command cycles through all four stances, including for heroes
+ok 11 - single stance command cycles through all four stances, including for heroes
+  ---
+  duration_ms: 7.712151
+  type: 'test'
+  ...
+# Subtest: full same-resource worker deposits before visiting newly assigned mine and resumes it
+ok 12 - full same-resource worker deposits before visiting newly assigned mine and resumes it
+  ---
+  duration_ms: 14.945596
+  type: 'test'
+  ...
+# Subtest: partial same-kind cargo keeps gathering, different-kind partial cargo still unloads first
+ok 13 - partial same-kind cargo keeps gathering, different-kind partial cargo still unloads first
+  ---
+  duration_ms: 21.208045
+  type: 'test'
+  ...
+# Subtest: capacity bonus is respected and a full wood load applies native yield only once
+ok 14 - capacity bonus is respected and a full wood load applies native yield only once
+  ---
+  duration_ms: 3.728479
+  type: 'test'
+  ...
+# Subtest: Save Load retains return cargo and intended mine without inventing resources
+ok 15 - Save Load retains return cargo and intended mine without inventing resources
+  ---
+  duration_ms: 5.89407
+  type: 'test'
+  ...
+# Subtest: without a dropoff full cargo stays on the worker; no free income
+ok 16 - without a dropoff full cargo stays on the worker; no free income
+  ---
+  duration_ms: 4.616038
+  type: 'test'
+  ...
+# Subtest: construction cannot cover a friendly worker or soldier including body clearance; no charge or RNG
+ok 17 - construction cannot cover a friendly worker or soldier including body clearance; no charge or RNG
+  ---
+  duration_ms: 6.941867
+  type: 'test'
+  ...
+# Subtest: moving friendly obstruction out restores legal placement; dead units do not block
+ok 18 - moving friendly obstruction out restores legal placement; dead units do not block
+  ---
+  duration_ms: 3.557644
+  type: 'test'
+  ...
+# Subtest: unseen enemy positions are not leaked by the new friendly-unit placement check
+ok 19 - unseen enemy positions are not leaked by the new friendly-unit placement check
+  ---
+  duration_ms: 3.255942
+  type: 'test'
+  ...
+# Subtest: stationary placement preview follows friendly movement without another mouse move
+ok 20 - stationary placement preview follows friendly movement without another mouse move
+  ---
+  duration_ms: 9.827206
+  type: 'test'
+  ...
+# Subtest: Spanish combat worker clears its old enemy before returning full cargo
+ok 21 - Spanish combat worker clears its old enemy before returning full cargo
+  ---
+  duration_ms: 3.233308
+  type: 'test'
+  ...
+# Subtest: save mid-flight and during boss telegraph preserves remaining damage, timers and entity references
+ok 22 - save mid-flight and during boss telegraph preserves remaining damage, timers and entity references
+  ---
+  duration_ms: 8.798306
+  type: 'test'
+  ...
+# Subtest: resolved zones do not damage twice and legacy saves remain loadable
+ok 23 - resolved zones do not damage twice and legacy saves remain loadable
+  ---
+  duration_ms: 9.973404
+  type: 'test'
+  ...
+# Subtest: SaveLoad preserves full stun and partial slow strength until their original expiry
+ok 24 - SaveLoad preserves full stun and partial slow strength until their original expiry
+  ---
+  duration_ms: 14.414851
+  type: 'test'
+  ...
+# Subtest: native pause and card-choice overlays do not expire absolute-time combat statuses
+ok 25 - native pause and card-choice overlays do not expire absolute-time combat statuses
+  ---
+  duration_ms: 9.047389
+  type: 'test'
+  ...
+# Subtest: 採集逐人重新計算比例，手動工人與搬運不被覆蓋 / distribute idle workers with cargo and manual priority
+ok 26 - 採集逐人重新計算比例，手動工人與搬運不被覆蓋 / distribute idle workers with cargo and manual priority
+  ---
+  duration_ms: 5.384367
+  type: 'test'
+  ...
+# Subtest: 升級預留不阻擋手動支出，自動等待與正常研究 / age reserve, ask and ordinary research
+ok 27 - 升級預留不阻擋手動支出，自動等待與正常研究 / age reserve, ask and ordinary research
+  ---
+  duration_ms: 4.29066
+  type: 'test'
+  ...
+# Subtest: SaveLoad 保留設定、鎖定、手動佇列及 RNG 位元 / persist plans locks manual queues and RNG bits
+ok 28 - SaveLoad 保留設定、鎖定、手動佇列及 RNG 位元 / persist plans locks manual queues and RNG bits
+  ---
+  duration_ms: 6.967396
+  type: 'test'
+  ...
+# Subtest: 逐建築目標上限、合法兵種與手動佇列 / legal military targets and manual queue priority
+ok 29 - 逐建築目標上限、合法兵種與手動佇列 / legal military targets and manual queue priority
+  ---
+  duration_ms: 4.126585
+  type: 'test'
+  ...
+# Subtest: 自動建築包含施工數量且不打斷手動放置 / construction count and manual placement precedence
+ok 30 - 自動建築包含施工數量且不打斷手動放置 / construction count and manual placement precedence
+  ---
+  duration_ms: 3.480869
+  type: 'test'
+  ...
+# Subtest: 安全建築使用真實施工流程，暫停不推進計畫 / safe placement uses normal construction and pause freezes plans
+ok 31 - 安全建築使用真實施工流程，暫停不推進計畫 / safe placement uses normal construction and pause freezes plans
+  ---
+  duration_ms: 74.773202
+  type: 'test'
+  ...
+# Subtest: 相同規劃與輸入維持模擬確定性 / same plans and inputs produce deterministic simulation
+ok 32 - 相同規劃與輸入維持模擬確定性 / same plans and inputs produce deterministic simulation
+  ---
+  duration_ms: 98.11442
+  type: 'test'
+  ...
+# Subtest: 等待升級確認不阻擋可負擔的自動建築 / pending age confirmation does not block affordable independent buildings
+ok 33 - 等待升級確認不阻擋可負擔的自動建築 / pending age confirmation does not block affordable independent buildings
+  ---
+  duration_ms: 4.142539
+  type: 'test'
+  ...
+# Subtest: 攜帶改派以貨物優先且不重複 / cargo reassignment counts exactly once
+ok 34 - 攜帶改派以貨物優先且不重複 / cargo reassignment counts exactly once
+  ---
+  duration_ms: 2.902493
+  type: 'test'
+  ...
+# Subtest: 空貨物、過期目標、建造及無分配各自分類 / empty cargo, dead targets and non-gathering jobs classify without stale counts
+ok 35 - 空貨物、過期目標、建造及無分配各自分類 / empty cargo, dead targets and non-gathering jobs classify without stale counts
+  ---
+  duration_ms: 3.198015
+  type: 'test'
+  ...
+# Subtest: 只計算存活友軍村民，狀態重疊不影響互斥總數 / only living player workers count and overlapping states do not affect resource totals
+ok 36 - 只計算存活友軍村民，狀態重疊不影響互斥總數 / only living player workers count and overlapping states do not affect resource totals
+  ---
+  duration_ms: 2.654713
+  type: 'test'
+  ...
+# Subtest: 唯讀統計不改存檔與RNG，讀檔後分類相同 / reporting preserves snapshot and RNG and survives native save load
+ok 37 - 唯讀統計不改存檔與RNG，讀檔後分類相同 / reporting preserves snapshot and RNG and survives native save load
+  ---
+  duration_ms: 8.591516
+  type: 'test'
+  ...
+# Subtest: 釋放預覽只含閒置且手動鎖定的存活友軍 / release preview counts only idle manually locked living player workers
+ok 38 - 釋放預覽只含閒置且手動鎖定的存活友軍 / release preview counts only idle manually locked living player workers
+  ---
+  duration_ms: 2.890435
+  type: 'test'
+  ...
+1..38
+# tests 38
+# suites 0
+# pass 38
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3897.87638
