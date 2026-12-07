@@ -890,7 +890,13 @@ export class UI {
     const onlyBuildings = sel.every(e => e.w);
     if (onlyBuildings && sel.length === 1) {
       const b = sel[0];
-      if (b.team !== 'player' || b.construction < 1) return [];
+      if (b.team !== 'player' || !b.alive) return [];
+      if (b.construction < 1) {
+        return b.type === 'core' ? [] : [{
+          id: 'demolish', label: t('command.cancelConstruction'), icon: 'stop',
+          tooltip: t('command.cancelConstructionHelp'),
+        }];
+      }
       const commands = [{ id: 'repair', label: t('command.repair'), icon: 'hammer', cost: shortCost({ wood: game.repairPlan(b).wood }), tooltip: t('command.repairHelp') }];
       if (b.type === 'core' && b.team === 'player' && game.ageLevel < 3) {
         const cost = game.ageCost();

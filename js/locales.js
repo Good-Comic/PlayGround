@@ -928,3 +928,13 @@ for (const [locale, value] of Object.entries({
  en: '{count} visible enemies remain; protect workers and resource lines.',
  ja: '視認中の残敵 {count} 体。村人と資源線に注意。',
 })) STRINGS[locale]['raid.residual'] = value;
+
+for (const [locale, [label, help]] of Object.entries({
+  'zh-Hant': ['取消施工', '停止施工並退回造價的 80%。'],
+  'zh-Hans': ['取消施工', '停止施工并退回造价的 80%。'],
+  en: ['Cancel Construction', 'Stop construction and recover 80% of its cost.'],
+  ja: ['建設を中止', '建設を中止し、費用の80%を取り戻します。'],
+})) {
+  STRINGS[locale]['command.cancelConstruction'] = label;
+  STRINGS[locale]['command.cancelConstructionHelp'] = help;
+}

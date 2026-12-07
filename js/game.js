@@ -3272,23 +3272,16 @@ export class Game {
   }
 
   demolishSelected() {
-    const buildings = this.selection.filter(e => e.w && e.team === 'player' && e.alive);
+    const buildings = this.selection.filter(b => b.w && b.team === 'player' && b.alive && b.type !== 'core');
+    if (!buildings.length) return;
     for (const b of buildings) {
-      if (b.construction < 1) {
-        // Cancel construction: 80% refund
-        const cost = b.typeDef.cost || {};
-        for (const [resource, amount] of Object.entries(cost)) {
-          this.resources[resource] = (this.resources[resource] || 0) + Math.round(amount * 0.8);
-        }
-        this.toast(t('toast.cancelRefund', { name: t(`building.${b.type}.name`), pct: 80 }), 'good', 2500);
-      } else {
-        // Demolish completed: 35% refund
-        const cost = b.typeDef.cost || {};
-        for (const [resource, amount] of Object.entries(cost)) {
-          this.resources[resource] = (this.resources[resource] || 0) + Math.round(amount * 0.35);
-        }
-        this.toast(t('toast.demolishRefund', { name: t(`building.${b.type}.name`), pct: 35 }), 'good', 2500);
+      const unfinished = b.construction < 1;
+      const pct = unfinished ? 80 : 35;
+      for (const [resource, amount] of Object.entries(this.buildingCost(b.type))) {
+        this.resources[resource] = (this.resources[resource] || 0) + Math.round(amount * pct / 100);
       }
+      const message = unfinished ? 'toast.cancelRefund' : 'toast.demolishRefund';
+      this.toast(t(message, { name: t(`building.${b.type}.name`), pct }), 'good', 2500);
       b.alive = false;
       this.addParticles(b.x + b.w / 2, b.y + b.h / 2, 'smoke', 'rgba(67,58,45,ALPHA)', 6, 12, 1.4);
     }
