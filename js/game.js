@@ -26,6 +26,11 @@ import { HERO_SKILLS } from './hero-skills.js';
 import { commandAttackMode } from './focus-effect.js';
 const MAX_TARGET_BODY_RADIUS = Math.max(.2, ...Object.values(UNIT_TYPES).map(def => def.radius || .2));
 const MILITARY_BUILDINGS = new Set(['barracks', 'range', 'stable', 'workshop']);
+const FOUNDATION_PROGRESS = 0.02;
+function constructionHealth(maxHp, progress) {
+  const completed = (progress - FOUNDATION_PROGRESS) / (1 - FOUNDATION_PROGRESS);
+  return Math.round(maxHp * (0.14 + 0.86 * completed));
+}
 export { HERO_SKILLS } from './hero-skills.js';
 
 const DEFAULT_EFFECTS = () => ({
@@ -697,9 +702,9 @@ export class Game {
     const newMaxHp = this.buildingMaxHp(type, def.hp);
     const b = {
       id: this.nextId++, kind: 'building', team: 'player', type, typeDef: def,
-      x, y, w: def.w, h: def.h, hp: instant ? newMaxHp : Math.round(newMaxHp * 0.14),
+      x, y, w: def.w, h: def.h, hp: instant ? newMaxHp : constructionHealth(newMaxHp, FOUNDATION_PROGRESS),
       maxHp: newMaxHp, baseMaxHp: def.hp, armor: def.armor || 6,
-      construction: instant ? 1 : 0.02, alive: true, selected: false,
+      construction: instant ? 1 : FOUNDATION_PROGRESS, alive: true, selected: false,
       queue: [], cooldown: this.rng() * 0.5, rally: null, hitFlash: 0,
     };
     this.buildings.push(b);
@@ -1108,10 +1113,7 @@ export class Game {
       if (!b.alive) continue;
       const floodedFor = b.type === 'farm' ? Math.min(dt, Math.max(0, b.flooded || 0)) : 0;
       if (floodedFor > 0) b.flooded = Math.max(0, b.flooded - dt);
-      if (b.construction < 1) {
-        b.hp = Math.min(b.maxHp, b.hp + b.maxHp * dt * 0.05);
-        continue;
-      }
+      if (b.construction < 1) continue;
       if (b.type === 'farm' && b.team === 'player') {
         b.foodStore = (b.foodStore || 0) + this.effects.farmMul * this.effects.foodMul * (b.typeDef.foodRate || 0.16) * (dt - floodedFor);
         if (dt > floodedFor && b.foodStore > 1) {
@@ -1801,8 +1803,10 @@ export class Game {
     // must return to the steward; manual placement/orders already lock workers.
     u.state = 'build';
     const buildTime = b.typeDef.buildTime * (b.type === 'core' ? 0.7 : 1);
+    const priorHealth = constructionHealth(b.maxHp, b.construction);
     b.construction = Math.min(1, b.construction + dt * this.effects.buildSpeedMul / Math.max(2, buildTime));
-    b.hp = Math.min(b.maxHp, b.maxHp * (0.14 + b.construction * 0.86));
+    const builtHealth = constructionHealth(b.maxHp, b.construction) - priorHealth;
+    b.hp = Math.min(b.maxHp, b.hp + builtHealth);
     u.walkPhase += dt * 7;
     if (this.time - (u.buildSoundAt || 0) > 0.75) {
       u.buildSoundAt = this.time;
@@ -1810,7 +1814,6 @@ export class Game {
       this.addParticles(cx + rand(this.visualRng, -0.6, 0.6), cy, 'spark', 'rgba(221,186,108,ALPHA)', 1.2, 2);
     }
     if (b.construction >= 1) {
-      b.hp = b.maxHp;
       this.awardTowerPatrolCart(b);
       this.sound?.complete();
       this.addFloating(cx, cy, t('float.raised', { name: t(`building.${b.type}.name`) }), 'rgba(229,204,138,ALPHA)');
