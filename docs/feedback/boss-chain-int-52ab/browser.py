@@ -40,10 +40,10 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=str(args.bui
           g.waveClock=29;
           const check=g.isWalkable.bind(g);
           g.isWalkable=(x,y,u)=>!u?.typeDef?.boss&&check(x,y,u);
-          const start={id:g.nextId,rng:g.rng.state};
+          const start={id:g.nextId,rng:g.rng.state>>>0};
           g.updateWave(1);
           g.updateWave(1);
-          return {start,rng:g.rng.state,id:g.nextId,phase:g.phase,group:g.waveSpawns[0]};
+          return {start,rng:g.rng.state>>>0,id:g.nextId,phase:g.phase,group:g.waveSpawns[0]};
         }""")
         assert before['phase']=='wave' and not before['group']['spawned'], before
         assert before['start']=={'id':before['id'],'rng':before['rng']}, before
@@ -51,7 +51,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=str(args.bui
         page.click('#btn-save')
         saved = page.evaluate("""() => {
           const s=JSON.parse(localStorage.getItem('riftwatch.run.v1'));
-          return {groups:s.waveSpawns,nextId:s.nextId,rng:s.rngState,phase:s.phase,clock:s.waveClock,
+          return {groups:s.waveSpawns,nextId:s.nextId,rng:s.rngState>>>0,phase:s.phase,clock:s.waveClock,
             units:s.units.map(u=>[u.id,u.x,u.y])};
         }""")
         page.screenshot(path=args.out/'pending-saved.png')
@@ -61,7 +61,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=str(args.bui
         page.click('#btn-continue')
         loaded=page.evaluate("""() => {
           const g=ageOfAsh.game;
-          return {groups:g.waveSpawns,nextId:g.nextId,rng:g.rng.state,phase:g.phase,clock:g.waveClock,
+          return {groups:g.waveSpawns,nextId:g.nextId,rng:g.rng.state>>>0,phase:g.phase,clock:g.waveClock,
             units:g.units.map(u=>[u.id,u.x,u.y])};
         }""")
         assert loaded==saved,(loaded,saved)
