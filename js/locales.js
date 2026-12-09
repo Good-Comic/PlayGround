@@ -357,7 +357,7 @@ const EN_UI = {
   'command.stop': 'Stop',
   'command.stopTooltip': 'Halt current orders (1)',
   'command.hold': 'Hold',
-  'command.holdTooltip': 'Hold ground and defend (2)',
+  'command.holdTooltip': 'Hold (2), then right-click to move. On arrival, attack enemies in range without chasing.',
   'portrait.warParty': 'War Party',
   'portrait.yourRealm': 'Your Realm',
   'portrait.raiderCamp': 'Raider Camp',

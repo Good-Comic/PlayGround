@@ -295,7 +295,7 @@ export const ui = {
   'command.stop': '停止',
   'command.stopTooltip': '現在の命令を停止（1）',
   'command.hold': '固守',
-  'command.holdTooltip': 'その場を守り自衛（2）',
+  'command.holdTooltip': '固守（2）を選んで右クリックで移動。到着後は射程内の敵だけを攻撃し、追撃しません。',
   'portrait.warParty': '戦団',
   'portrait.yourRealm': 'あなたの領地',
   'portrait.raiderCamp': '略奪者の野営地',
