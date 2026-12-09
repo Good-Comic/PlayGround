@@ -234,7 +234,8 @@ export class Game {
       saracenDebt: this.saracenDebt,
       saracenDebtDue: this.saracenDebtDue,
       ottomanAmmoPaid: this.ottomanAmmoPaid,
-      waveSpawns: this.waveSpawns.map(group => ({ ...group, units: { ...group.units } })),
+      waveSpawns: this.waveSpawns.map(group => ({ ...group, units: { ...group.units },
+        ...(group.pendingBosses ? { pendingBosses: { ...group.pendingBosses } } : {}) })),
       camera: { ...this.camera },
       rngState: this.rng.state,
       director: {
@@ -346,7 +347,8 @@ export class Game {
     this.saracenDebt = snapshot.saracenDebt || 0;
     this.saracenDebtDue = snapshot.saracenDebtDue || 0;
     this.ottomanAmmoPaid = !!snapshot.ottomanAmmoPaid;
-    this.waveSpawns = (snapshot.waveSpawns || []).map(group => ({ ...group, units: { ...group.units } }));
+    this.waveSpawns = (snapshot.waveSpawns || []).map(group => ({ ...group, units: { ...group.units },
+        ...(group.pendingBosses ? { pendingBosses: { ...group.pendingBosses } } : {}) }));
     this.camera = { ...snapshot.camera };
     this.director = new NemesisDirector(snapshot.director?.seed ?? this.seed);
     if (snapshot.director) {
@@ -371,8 +373,8 @@ export class Game {
       };
     }).filter(Boolean);
     for (const saved of snapshot.units || []) {
-      if (!UNIT_TYPES[saved.type]) continue;
-      const unit = this.spawnUnit(saved.type, saved.x, saved.y, saved.team, { hero: saved.hero, expireIn: saved.expireIn });
+      // Saved units already occupy these positions; only new deployments require clearance.
+      const unit = this.createUnit(saved.type, saved.x, saved.y, saved.team, { hero: saved.hero, expireIn: saved.expireIn });
       if (!unit) continue;
       unit.id = saved.id;
       for (const [key, value] of Object.entries(saved)) {
@@ -381,6 +383,7 @@ export class Game {
       }
       unit.typeDef = UNIT_TYPES[saved.type];
       unit.selected = false;
+      this.units.push(unit);
     }
     const byKind = {
       unit: new Map(this.units.map(unit => [unit.id, unit])),
@@ -517,13 +520,13 @@ export class Game {
     return b;
   }
 
-  spawnUnit(type, x, y, team = 'player', options = {}) {
+  createUnit(type, x, y, team = 'player', options = {}) {
     const def = UNIT_TYPES[type];
     if (!def) return null;
     const maxHp = team === 'enemy'
       ? Math.round(def.hp * this.computeUnitHpMul(def, team))
       : this.computeUnitMaxHpFor(def, def.hp);
-    const u = {
+    return {
       id: this.nextId++, kind: 'unit', team, type, typeDef: def, combatAt: -99,
       x: clamp(x, 0.6, this.world.size - 0.6), y: clamp(y, 0.6, this.world.size - 0.6),
       hp: maxHp, maxHp, baseMaxHp: def.hp, pop: this.computeUnitPop(def),
@@ -542,15 +545,37 @@ export class Game {
       eventRegen: 0, buildingDamageMul: 1, convertResist: false, eventRetreat: 0,
       eventRetreatCd: 0, eventFireCd: 0, duel: false, chargeReady: true, chargeCd: 0,
     };
-    const freeSpawn = (px,py) => this.isWalkable(px,py,u) && this.units.every(v=>!v.alive || dist(px,py,v.x,v.y)>=(u.typeDef.radius||.24)+(v.typeDef.radius||.24));
-    if (!freeSpawn(u.x,u.y)) {
-      let spawn = null;
-      for (let r=.5;r<=5 && !spawn;r+=.5) for(let i=0;i<24;i++) {
-        const a=i*Math.PI/12, px=x+Math.cos(a)*r, py=y+Math.sin(a)*r;
-        if(freeSpawn(px,py)) {spawn={x:px,y:py};break;}
+  }
+
+  spawnUnit(type, x, y, team = 'player', options = {}) {
+    const typeDef = UNIT_TYPES[type];
+    if (!typeDef) return null;
+    const probe = { typeDef, team };
+    const radius = typeDef.radius || .24;
+    const freeSpawn = (px, py) => this.isWalkable(px, py, probe) && this.units.every(other =>
+      !other.alive || dist(px, py, other.x, other.y) >= radius + (other.typeDef.radius || .24));
+    const initialX = clamp(x, 0.6, this.world.size - 0.6);
+    const initialY = clamp(y, 0.6, this.world.size - 0.6);
+    let alternate = null;
+    if (!freeSpawn(initialX, initialY)) {
+      for (let r = .5; r <= 5 && !alternate; r += .5) {
+        for (let i = 0; i < 24; i++) {
+          const angle = i * Math.PI / 12;
+          const px = x + Math.cos(angle) * r;
+          const py = y + Math.sin(angle) * r;
+          if (freeSpawn(px, py)) {
+            alternate = { x: px, y: py };
+            break;
+          }
+        }
       }
-      if (!spawn) return null;
-      u.x=spawn.x;u.y=spawn.y;u.guardOrigin={...spawn};
+      if (!alternate) return null;
+    }
+    const u = this.createUnit(type, x, y, team, options);
+    if (alternate) {
+      u.x = alternate.x;
+      u.y = alternate.y;
+      u.guardOrigin = alternate;
     }
     this.units.push(u);
     this.crowd?.insert(u);
@@ -2169,9 +2194,15 @@ export class Game {
       }
     }
     for (const group of this.waveSpawns) {
-      if (!group.spawned && this.waveClock >= group.at) {
+      if (group.spawned || this.waveClock < (group.bossRetryAt ?? group.at)) continue;
+      const pendingBosses = this.spawnWaveGroup(group);
+      if (pendingBosses) {
+        group.pendingBosses = pendingBosses;
+        group.bossRetryAt = this.waveClock + 1;
+      } else {
         group.spawned = true;
-        this.spawnWaveGroup(group);
+        delete group.pendingBosses;
+        delete group.bossRetryAt;
       }
     }
     if (!this.waveEnraged && this.waveClock >= wave.duration) {
@@ -2210,12 +2241,12 @@ export class Game {
           this.toast(t('toast.bossReinforcement', { count: this.bossExtensionReinforcements }), 'bad', 3500);
         }
 
-        // Hard limit at 240s - wave failed
-        if (this.waveClock >= maxDuration) {
-          this.toast(t('toast.bossTimeout'), 'bad', 4500);
-          this.triggerDefeat();
-          return;
-        }
+      }
+      const awaitingBoss = this.waveSpawns.some(group => group.pendingBosses);
+      if (this.waveClock >= maxDuration && (this.bossAlive || awaitingBoss)) {
+        this.toast(t('toast.bossTimeout'), 'bad', 4500);
+        this.triggerDefeat();
+        return;
       }
     }
 
@@ -2287,9 +2318,9 @@ export class Game {
       }
     }
 
-    if (this.waveSpawns.every(g => g.spawned) && this.enemiesAlive === 0) {
-      if (this.waveEndTimer <= 0) this.waveEndTimer = 1.4;
-    }
+    const allSpawned = this.waveSpawns.every(group => group.spawned);
+    if (isBossWave && (!allSpawned || this.bossAlive)) this.waveEndTimer = 0;
+    else if (allSpawned && this.enemiesAlive === 0 && this.waveEndTimer <= 0) this.waveEndTimer = 1.4;
     if (this.waveEndTimer > 0) {
       this.waveEndTimer -= dt;
       if (this.waveEndTimer <= 0) {
@@ -2461,8 +2492,11 @@ export class Game {
     const camp = this.world.camps[group.gate % this.world.camps.length];
     if (!camp) return;
     let index = 0;
-    for (const [type, count] of Object.entries(group.units)) {
+    let pendingBosses = null;
+    for (const [type, count] of Object.entries(group.pendingBosses ?? group.units)) {
       for (let i = 0; i < count; i++) {
+        const isBoss = UNIT_TYPES[type]?.boss;
+        const rngBefore = isBoss ? this.rng.state : null;
         const angle = this.rng() * Math.PI * 2;
         const radius = 1.1 + this.rng() * 2.6;
         let sx = camp.x + Math.cos(angle) * radius;
@@ -2472,7 +2506,15 @@ export class Game {
           sy = camp.y + rand(this.rng, -1.2, 1.2);
         }
         const u = this.spawnUnit(type, sx, sy, 'enemy');
-        if (!u) continue;
+        if (!u) {
+          if (isBoss) {
+            // Failed retries must not consume the wave's random placement draws.
+            this.rng.restore(rngBefore);
+            pendingBosses ??= {};
+            pendingBosses[type] = (pendingBosses[type] || 0) + 1;
+          }
+          continue;
+        }
         u.eventFlags = [...(group.eventFlags || [])];
         u.spawnGate = group.gate;
         if (this.waveEventActive) {
@@ -2495,6 +2537,7 @@ export class Game {
     if (index > 0) {
       this.addParticles(camp.x, camp.y, 'smoke', 'rgba(89,56,40,ALPHA)', 4, 8, 1.0);
     }
+    return pendingBosses;
   }
 
   completeWave() {
