@@ -1,0 +1,215 @@
+BOSS_SPAWN [{"id":22,"x":27,"y":20,"type":"militia","target":20,"hp":73},{"id":23,"x":24,"y":23,"type":"militia","target":20,"hp":73},{"id":24,"x":21,"y":20,"type":"militia","target":20,"hp":73},{"id":25,"x":24,"y":17,"type":"militia","target":20,"hp":73}]
+TAP version 13
+# Subtest: 完全堵塞的部署重試保留單位編號和模擬 RNG
+ok 1 - 完全堵塞的部署重試保留單位編號和模擬 RNG
+  ---
+  duration_ms: 45.355366
+  type: 'test'
+  ...
+# Subtest: A3-BOSS-ID-01 creates4 registered M infantry with valid hostile orders and ordinary stats
+ok 2 - A3-BOSS-ID-01 creates4 registered M infantry with valid hostile orders and ordinary stats
+  ---
+  duration_ms: 7.120749
+  type: 'test'
+  ...
+# Subtest: extension generates4 at150/180/210 only, caps at3 rounds and does not double spawn per tick
+ok 3 - extension generates4 at150/180/210 only, caps at3 rounds and does not double spawn per tick
+  ---
+  duration_ms: 7.393877
+  type: 'test'
+  ...
+# Subtest: starting wave10 clears wave5 extension counters; warning and each round can occur again
+ok 4 - starting wave10 clears wave5 extension counters; warning and each round can occur again
+  ---
+  duration_ms: 8.720431
+  type: 'test'
+  ...
+# Subtest: Save/Load preserves an already consumed round and seeded later reinforcement spawns
+ok 5 - Save/Load preserves an already consumed round and seeded later reinforcement spawns
+  ---
+  duration_ms: 24.750593
+  type: 'test'
+  ...
+# Subtest: no living Boss cannot create reinforcement units
+ok 6 - no living Boss cannot create reinforcement units
+  ---
+  duration_ms: 5.45012
+  type: 'test'
+  ...
+# Subtest: 部署受阻的末波首領不會被當成擊殺，讀檔後補生一次
+ok 7 - 部署受阻的末波首領不會被當成擊殺，讀檔後補生一次
+  ---
+  duration_ms: 31.747997
+  type: 'test'
+  ...
+# Subtest: 永久受阻的首領仍遵守末波既有失敗時限
+ok 8 - 永久受阻的首領仍遵守末波既有失敗時限
+  ---
+  duration_ms: 7.34313
+  type: 'test'
+  ...
+# Subtest: 同一批普通敵軍不因首領候補而重複生成
+ok 9 - 同一批普通敵軍不因首領候補而重複生成
+  ---
+  duration_ms: 6.598458
+  type: 'test'
+  ...
+# Subtest: 失敗的首領落點抽樣保留亂數，讀檔解堵後與未受阻部署一致
+ok 10 - 失敗的首領落點抽樣保留亂數，讀檔解堵後與未受阻部署一致
+  ---
+  duration_ms: 15.782502
+  type: 'test'
+  ...
+# Subtest: macro matches actual native select hero → G → same core point
+ok 11 - macro matches actual native select hero → G → same core point
+  ---
+  duration_ms: 25.461336
+  type: 'test'
+  ...
+# Subtest: only hero changes: military/workers, resources, HP, skills, both RNG and selection preserved
+ok 12 - only hero changes: military/workers, resources, HP, skills, both RNG and selection preserved
+  ---
+  duration_ms: 8.767351
+  type: 'test'
+  ...
+# Subtest: reject unrescued without changing selection or orders
+ok 13 - reject unrescued without changing selection or orders
+  ---
+  duration_ms: 7.117424
+  type: 'test'
+  ...
+# Subtest: reject missingExpedition without changing selection or orders
+ok 14 - reject missingExpedition without changing selection or orders
+  ---
+  duration_ms: 11.275812
+  type: 'test'
+  ...
+# Subtest: reject deadHero without changing selection or orders
+ok 15 - reject deadHero without changing selection or orders
+  ---
+  duration_ms: 7.662398
+  type: 'test'
+  ...
+# Subtest: reject enemyHero without changing selection or orders
+ok 16 - reject enemyHero without changing selection or orders
+  ---
+  duration_ms: 7.69664
+  type: 'test'
+  ...
+# Subtest: reject missingHero without changing selection or orders
+ok 17 - reject missingHero without changing selection or orders
+  ---
+  duration_ms: 5.394758
+  type: 'test'
+  ...
+# Subtest: reject notHero without changing selection or orders
+ok 18 - reject notHero without changing selection or orders
+  ---
+  duration_ms: 4.584335
+  type: 'test'
+  ...
+# Subtest: reject deadCore without changing selection or orders
+ok 19 - reject deadCore without changing selection or orders
+  ---
+  duration_ms: 4.649903
+  type: 'test'
+  ...
+# Subtest: reject enemyCore without changing selection or orders
+ok 20 - reject enemyCore without changing selection or orders
+  ---
+  duration_ms: 6.750585
+  type: 'test'
+  ...
+# Subtest: reject missingCore without changing selection or orders
+ok 21 - reject missingCore without changing selection or orders
+  ---
+  duration_ms: 6.524056
+  type: 'test'
+  ...
+# Subtest: reject paused without changing selection or orders
+ok 22 - reject paused without changing selection or orders
+  ---
+  duration_ms: 7.070734
+  type: 'test'
+  ...
+# Subtest: reject menu without changing selection or orders
+ok 23 - reject menu without changing selection or orders
+  ---
+  duration_ms: 8.547533
+  type: 'test'
+  ...
+# Subtest: reject placement without changing selection or orders
+ok 24 - reject placement without changing selection or orders
+  ---
+  duration_ms: 5.686814
+  type: 'test'
+  ...
+# Subtest: reject boon without changing selection or orders
+ok 25 - reject boon without changing selection or orders
+  ---
+  duration_ms: 4.664395
+  type: 'test'
+  ...
+# Subtest: reject victory without changing selection or orders
+ok 26 - reject victory without changing selection or orders
+  ---
+  duration_ms: 4.911705
+  type: 'test'
+  ...
+# Subtest: reject defeat without changing selection or orders
+ok 27 - reject defeat without changing selection or orders
+  ---
+  duration_ms: 4.896432
+  type: 'test'
+  ...
+# Subtest: reject blocked without changing selection or orders
+ok 28 - reject blocked without changing selection or orders
+  ---
+  duration_ms: 4.244637
+  type: 'test'
+  ...
+# Subtest: reject noPoint without changing selection or orders
+ok 29 - reject noPoint without changing selection or orders
+  ---
+  duration_ms: 4.833418
+  type: 'test'
+  ...
+# Subtest: successful guard exits native direct control and preserves prior pending mode
+ok 30 - successful guard exits native direct control and preserves prior pending mode
+  ---
+  duration_ms: 5.278294
+  type: 'test'
+  ...
+# Subtest: manual movement wins permanently without reissuing guard
+ok 31 - manual movement wins permanently without reissuing guard
+  ---
+  duration_ms: 40.909071
+  type: 'test'
+  ...
+# Subtest: manual direct control takes over native guard movement
+ok 32 - manual direct control takes over native guard movement
+  ---
+  duration_ms: 21.113112
+  type: 'test'
+  ...
+# Subtest: Save/Load keeps native protectedId without adding automation state
+ok 33 - Save/Load keeps native protectedId without adding automation state
+  ---
+  duration_ms: 9.874657
+  type: 'test'
+  ...
+# Subtest: four locales have complete non-key labels and accurate issued text
+ok 34 - four locales have complete non-key labels and accurate issued text
+  ---
+  duration_ms: 0.350794
+  type: 'test'
+  ...
+1..34
+# tests 34
+# suites 0
+# pass 34
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 502.70434
