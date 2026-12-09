@@ -2963,7 +2963,9 @@ export class Game {
     let index = 0;
     let pendingBosses = null;
     for (const [type, count] of Object.entries(group.pendingBosses ?? group.units)) {
+      const isBoss = UNIT_TYPES[type]?.boss;
       for (let i = 0; i < count; i++) {
+        const rngBefore = isBoss ? this.rng.state : null;
         const angle = this.rng() * Math.PI * 2;
         const radius = 1.1 + this.rng() * 2.6;
         let sx = camp.x + Math.cos(angle) * radius;
@@ -2974,7 +2976,9 @@ export class Game {
         }
         const u = this.spawnUnit(type, sx, sy, 'enemy');
         if (!u) {
-          if (UNIT_TYPES[type]?.boss) {
+          if (isBoss) {
+            // A blocked retry must not advance the placement RNG.
+            this.rng.restore(rngBefore);
             pendingBosses ??= {};
             pendingBosses[type] = (pendingBosses[type] || 0) + 1;
           }

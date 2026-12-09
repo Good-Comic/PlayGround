@@ -48,3 +48,23 @@ test('同一批普通敵軍不因首領候補而重複生成', () => {
   game.updateWave(1);
   assert.equal(game.units.filter(unit => unit.team === 'enemy' && unit.type === 'militia').length, 1);
 });
+
+test('失敗的首領落點抽樣保留亂數，讀檔解堵後與未受阻部署一致', () => {
+  const blocked = blockedBoss();
+  const open = blockedBoss();
+  delete open.spawnUnit;
+  const before = [blocked.nextId, blocked.rng.state >>> 0];
+  blocked.updateWave(1);
+  blocked.updateWave(1);
+  assert.deepEqual([blocked.nextId, blocked.rng.state >>> 0], before);
+
+  const loaded = new Game();
+  loaded.restore(JSON.parse(JSON.stringify(blocked.snapshot())));
+  loaded.updateWave(1);
+  open.updateWave(1);
+  const arrival = game => {
+    const boss = game.bossAlive;
+    return [boss.id, boss.x, boss.y, game.rng.state >>> 0];
+  };
+  assert.deepEqual(arrival(loaded), arrival(open));
+});
