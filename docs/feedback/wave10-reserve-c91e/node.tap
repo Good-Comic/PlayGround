@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: 城心只收本次30HP費用，同秒連點無效，零時刻亦受限
+ok 1 - 城心只收本次30HP費用，同秒連點無效，零時刻亦受限
+  ---
+  duration_ms: 38.898231
+  type: 'test'
+  ...
+# Subtest: 木材只夠本批仍可修，波斯加價與不足費用不扣款
+ok 2 - 木材只夠本批仍可修，波斯加價與不足費用不扣款
+  ---
+  duration_ms: 29.332668
+  type: 'test'
+  ...
+# Subtest: 尾數及一般建築按實際補血計價，拒絕敵軍／死者／未完工
+ok 3 - 尾數及一般建築按實際補血計價，拒絕敵軍／死者／未完工
+  ---
+  duration_ms: 5.855596
+  type: 'test'
+  ...
+# Subtest: 存讀保留城心節流，舊存檔無此欄位仍可讀
+ok 4 - 存讀保留城心節流，舊存檔無此欄位仍可讀
+  ---
+  duration_ms: 29.408321
+  type: 'test'
+  ...
+# Subtest: 四語維修入口、所有城心生產項目不被六格上限遮掉
+ok 5 - 四語維修入口、所有城心生產項目不被六格上限遮掉
+  ---
+  duration_ms: 23.982389
+  type: 'test'
+  ...
+# Subtest: 讀取維修方案及四語HUD不消耗任一RNG，手動維修不新增自動行為
+ok 6 - 讀取維修方案及四語HUD不消耗任一RNG，手動維修不新增自動行為
+  ---
+  duration_ms: 22.413042
+  type: 'test'
+  ...
+# Subtest: 城心跨時代多頁生產完整可達，維修與升級不擠掉兵種
+ok 7 - 城心跨時代多頁生產完整可達，維修與升級不擠掉兵種
+  ---
+  duration_ms: 11.591321
+  type: 'test'
+  ...
+# Subtest: 手動佇列完成後的剩餘保護期讀檔不丟失，到原期限才恢復自動訓練
+ok 8 - 手動佇列完成後的剩餘保護期讀檔不丟失，到原期限才恢復自動訓練
+  ---
+  duration_ms: 17.474008
+  type: 'test'
+  ...
+# Subtest: 暫停及再次存讀不重置剩餘保護期，不改RNG
+ok 9 - 暫停及再次存讀不重置剩餘保護期，不改RNG
+  ---
+  duration_ms: 61.537
+  type: 'test'
+  ...
+# Subtest: 舊存檔缺欄位與非有限／負值不虛構新保護期
+ok 10 - 舊存檔缺欄位與非有限／負值不虛構新保護期
+  ---
+  duration_ms: 52.981528
+  type: 'test'
+  ...
+# Subtest: 生產狀態遵守預算與手動優先，不改支出或規則 / status reflects reserves and manual priority without changing spending rules
+ok 11 - 生產狀態遵守預算與手動優先，不改支出或規則 / status reflects reserves and manual priority without changing spending rules
+  ---
+  duration_ms: 5.321456
+  type: 'test'
+  ...
+# Subtest: 解除預留後按原生流程續產，佇列上限如實顯示 / production resumes after releasing reserves and reports queue limit
+ok 12 - 解除預留後按原生流程續產，佇列上限如實顯示 / production resumes after releasing reserves and reports queue limit
+  ---
+  duration_ms: 4.844804
+  type: 'test'
+  ...
+# Subtest: 目標數包含其他建築佇列，不能誤報可生產 / targets include other producer queues
+ok 13 - 目標數包含其他建築佇列，不能誤報可生產 / targets include other producer queues
+  ---
+  duration_ms: 4.966416
+  type: 'test'
+  ...
+# Subtest: 停用、施工及人口阻塞可區分，解除人口後恢復 / distinguish disabled construction and population gates
+ok 14 - 停用、施工及人口阻塞可區分，解除人口後恢復 / distinguish disabled construction and population gates
+  ---
+  duration_ms: 5.598831
+  type: 'test'
+  ...
+# Subtest: 讀取狀態不改存檔、時間或RNG；讀檔後一致 / status reads preserve snapshot time and RNG and survive save/load
+ok 15 - 讀取狀態不改存檔、時間或RNG；讀檔後一致 / status reads preserve snapshot time and RNG and survive save/load
+  ---
+  duration_ms: 11.85177
+  type: 'test'
+  ...
+# Subtest: 軍事總管摘要保留真正卡住的預算或待補人口
+ok 16 - 軍事總管摘要保留真正卡住的預算或待補人口
+  ---
+  duration_ms: 4.647198
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 476.373252
