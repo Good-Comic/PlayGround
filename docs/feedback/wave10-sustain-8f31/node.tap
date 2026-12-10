@@ -1,0 +1,142 @@
+TAP version 13
+# Subtest: 部署受阻的末波首領不會被當成擊殺，讀檔後補生一次
+ok 1 - 部署受阻的末波首領不會被當成擊殺，讀檔後補生一次
+  ---
+  duration_ms: 44.494778
+  type: 'test'
+  ...
+# Subtest: 永久受阻的首領仍遵守末波既有失敗時限
+ok 2 - 永久受阻的首領仍遵守末波既有失敗時限
+  ---
+  duration_ms: 16.662411
+  type: 'test'
+  ...
+# Subtest: 同一批普通敵軍不因首領候補而重複生成
+ok 3 - 同一批普通敵軍不因首領候補而重複生成
+  ---
+  duration_ms: 14.9501
+  type: 'test'
+  ...
+# Subtest: 失敗的首領落點抽樣保留亂數，讀檔解堵後與未受阻部署一致
+ok 4 - 失敗的首領落點抽樣保留亂數，讀檔解堵後與未受阻部署一致
+  ---
+  duration_ms: 37.06072
+  type: 'test'
+  ...
+# Subtest: 城心只收本次30HP費用，同秒連點無效，零時刻亦受限
+ok 5 - 城心只收本次30HP費用，同秒連點無效，零時刻亦受限
+  ---
+  duration_ms: 8.706862
+  type: 'test'
+  ...
+# Subtest: 木材只夠本批仍可修，波斯加價與不足費用不扣款
+ok 6 - 木材只夠本批仍可修，波斯加價與不足費用不扣款
+  ---
+  duration_ms: 21.485204
+  type: 'test'
+  ...
+# Subtest: 尾數及一般建築按實際補血計價，拒絕敵軍／死者／未完工
+ok 7 - 尾數及一般建築按實際補血計價，拒絕敵軍／死者／未完工
+  ---
+  duration_ms: 8.752941
+  type: 'test'
+  ...
+# Subtest: 存讀保留城心節流，舊存檔無此欄位仍可讀
+ok 8 - 存讀保留城心節流，舊存檔無此欄位仍可讀
+  ---
+  duration_ms: 19.806153
+  type: 'test'
+  ...
+# Subtest: 四語維修入口、所有城心生產項目不被六格上限遮掉
+ok 9 - 四語維修入口、所有城心生產項目不被六格上限遮掉
+  ---
+  duration_ms: 5.534097
+  type: 'test'
+  ...
+# Subtest: 讀取維修方案及四語HUD不消耗任一RNG，手動維修不新增自動行為
+ok 10 - 讀取維修方案及四語HUD不消耗任一RNG，手動維修不新增自動行為
+  ---
+  duration_ms: 5.620296
+  type: 'test'
+  ...
+# Subtest: 城心跨時代多頁生產完整可達，維修與升級不擠掉兵種
+ok 11 - 城心跨時代多頁生產完整可達，維修與升級不擠掉兵種
+  ---
+  duration_ms: 4.956033
+  type: 'test'
+  ...
+# Subtest: 手動佇列完成後的剩餘保護期讀檔不丟失，到原期限才恢復自動訓練
+ok 12 - 手動佇列完成後的剩餘保護期讀檔不丟失，到原期限才恢復自動訓練
+  ---
+  duration_ms: 9.125829
+  type: 'test'
+  ...
+# Subtest: 暫停及再次存讀不重置剩餘保護期，不改RNG
+ok 13 - 暫停及再次存讀不重置剩餘保護期，不改RNG
+  ---
+  duration_ms: 16.533849
+  type: 'test'
+  ...
+# Subtest: 舊存檔缺欄位與非有限／負值不虛構新保護期
+ok 14 - 舊存檔缺欄位與非有限／負值不虛構新保護期
+  ---
+  duration_ms: 35.270462
+  type: 'test'
+  ...
+# Subtest: 生產狀態遵守預算與手動優先，不改支出或規則 / status reflects reserves and manual priority without changing spending rules
+ok 15 - 生產狀態遵守預算與手動優先，不改支出或規則 / status reflects reserves and manual priority without changing spending rules
+  ---
+  duration_ms: 3.771821
+  type: 'test'
+  ...
+# Subtest: 解除預留後按原生流程續產，佇列上限如實顯示 / production resumes after releasing reserves and reports queue limit
+ok 16 - 解除預留後按原生流程續產，佇列上限如實顯示 / production resumes after releasing reserves and reports queue limit
+  ---
+  duration_ms: 3.164503
+  type: 'test'
+  ...
+# Subtest: 目標數包含其他建築佇列，不能誤報可生產 / targets include other producer queues
+ok 17 - 目標數包含其他建築佇列，不能誤報可生產 / targets include other producer queues
+  ---
+  duration_ms: 4.555633
+  type: 'test'
+  ...
+# Subtest: 停用、施工及人口阻塞可區分，解除人口後恢復 / distinguish disabled construction and population gates
+ok 18 - 停用、施工及人口阻塞可區分，解除人口後恢復 / distinguish disabled construction and population gates
+  ---
+  duration_ms: 13.250838
+  type: 'test'
+  ...
+# Subtest: 讀取狀態不改存檔、時間或RNG；讀檔後一致 / status reads preserve snapshot time and RNG and survive save/load
+ok 19 - 讀取狀態不改存檔、時間或RNG；讀檔後一致 / status reads preserve snapshot time and RNG and survive save/load
+  ---
+  duration_ms: 69.673566
+  type: 'test'
+  ...
+# Subtest: 軍事總管摘要保留真正卡住的預算或待補人口
+ok 20 - 軍事總管摘要保留真正卡住的預算或待補人口
+  ---
+  duration_ms: 15.81929
+  type: 'test'
+  ...
+# Subtest: 維修文字去除浮點長尾，小於0.01仍標示正數，整數不添零
+ok 21 - 維修文字去除浮點長尾，小於0.01仍標示正數，整數不添零
+  ---
+  duration_ms: 0.328852
+  type: 'test'
+  ...
+# Subtest: 顯示取整不改真實HP、費用、模擬時間或RNG
+ok 22 - 顯示取整不改真實HP、費用、模擬時間或RNG
+  ---
+  duration_ms: 10.130261
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 451.426299
