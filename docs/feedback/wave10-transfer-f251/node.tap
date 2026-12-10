@@ -1,0 +1,286 @@
+TAP version 13
+# Subtest: 城心只收本次30HP費用，同秒連點無效，零時刻亦受限
+ok 1 - 城心只收本次30HP費用，同秒連點無效，零時刻亦受限
+  ---
+  duration_ms: 34.221698
+  type: 'test'
+  ...
+# Subtest: 木材只夠本批仍可修，波斯加價與不足費用不扣款
+ok 2 - 木材只夠本批仍可修，波斯加價與不足費用不扣款
+  ---
+  duration_ms: 34.94899
+  type: 'test'
+  ...
+# Subtest: 尾數及一般建築按實際補血計價，拒絕敵軍／死者／未完工
+ok 3 - 尾數及一般建築按實際補血計價，拒絕敵軍／死者／未完工
+  ---
+  duration_ms: 10.141672
+  type: 'test'
+  ...
+# Subtest: 存讀保留城心節流，舊存檔無此欄位仍可讀
+ok 4 - 存讀保留城心節流，舊存檔無此欄位仍可讀
+  ---
+  duration_ms: 55.308033
+  type: 'test'
+  ...
+# Subtest: 四語維修入口、所有城心生產項目不被六格上限遮掉
+ok 5 - 四語維修入口、所有城心生產項目不被六格上限遮掉
+  ---
+  duration_ms: 6.24152
+  type: 'test'
+  ...
+# Subtest: 讀取維修方案及四語HUD不消耗任一RNG，手動維修不新增自動行為
+ok 6 - 讀取維修方案及四語HUD不消耗任一RNG，手動維修不新增自動行為
+  ---
+  duration_ms: 5.364831
+  type: 'test'
+  ...
+# Subtest: 城心跨時代多頁生產完整可達，維修與升級不擠掉兵種
+ok 7 - 城心跨時代多頁生產完整可達，維修與升級不擠掉兵種
+  ---
+  duration_ms: 22.509797
+  type: 'test'
+  ...
+# Subtest: actual selected manual damage is reported; overkill clamps to remaining HP
+ok 8 - actual selected manual damage is reported; overkill clamps to remaining HP
+  ---
+  duration_ms: 22.163888
+  type: 'test'
+  ...
+# Subtest: a command or projectile launch alone is not a damage result
+ok 9 - a command or projectile launch alone is not a damage result
+  ---
+  duration_ms: 15.727155
+  type: 'test'
+  ...
+# Subtest: unselected, automatic, hidden, friendly and zero-HP-loss events do not claim success
+ok 10 - unselected, automatic, hidden, friendly and zero-HP-loss events do not claim success
+  ---
+  duration_ms: 19.345559
+  type: 'test'
+  ...
+# Subtest: observer preserves native snapshot, RNG and return value
+ok 11 - observer preserves native snapshot, RNG and return value
+  ---
+  duration_ms: 12.077925
+  type: 'test'
+  ...
+# Subtest: readback expires in simulation time and clears on selection/world replacement
+ok 12 - readback expires in simulation time and clears on selection/world replacement
+  ---
+  duration_ms: 13.267887
+  type: 'test'
+  ...
+# Subtest: all four locales describe observed hits and kills without command-success wording
+ok 13 - all four locales describe observed hits and kills without command-success wording
+  ---
+  duration_ms: 0.377146
+  type: 'test'
+  ...
+# Subtest: native damage return values and exceptions are preserved, with one dispatch
+ok 14 - native damage return values and exceptions are preserved, with one dispatch
+  ---
+  duration_ms: 8.971931
+  type: 'test'
+  ...
+# Subtest: 自動發射的飛箭在人工集火後命中，不冒稱由後發命令造成
+ok 15 - 自動發射的飛箭在人工集火後命中，不冒稱由後發命令造成
+  ---
+  duration_ms: 4.780937
+  type: 'test'
+  ...
+# Subtest: 人工集火後發射的箭可在新版存檔續讀後證實命中
+ok 16 - 人工集火後發射的箭可在新版存檔續讀後證實命中
+  ---
+  duration_ms: 8.710262
+  type: 'test'
+  ...
+# Subtest: 已選戰士只取目前正式軍隊實體交集，死亡／舊實體／英雄／村民／支援兵不混入
+ok 17 - 已選戰士只取目前正式軍隊實體交集，死亡／舊實體／英雄／村民／支援兵不混入
+  ---
+  duration_ms: 7.542613
+  type: 'test'
+  ...
+# Subtest: 可用情境回傳原生同實體命中點；重讀不消耗模擬或視覺RNG及快照
+ok 18 - 可用情境回傳原生同實體命中點；重讀不消耗模擬或視覺RNG及快照
+  ---
+  duration_ms: 7.155963
+  type: 'test'
+  ...
+# Subtest: 人工攻擊與同點原生右鍵完整快照、全部命令欄位、一次音效與標記一致
+ok 19 - 人工攻擊與同點原生右鍵完整快照、全部命令欄位、一次音效與標記一致
+  ---
+  duration_ms: 9.760012
+  type: 'test'
+  ...
+# Subtest: 只對點擊當下選兵發令，保留未選兵、英雄、村民、相機及持續按鍵
+ok 20 - 只對點擊當下選兵發令，保留未選兵、英雄、村民、相機及持續按鍵
+  ---
+  duration_ms: 6.655319
+  type: 'test'
+  ...
+# Subtest: 重複選取同戰士只計一個實體，仍只發送一次原生命令
+ok 21 - 重複選取同戰士只計一個實體，仍只發送一次原生命令
+  ---
+  duration_ms: 4.076268
+  type: 'test'
+  ...
+# Subtest: 空選、混選、死選、支援兵、英雄直控及同ID舊戰士一律拒絕，不暗選全軍
+ok 22 - 空選、混選、死選、支援兵、英雄直控及同ID舊戰士一律拒絕，不暗選全軍
+  ---
+  duration_ms: 53.122679
+  type: 'test'
+  ...
+# Subtest: 西班牙原生可攻擊村民仍不被本入口納入已選正式戰士
+ok 23 - 西班牙原生可攻擊村民仍不被本入口納入已選正式戰士
+  ---
+  duration_ms: 9.537109
+  type: 'test'
+  ...
+# Subtest: 暫停、面板阻擋、施工、選卡、結算與選單先拒絕，三個入口零命令且不查視野
+ok 24 - 暫停、面板阻擋、施工、選卡、結算與選單先拒絕，三個入口零命令且不查視野
+  ---
+  duration_ms: 49.415505
+  type: 'test'
+  ...
+# Subtest: 死亡、轉陣營、移出世界、空目標與霧中目標都不讀座標、不發令或移相機
+ok 25 - 死亡、轉陣營、移出世界、空目標與霧中目標都不讀座標、不發令或移相機
+  ---
+  duration_ms: 28.553963
+  type: 'test'
+  ...
+# Subtest: 正式沙暴視野縮減會即時禁用，恢復視野後才可再下人工命令
+ok 26 - 正式沙暴視野縮減會即時禁用，恢復視野後才可再下人工命令
+  ---
+  duration_ms: 4.614266
+  type: 'test'
+  ...
+# Subtest: 第一個點被Canvas檢查拒絕可用原生offset，不繞過命中判定
+ok 27 - 第一個點被Canvas檢查拒絕可用原生offset，不繞過命中判定
+  ---
+  duration_ms: 4.727039
+  type: 'test'
+  ...
+# Subtest: 所有Canvas點拒絕時零pick與零命令，保留armed模式及快照
+ok 28 - 所有Canvas點拒絕時零pick與零命令，保留armed模式及快照
+  ---
+  duration_ms: 5.66054
+  type: 'test'
+  ...
+# Subtest: 原生pick被同位置其他敵軍擋住時不改打其他敵軍、不退回移動
+ok 29 - 原生pick被同位置其他敵軍擋住時不改打其他敵軍、不退回移動
+  ---
+  duration_ms: 5.696051
+  type: 'test'
+  ...
+# Subtest: 派送前第二次pick改變就停止，不嘗試其他點、其他目標或原生移動
+ok 30 - 派送前第二次pick改變就停止，不嘗試其他點、其他目標或原生移動
+  ---
+  duration_ms: 7.173188
+  type: 'test'
+  ...
+# Subtest: 原生音效例外直接傳出且只呼叫一次，已清armed模式，不恢復或重試命令
+ok 31 - 原生音效例外直接傳出且只呼叫一次，已清armed模式，不恢復或重試命令
+  ---
+  duration_ms: 4.642897
+  type: 'test'
+  ...
+# Subtest: 原生命令沒有完成指定target的manualAttack時回失敗，不補發命令
+ok 32 - 原生命令沒有完成指定target的manualAttack時回失敗，不補發命令
+  ---
+  duration_ms: 4.512168
+  type: 'test'
+  ...
+# Subtest: 後續人工原生移動與停止立即覆寫，不因重讀情境或查看而搶回舊目標
+ok 33 - 後續人工原生移動與停止立即覆寫，不因重讀情境或查看而搶回舊目標
+  ---
+  duration_ms: 7.777903
+  type: 'test'
+  ...
+# Subtest: 原生Save／Load使用新目標實體；同ID舊參考拒絕、新實體可攻擊與查看
+ok 34 - 原生Save／Load使用新目標實體；同ID舊參考拒絕、新實體可攻擊與查看
+  ---
+  duration_ms: 21.966602
+  type: 'test'
+  ...
+# Subtest: 目前世界的可見敵軍建築也走原生命中與一次命令，查看定位建築中心
+ok 35 - 目前世界的可見敵軍建築也走原生命中與一次命令，查看定位建築中心
+  ---
+  duration_ms: 7.477749
+  type: 'test'
+  ...
+# Subtest: 原生focusAt只設定目標而非瞬移；查看中心會保留該緩動語義
+ok 36 - 原生focusAt只設定目標而非瞬移；查看中心會保留該緩動語義
+  ---
+  duration_ms: 7.255337
+  type: 'test'
+  ...
+# Subtest: 窄窗與寬窗中心被HUD擋住可上移，依原生目標縮放計算偏移且不改縮放
+ok 37 - 窄窗與寬窗中心被HUD擋住可上移，依原生目標縮放計算偏移且不改縮放
+  ---
+  duration_ms: 20.773826
+  type: 'test'
+  ...
+# Subtest: 窄窗尚在縮小時以最終targetZoom偏移，保留原生兩軸與縮放緩動
+ok 38 - 窄窗尚在縮小時以最終targetZoom偏移，保留原生兩軸與縮放緩動
+  ---
+  duration_ms: 4.822677
+  type: 'test'
+  ...
+# Subtest: 中心與上方都被擋可選右上free spot，原生相機兩軸緩動後落在合法點
+ok 39 - 中心與上方都被擋可選右上free spot，原生相機兩軸緩動後落在合法點
+  ---
+  duration_ms: 11.474151
+  type: 'test'
+  ...
+# Subtest: 查看找不到free spot完全不動相機、不下命令、不清armed模式
+ok 40 - 查看找不到free spot完全不動相機、不下命令、不清armed模式
+  ---
+  duration_ms: 15.13658
+  type: 'test'
+  ...
+# Subtest: 英雄直控拒絕查看，不取代追蹤相機或讀取Canvas位置
+ok 41 - 英雄直控拒絕查看，不取代追蹤相機或讀取Canvas位置
+  ---
+  duration_ms: 14.857126
+  type: 'test'
+  ...
+# Subtest: 人工查看不要求選兵，空選及混選保留原狀，也不改hero／keys／orderMode
+ok 42 - 人工查看不要求選兵，空選及混選保留原狀，也不改hero／keys／orderMode
+  ---
+  duration_ms: 28.443723
+  type: 'test'
+  ...
+# Subtest: 查看只更新相機目標；後續每幀不再讀Canvas配置，也不消耗模擬或視覺RNG
+ok 43 - 查看只更新相機目標；後續每幀不再讀Canvas配置，也不消耗模擬或視覺RNG
+  ---
+  duration_ms: 3.625065
+  type: 'test'
+  ...
+# Subtest: 無效視口或目標縮放回noPoint，不將NaN或Infinity寫入相機
+ok 44 - 無效視口或目標縮放回noPoint，不將NaN或Infinity寫入相機
+  ---
+  duration_ms: 16.458893
+  type: 'test'
+  ...
+# Subtest: 原生相機邊界無法容納任何free spot時回noPoint，不製造緩動後被裁掉的假定位
+ok 45 - 原生相機邊界無法容納任何free spot時回noPoint，不製造緩動後被裁掉的假定位
+  ---
+  duration_ms: 5.282513
+  type: 'test'
+  ...
+# Subtest: 原生focusAt例外傳出，不發令或建立持續相機工作
+ok 46 - 原生focusAt例外傳出，不發令或建立持續相機工作
+  ---
+  duration_ms: 15.30878
+  type: 'test'
+  ...
+1..46
+# tests 46
+# suites 0
+# pass 46
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 745.59181
