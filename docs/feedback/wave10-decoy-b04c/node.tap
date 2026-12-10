@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: idle and held noncombat decoys do not auto-acquire enemy targets
+ok 1 - idle and held noncombat decoys do not auto-acquire enemy targets
+  ---
+  duration_ms: 83.309332
+  type: 'test'
+  ...
+# Subtest: damage does not make a decoy attempt retaliation but still hurts it
+ok 2 - damage does not make a decoy attempt retaliation but still hurts it
+  ---
+  duration_ms: 8.229767
+  type: 'test'
+  ...
+# Subtest: ordinary stationary military still acquires and retaliates
+ok 3 - ordinary stationary military still acquires and retaliates
+  ---
+  duration_ms: 5.573164
+  type: 'test'
+  ...
+# Subtest: legacy decoy attack state clears stale target and manual flag
+ok 4 - legacy decoy attack state clears stale target and manual flag
+  ---
+  duration_ms: 20.919713
+  type: 'test'
+  ...
+# Subtest: restored legacy noncombat attack state is cleared without changing health
+ok 5 - restored legacy noncombat attack state is cleared without changing health
+  ---
+  duration_ms: 45.622574
+  type: 'test'
+  ...
+# Subtest: 手動佇列完成後的剩餘保護期讀檔不丟失，到原期限才恢復自動訓練
+ok 6 - 手動佇列完成後的剩餘保護期讀檔不丟失，到原期限才恢復自動訓練
+  ---
+  duration_ms: 18.669498
+  type: 'test'
+  ...
+# Subtest: 暫停及再次存讀不重置剩餘保護期，不改RNG
+ok 7 - 暫停及再次存讀不重置剩餘保護期，不改RNG
+  ---
+  duration_ms: 69.5868
+  type: 'test'
+  ...
+# Subtest: 舊存檔缺欄位與非有限／負值不虛構新保護期
+ok 8 - 舊存檔缺欄位與非有限／負值不虛構新保護期
+  ---
+  duration_ms: 42.97142
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 402.708732
