@@ -1,0 +1,124 @@
+TAP version 13
+# Subtest: 城心只收本次30HP費用，同秒連點無效，零時刻亦受限
+ok 1 - 城心只收本次30HP費用，同秒連點無效，零時刻亦受限
+  ---
+  duration_ms: 58.870961
+  type: 'test'
+  ...
+# Subtest: 木材只夠本批仍可修，波斯加價與不足費用不扣款
+ok 2 - 木材只夠本批仍可修，波斯加價與不足費用不扣款
+  ---
+  duration_ms: 33.524282
+  type: 'test'
+  ...
+# Subtest: 尾數及一般建築按實際補血計價，拒絕敵軍／死者／未完工
+ok 3 - 尾數及一般建築按實際補血計價，拒絕敵軍／死者／未完工
+  ---
+  duration_ms: 6.088792
+  type: 'test'
+  ...
+# Subtest: 存讀保留城心節流，舊存檔無此欄位仍可讀
+ok 4 - 存讀保留城心節流，舊存檔無此欄位仍可讀
+  ---
+  duration_ms: 26.037397
+  type: 'test'
+  ...
+# Subtest: 四語維修入口、所有城心生產項目不被六格上限遮掉
+ok 5 - 四語維修入口、所有城心生產項目不被六格上限遮掉
+  ---
+  duration_ms: 7.809267
+  type: 'test'
+  ...
+# Subtest: 讀取維修方案及四語HUD不消耗任一RNG，手動維修不新增自動行為
+ok 6 - 讀取維修方案及四語HUD不消耗任一RNG，手動維修不新增自動行為
+  ---
+  duration_ms: 6.765425
+  type: 'test'
+  ...
+# Subtest: 城心跨時代多頁生產完整可達，維修與升級不擠掉兵種
+ok 7 - 城心跨時代多頁生產完整可達，維修與升級不擠掉兵種
+  ---
+  duration_ms: 25.107356
+  type: 'test'
+  ...
+# Subtest: actual selected manual damage is reported; overkill clamps to remaining HP
+ok 8 - actual selected manual damage is reported; overkill clamps to remaining HP
+  ---
+  duration_ms: 27.367248
+  type: 'test'
+  ...
+# Subtest: a command or projectile launch alone is not a damage result
+ok 9 - a command or projectile launch alone is not a damage result
+  ---
+  duration_ms: 17.55318
+  type: 'test'
+  ...
+# Subtest: unselected, automatic, hidden, friendly and zero-HP-loss events do not claim success
+ok 10 - unselected, automatic, hidden, friendly and zero-HP-loss events do not claim success
+  ---
+  duration_ms: 66.102379
+  type: 'test'
+  ...
+# Subtest: observer preserves native snapshot, RNG and return value
+ok 11 - observer preserves native snapshot, RNG and return value
+  ---
+  duration_ms: 11.939639
+  type: 'test'
+  ...
+# Subtest: readback expires in simulation time and clears on selection/world replacement
+ok 12 - readback expires in simulation time and clears on selection/world replacement
+  ---
+  duration_ms: 16.13645
+  type: 'test'
+  ...
+# Subtest: all four locales describe observed hits and kills without command-success wording
+ok 13 - all four locales describe observed hits and kills without command-success wording
+  ---
+  duration_ms: 0.371947
+  type: 'test'
+  ...
+# Subtest: native damage return values and exceptions are preserved, with one dispatch
+ok 14 - native damage return values and exceptions are preserved, with one dispatch
+  ---
+  duration_ms: 12.445015
+  type: 'test'
+  ...
+# Subtest: 自動發射的飛箭在人工集火後命中，不冒稱由後發命令造成
+ok 15 - 自動發射的飛箭在人工集火後命中，不冒稱由後發命令造成
+  ---
+  duration_ms: 5.73877
+  type: 'test'
+  ...
+# Subtest: 人工集火後發射的箭可在新版存檔續讀後證實命中
+ok 16 - 人工集火後發射的箭可在新版存檔續讀後證實命中
+  ---
+  duration_ms: 12.720898
+  type: 'test'
+  ...
+# Subtest: 手動佇列完成後的剩餘保護期讀檔不丟失，到原期限才恢復自動訓練
+ok 17 - 手動佇列完成後的剩餘保護期讀檔不丟失，到原期限才恢復自動訓練
+  ---
+  duration_ms: 12.757583
+  type: 'test'
+  ...
+# Subtest: 暫停及再次存讀不重置剩餘保護期，不改RNG
+ok 18 - 暫停及再次存讀不重置剩餘保護期，不改RNG
+  ---
+  duration_ms: 14.958517
+  type: 'test'
+  ...
+# Subtest: 舊存檔缺欄位與非有限／負值不虛構新保護期
+ok 19 - 舊存檔缺欄位與非有限／負值不虛構新保護期
+  ---
+  duration_ms: 32.46046
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 587.731644
