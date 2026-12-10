@@ -1,0 +1,263 @@
+BOSS_SPAWN [{"id":22,"x":27,"y":20,"type":"militia","target":20,"hp":73},{"id":23,"x":24,"y":23,"type":"militia","target":20,"hp":73},{"id":24,"x":21,"y":20,"type":"militia","target":20,"hp":73},{"id":25,"x":24,"y":17,"type":"militia","target":20,"hp":73}]
+TAP version 13
+# Subtest: A3-BOSS-ID-01 creates4 registered M infantry with valid hostile orders and ordinary stats
+ok 1 - A3-BOSS-ID-01 creates4 registered M infantry with valid hostile orders and ordinary stats
+  ---
+  duration_ms: 26.936259
+  type: 'test'
+  ...
+# Subtest: extension generates4 at150/180/210 only, caps at3 rounds and does not double spawn per tick
+ok 2 - extension generates4 at150/180/210 only, caps at3 rounds and does not double spawn per tick
+  ---
+  duration_ms: 28.536773
+  type: 'test'
+  ...
+# Subtest: starting wave10 clears wave5 extension counters; warning and each round can occur again
+ok 3 - starting wave10 clears wave5 extension counters; warning and each round can occur again
+  ---
+  duration_ms: 15.860181
+  type: 'test'
+  ...
+# Subtest: Save/Load preserves an already consumed round and seeded later reinforcement spawns
+ok 4 - Save/Load preserves an already consumed round and seeded later reinforcement spawns
+  ---
+  duration_ms: 90.635721
+  type: 'test'
+  ...
+# Subtest: no living Boss cannot create reinforcement units
+ok 5 - no living Boss cannot create reinforcement units
+  ---
+  duration_ms: 8.94958
+  type: 'test'
+  ...
+# Subtest: 部署受阻的末波首領不會被當成擊殺，讀檔後補生一次
+ok 6 - 部署受阻的末波首領不會被當成擊殺，讀檔後補生一次
+  ---
+  duration_ms: 33.317249
+  type: 'test'
+  ...
+# Subtest: 永久受阻的首領仍遵守末波既有失敗時限
+ok 7 - 永久受阻的首領仍遵守末波既有失敗時限
+  ---
+  duration_ms: 16.697202
+  type: 'test'
+  ...
+# Subtest: 同一批普通敵軍不因首領候補而重複生成
+ok 8 - 同一批普通敵軍不因首領候補而重複生成
+  ---
+  duration_ms: 4.652666
+  type: 'test'
+  ...
+# Subtest: 失敗的首領落點抽樣保留亂數，讀檔解堵後與未受阻部署一致
+ok 9 - 失敗的首領落點抽樣保留亂數，讀檔解堵後與未受阻部署一致
+  ---
+  duration_ms: 14.651254
+  type: 'test'
+  ...
+# Subtest: macro matches actual native select hero → G → same core point
+ok 10 - macro matches actual native select hero → G → same core point
+  ---
+  duration_ms: 28.33475
+  type: 'test'
+  ...
+# Subtest: only hero changes: military/workers, resources, HP, skills, both RNG and selection preserved
+ok 11 - only hero changes: military/workers, resources, HP, skills, both RNG and selection preserved
+  ---
+  duration_ms: 8.058777
+  type: 'test'
+  ...
+# Subtest: reject unrescued without changing selection or orders
+ok 12 - reject unrescued without changing selection or orders
+  ---
+  duration_ms: 8.778645
+  type: 'test'
+  ...
+# Subtest: reject missingExpedition without changing selection or orders
+ok 13 - reject missingExpedition without changing selection or orders
+  ---
+  duration_ms: 7.98606
+  type: 'test'
+  ...
+# Subtest: reject deadHero without changing selection or orders
+ok 14 - reject deadHero without changing selection or orders
+  ---
+  duration_ms: 7.094736
+  type: 'test'
+  ...
+# Subtest: reject enemyHero without changing selection or orders
+ok 15 - reject enemyHero without changing selection or orders
+  ---
+  duration_ms: 5.173854
+  type: 'test'
+  ...
+# Subtest: reject missingHero without changing selection or orders
+ok 16 - reject missingHero without changing selection or orders
+  ---
+  duration_ms: 4.535079
+  type: 'test'
+  ...
+# Subtest: reject notHero without changing selection or orders
+ok 17 - reject notHero without changing selection or orders
+  ---
+  duration_ms: 5.742395
+  type: 'test'
+  ...
+# Subtest: reject deadCore without changing selection or orders
+ok 18 - reject deadCore without changing selection or orders
+  ---
+  duration_ms: 4.518735
+  type: 'test'
+  ...
+# Subtest: reject enemyCore without changing selection or orders
+ok 19 - reject enemyCore without changing selection or orders
+  ---
+  duration_ms: 7.511179
+  type: 'test'
+  ...
+# Subtest: reject missingCore without changing selection or orders
+ok 20 - reject missingCore without changing selection or orders
+  ---
+  duration_ms: 7.460163
+  type: 'test'
+  ...
+# Subtest: reject paused without changing selection or orders
+ok 21 - reject paused without changing selection or orders
+  ---
+  duration_ms: 6.926835
+  type: 'test'
+  ...
+# Subtest: reject menu without changing selection or orders
+ok 22 - reject menu without changing selection or orders
+  ---
+  duration_ms: 8.118748
+  type: 'test'
+  ...
+# Subtest: reject placement without changing selection or orders
+ok 23 - reject placement without changing selection or orders
+  ---
+  duration_ms: 5.68558
+  type: 'test'
+  ...
+# Subtest: reject boon without changing selection or orders
+ok 24 - reject boon without changing selection or orders
+  ---
+  duration_ms: 5.26421
+  type: 'test'
+  ...
+# Subtest: reject victory without changing selection or orders
+ok 25 - reject victory without changing selection or orders
+  ---
+  duration_ms: 4.70947
+  type: 'test'
+  ...
+# Subtest: reject defeat without changing selection or orders
+ok 26 - reject defeat without changing selection or orders
+  ---
+  duration_ms: 4.226878
+  type: 'test'
+  ...
+# Subtest: reject blocked without changing selection or orders
+ok 27 - reject blocked without changing selection or orders
+  ---
+  duration_ms: 5.792409
+  type: 'test'
+  ...
+# Subtest: reject noPoint without changing selection or orders
+ok 28 - reject noPoint without changing selection or orders
+  ---
+  duration_ms: 4.85616
+  type: 'test'
+  ...
+# Subtest: successful guard exits native direct control and preserves prior pending mode
+ok 29 - successful guard exits native direct control and preserves prior pending mode
+  ---
+  duration_ms: 4.660537
+  type: 'test'
+  ...
+# Subtest: manual movement wins permanently without reissuing guard
+ok 30 - manual movement wins permanently without reissuing guard
+  ---
+  duration_ms: 46.435711
+  type: 'test'
+  ...
+# Subtest: manual direct control takes over native guard movement
+ok 31 - manual direct control takes over native guard movement
+  ---
+  duration_ms: 25.878639
+  type: 'test'
+  ...
+# Subtest: Save/Load keeps native protectedId without adding automation state
+ok 32 - Save/Load keeps native protectedId without adding automation state
+  ---
+  duration_ms: 13.826822
+  type: 'test'
+  ...
+# Subtest: four locales have complete non-key labels and accurate issued text
+ok 33 - four locales have complete non-key labels and accurate issued text
+  ---
+  duration_ms: 0.306879
+  type: 'test'
+  ...
+# Subtest: 手動佇列完成後的剩餘保護期讀檔不丟失，到原期限才恢復自動訓練
+ok 34 - 手動佇列完成後的剩餘保護期讀檔不丟失，到原期限才恢復自動訓練
+  ---
+  duration_ms: 12.095192
+  type: 'test'
+  ...
+# Subtest: 暫停及再次存讀不重置剩餘保護期，不改RNG
+ok 35 - 暫停及再次存讀不重置剩餘保護期，不改RNG
+  ---
+  duration_ms: 22.195312
+  type: 'test'
+  ...
+# Subtest: 舊存檔缺欄位與非有限／負值不虛構新保護期
+ok 36 - 舊存檔缺欄位與非有限／負值不虛構新保護期
+  ---
+  duration_ms: 34.056434
+  type: 'test'
+  ...
+# Subtest: 生產狀態遵守預算與手動優先，不改支出或規則 / status reflects reserves and manual priority without changing spending rules
+ok 37 - 生產狀態遵守預算與手動優先，不改支出或規則 / status reflects reserves and manual priority without changing spending rules
+  ---
+  duration_ms: 3.981812
+  type: 'test'
+  ...
+# Subtest: 解除預留後按原生流程續產，佇列上限如實顯示 / production resumes after releasing reserves and reports queue limit
+ok 38 - 解除預留後按原生流程續產，佇列上限如實顯示 / production resumes after releasing reserves and reports queue limit
+  ---
+  duration_ms: 2.975599
+  type: 'test'
+  ...
+# Subtest: 目標數包含其他建築佇列，不能誤報可生產 / targets include other producer queues
+ok 39 - 目標數包含其他建築佇列，不能誤報可生產 / targets include other producer queues
+  ---
+  duration_ms: 3.177701
+  type: 'test'
+  ...
+# Subtest: 停用、施工及人口阻塞可區分，解除人口後恢復 / distinguish disabled construction and population gates
+ok 40 - 停用、施工及人口阻塞可區分，解除人口後恢復 / distinguish disabled construction and population gates
+  ---
+  duration_ms: 3.240255
+  type: 'test'
+  ...
+# Subtest: 讀取狀態不改存檔、時間或RNG；讀檔後一致 / status reads preserve snapshot time and RNG and survive save/load
+ok 41 - 讀取狀態不改存檔、時間或RNG；讀檔後一致 / status reads preserve snapshot time and RNG and survive save/load
+  ---
+  duration_ms: 8.929099
+  type: 'test'
+  ...
+# Subtest: 軍事總管摘要保留真正卡住的預算或待補人口
+ok 42 - 軍事總管摘要保留真正卡住的預算或待補人口
+  ---
+  duration_ms: 3.321656
+  type: 'test'
+  ...
+1..42
+# tests 42
+# suites 0
+# pass 42
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 702.710444
