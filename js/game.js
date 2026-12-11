@@ -1,3 +1,4 @@
+import { pendingBoonIds } from './save.js';
 import { Crowd } from './crowd.js';
 import { findPath, segmentClear, crossesRect } from './navigation.js';
 import {
@@ -185,6 +186,8 @@ export class Game {
       resources: { ...this.resources },
       effects: { ...this.effects },
       boons: this.boons.map(boon => boon.id),
+      boonChoices: this.boonChoices.map(boon => boon.id),
+      boonRerolls: this.boonRerolls,
       stats: { ...this.stats },
       waveIndex: this.waveIndex,
       phase: this.phase,
@@ -263,6 +266,8 @@ export class Game {
 
   restore(snapshot) {
     if (!snapshot || snapshot.version !== 1) throw new Error('Unsupported save version');
+    const offered = pendingBoonIds(snapshot);
+    if (!offered) throw new Error('Save is missing valid pending boon choices');
     const civ = CIVILIZATIONS.find(c => c.id === snapshot.civId);
     const biome = BIOMES.find(b => b.id === snapshot.biomeId);
     if (!civ || !biome) throw new Error('Save references unknown civilization or biome');
@@ -283,6 +288,8 @@ export class Game {
     this.resources = { ...snapshot.resources };
     this.effects = { ...snapshot.effects };
     this.boons = BOONS.filter(boon => snapshot.boons?.includes(boon.id));
+    this.boonChoices = offered.map(id => BOONS.find(boon => boon.id === id));
+    this.boonRerolls = Number.isSafeInteger(snapshot.boonRerolls) && snapshot.boonRerolls >= 0 ? snapshot.boonRerolls : 0;
     this.stats = { ...snapshot.stats };
     this.buildings = [];
     this.units = [];
@@ -2575,7 +2582,7 @@ export class Game {
   }
 
   chooseBoon(boon) {
-    if (!boon) return;
+    if (this.phase !== 'boon' || !this.boonChoices.includes(boon)) return;
     if (this.boons.length >= MAX_BOONS) { this.sound?.error(); return; }
     boon.apply(this);
     this.refreshPlayerStats();
