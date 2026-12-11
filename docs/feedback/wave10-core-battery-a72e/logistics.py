@@ -145,7 +145,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(args.build.
                             towers.append(dict(id=built,kind=kind,builder=builder,x=site['x'],y=site['y']))
                             break
                     page.keyboard.press('Escape') if page.evaluate('!!ageOfAsh.game.placement') else None
-    
+
             selected=select(ram_crew)
             if set(selected)!=set(ram_crew):
                 for i,uid in enumerate(ram_crew):
