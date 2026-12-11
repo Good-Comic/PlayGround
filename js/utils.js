@@ -115,3 +115,7 @@ export function seedFromString(value) {
   }
   return hash >>> 0;
 }
+
+export function formatRepairHp(hp) {
+  return hp > 0 && hp < .01 ? '<0.01' : String(Number(hp.toFixed(2)));
+}

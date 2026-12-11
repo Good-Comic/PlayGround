@@ -481,4 +481,18 @@ for (const [locale, labels] of Object.entries(STANCES)) {
 
 for (const [locale, label] of Object.entries({en:'Cycle stance: Aggressive / Defensive / Hold Position / Passive', 'zh-Hant':'切換姿態：積極進攻／防禦／堅守位置／被動', 'zh-Hans':'切换姿态：积极进攻／防御／坚守位置／被动', ja:'姿勢を切替：積極攻撃／防御／位置を維持／非攻撃'})) STRINGS[locale]['stance.cycle'] = label;
 
+for (const [locale, values] of Object.entries({
+ 'zh-Hant': ['維修', '手動維修：每恢復10 HP花1木（不足10 HP仍以1木計），波斯加收15%。城心每次最多恢復30 HP，兩次至少相隔1模擬秒。', '建築生命值已滿。', '下一次維修還需{seconds}模擬秒。', '本次恢復{hp} HP，花費{cost}。'],
+ 'zh-Hans': ['维修', '手动维修：每恢复10 HP花1木（不足10 HP仍以1木计），波斯加收15%。城心每次最多恢复30 HP，两次至少相隔1模拟秒。', '建筑生命值已满。', '下次维修还需{seconds}模拟秒。', '本次恢复{hp} HP，花费{cost}。'],
+ en: ['Repair', 'Manual repair: 1 wood per 10 HP, rounded up; Persia costs 15% more. Town center: up to 30 HP per action, at least 1 simulation second apart.', 'Building health is full.', 'Next repair in {seconds} simulation seconds.', 'Restore {hp} HP for {cost}.'],
+ ja: ['修理', '手動修理：10 HPごとに木材1（端数切り上げ）、ペルシアは15%増。町の中心は1回最大30 HP、次の修理までシミュレーション時間で1秒必要。', '建物のHPは最大です。', '次の修理まで{seconds}シミュレーション秒。', '{cost}で{hp} HP回復。']
+})) ['repair', 'repairHelp', 'repairFull', 'repairWait', 'repairBatch'].forEach((key, i) => STRINGS[locale]['command.' + key] = values[i]);
+
+for (const [locale, label] of Object.entries({
+  'zh-Hant': '缺 {wood} 木',
+  'zh-Hans': '缺 {wood} 木',
+  en: 'Need {wood} wood',
+  ja: '木材が {wood} 不足',
+})) STRINGS[locale]['command.repairMissing'] = label;
+
 export const EN_KEYS = Object.keys(STRINGS.en);

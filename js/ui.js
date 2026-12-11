@@ -1,5 +1,5 @@
 import { BUILDING_TYPES, UNIT_TYPES, BUILD_OPTIONS, BOONS, WAVES, CIVILIZATIONS, BIOMES, PLAYER_COLORS, ENEMY_COLORS } from './data.js';
-import { formatNumber, formatTime, roman, clamp } from './utils.js';
+import { formatNumber, formatTime, roman, clamp, formatRepairHp } from './utils.js';
 import { applyStaticTranslations, getLocale, localeOptions, setLocale as setAppLocale, t } from './i18n.js';
 import { applySettings, loadSettings, resetSettings, saveSettings } from './settings.js';
 
@@ -770,6 +770,10 @@ export class UI {
           tooltip: t('command.trainTooltip', { unit: t(`unit.${type}.name`), cost: shortCost(game.unitCost(type, b.type === 'market')), time: def.trainTime }),
         };
       }));
+      if (b.type === 'core') {
+        commands.push({ id: 'repair', label: t('command.repair'), icon: 'hammer',
+          cost: shortCost({ wood: game.repairPlan(b).wood }), tooltip: t('command.repairHelp') });
+      }
       return commands;
     }
     const playerSel = sel.filter(e => e.team === 'player' && !e.w);
@@ -817,7 +821,22 @@ export class UI {
       const id = b.dataset.command;
       if (!id) continue;
       let cost = null;
-      if (id.startsWith('train:')) {
+      if (id === 'repair') {
+        const plan = game.repairPlan(game.selection[0]);
+        cost = { wood: plan.wood };
+        const missing = Math.max(0, plan.wood - game.resources.wood);
+        const wait = plan.wait > 0 ? formatRepairHp(plan.wait) : '';
+        const shortage = missing > 0 ? t('command.repairMissing', { wood: formatRepairHp(missing) }) : '';
+        const batch = plan.hp ? t('command.repairBatch', { hp: formatRepairHp(plan.hp), cost: shortCost(cost) }) : t('command.repairFull');
+        b.disabled = !plan.hp || !!wait || !!shortage;
+        b.title = [t('command.repairHelp'), batch, shortage, wait && t('command.repairWait', { seconds: wait })].filter(Boolean).join(' ');
+        const readout = b.querySelector('.cmd-cost');
+        if (readout) {
+          const label = shortage || (wait ? `${wait}s` : shortCost(cost));
+          if (readout.textContent !== label) readout.textContent = label;
+        }
+      }
+      else if (id.startsWith('train:')) {
         const building = game.selection.length === 1 ? game.selection[0] : null;
         cost = game.unitCost(id.slice(6), building?.type === 'market');
       }
