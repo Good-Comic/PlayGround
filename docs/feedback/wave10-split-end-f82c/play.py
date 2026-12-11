@@ -1,0 +1,129 @@
+"""以實際滑鼠鍵盤測試第十波。Wave 10 split-defense Chromium test."""
+import gzip
+import hashlib
+import json
+import sys
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+from playwright.sync_api import sync_playwright
+
+site, archive, out = map(Path, sys.argv[1:])
+raw = gzip.decompress(archive.read_bytes()).decode()
+save = json.loads(raw)
+name = save['phase']
+actions = []
+errors = []
+with ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, directory=str(site))) as server:
+    Thread(target=server.serve_forever, daemon=True).start()
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
+        page = browser.new_page(viewport={'width':1440,'height':900})
+        page.add_init_script('localStorage.setItem("riftwatch.run.v1",'+json.dumps(raw)+')')
+        page.on('pageerror',lambda e:errors.append(str(e)))
+        page.goto(f'http://127.0.0.1:{server.server_port}/')
+        page.wait_for_function('!!window.ageOfAsh')
+        page.select_option('#setup-locale','zh-Hant')
+        page.evaluate('()=>{const g=ageOfAsh.game;window.advance=g.update.bind(g);g.update=()=>{}}')
+        page.click('#btn-continue')
+        if name=='boon':
+            page.locator('.boon-card').nth(save['boonChoices'].index('fragment_shells')).click()
+            page.click('#btn-claim')
+        page.evaluate("""()=>{const g=ageOfAsh.game;window.core=g.getTownCenter();window.hits=[];
+            const apply=g.applyDamage;g.applyDamage=function(t,n,s,...args){const hp=t.hp;
+            const result=apply.call(this,t,n,s,...args);if(t.hp<hp&&(t===core||t.typeDef?.boss||t.type==='ram'||t.type==='horse_archer'))
+            hits.push([g.waveClock,t.id,t.type,s?.id,s?.type,Math.min(hp,hp-t.hp)]);return result;};}""")
+
+        def point(uid):
+            return page.evaluate("""id=>{const g=ageOfAsh.game,u=[...g.units,...g.buildings].find(e=>e.id===id&&e.alive);
+                if(!u)return null; const wx=u.x+(u.w||0)/2,wy=u.y+(u.h||0)/2;
+                g.focusAt(wx,wy);for(let i=0;i<92;i++)g.updateCamera(1/60);
+                const c=g.screenPos(wx,wy),r=document.querySelector('#game').getBoundingClientRect();
+                for(const dy of (u.w?[-60,-40,-80,-25,0]:[-18,-22,-14,-26,-8]))
+                for(const dx of [0,4,-4,8,-8,16,-16,32,-32]){
+                    const x=Math.round(c.x+dx),y=Math.round(c.y+dy);
+                    if(g.pickAt(x,y)===u&&document.elementFromPoint(x+r.left,y+r.top)?.id==='game')return [x+r.left,y+r.top];
+                }return null;}""",uid)
+
+        def select(ids):
+            selected=[]
+            for uid in ids:
+                p=point(uid)
+                if not p:continue
+                if selected:page.keyboard.down('Shift')
+                page.mouse.click(*p)
+                if selected:page.keyboard.up('Shift')
+                selected=page.evaluate('ageOfAsh.game.selection.map(u=>u.id)')
+            return selected
+
+        def order(ids,target):
+            if not ids or not target:return
+            selected=select(ids)
+            p=point(target)
+            if selected and p:
+                page.mouse.click(*p,button='right')
+                accepted=page.evaluate('id=>ageOfAsh.game.selection.filter(u=>u.manualAttack&&u.target?.id===id).map(u=>u.id)',target)
+                actions.append([t,'focus',target,selected,accepted])
+
+        sw=[137,142,206]
+        if name=='boon' and select(sw):
+            spot=page.evaluate("""()=>{const g=ageOfAsh.game;g.focusAt(20.5,32.5);
+                for(let i=0;i<92;i++)g.updateCamera(1/60);
+                const p=g.screenPos(20.5,32.5);return !g.pickAt(p.x,p.y)?[p.x,p.y]:null}""")
+            if spot:page.mouse.click(*spot,button='right')
+            actions.append(['prep','staging',spot])
+        start=0 if name=='boon' else int(save['waveClock'])
+        reserve_ids=[402,430] if name=='wave' else []
+        for t in range(start,361):
+            state=page.evaluate("""at=>{const g=ageOfAsh.game;
+                for(let i=0;i<3000&&(g.phase==='prep'||g.phase==='wave'&&g.waveClock<at);i++)advance(1/60);
+                ageOfAsh.ui.update(g);
+                const enemies=g.units.filter(u=>u.alive&&u.team==='enemy');
+                const gun=g.units.filter(u=>u.alive&&u.team==='player'&&u.type==='mangonel');
+                const riders=enemies.filter(e=>e.type==='horse_archer');
+                const density=e=>riders.filter(o=>Math.hypot(o.x-e.x,o.y-e.y)<=1.5).length;
+                return {phase:g.phase,core:core.hp,boss:g.bossAlive?.id,
+                western:gun.filter(u=>u.id>370).sort((a,b)=>a.x-b.x||a.id-b.id).map(u=>u.id),
+                guns:gun.map(u=>[u.id,u.manualAttack&&u.target?.alive?u.target.id:null]),
+                ram:enemies.filter(e=>e.type==='ram').sort((a,b)=>g.distanceTo(a,core)-g.distanceTo(b,core))[0]?.id,
+                riders:riders.sort((a,b)=>density(b)-density(a)||a.hp-b.hp).map(e=>e.id),
+                other:enemies[0]?.id,shops:g.buildings.filter(b=>b.alive&&b.type==='workshop'&&!b.queue.length).map(b=>b.id),
+                mark:g.hero?.alive&&g.hero.markCd<=0&&g.bossAlive&&g.nearestEnemyAt(g.hero.x,g.hero.y,9)===g.bossAlive};}""",t)
+            if state['phase']!='wave':break
+            units=dict(state['guns'])
+            riders=state['riders']
+            if name=='boon' and 118<=t<142:
+                reserve_ids=[u for u in reserve_ids if u in units]
+                reserve_ids=(reserve_ids+[u for u in state['western'] if u not in reserve_ids])[:2]
+                actions.append([t,'reserve',reserve_ids])
+            special=[u for u in reserve_ids if u in units] if 118<=t<142 else []
+            if riders:order([u for u in special if units[u] not in riders],riders[0])
+            if state.get('ram'):
+                order([u for u in sw if u in units and not units[u]],state['ram'])
+            if t>=45 and state.get('boss'):
+                order([u for u,v in units.items() if u not in special and (u not in sw or (t>=130 and not state.get('ram'))) and not v],state['boss'])
+            elif t>120 and not state.get('boss'):
+                order([u for u,v in units.items() if not v],riders[0] if riders else state.get('other'))
+            if state['mark'] and t>=45:page.keyboard.press('q')
+            if t==127:page.keyboard.press('e')
+            if t>=46 and t%3==0:
+                for shop in state['shops']:
+                    if select([shop])!=[shop]:continue
+                    btn=page.locator('[data-command="train:mangonel"]')
+                    if btn.is_visible() and btn.is_enabled():
+                        btn.click()
+                        actions.append([t,'queue',shop,page.evaluate('ageOfAsh.game.selection[0].queue.length')])
+            if state['core']<3550 and select([1])==[1]:
+                btn=page.locator('[data-command="repair"]')
+                if btn.is_visible() and btn.is_enabled():
+                    btn.click()
+                    actions.append([t,'repair',page.evaluate('core.hp')-state['core']])
+        end=page.evaluate("""()=>{const g=ageOfAsh.game;return {phase:g.phase,clock:g.waveClock,core:core.hp,
+            boss:g.bossAlive?.hp,waves:g.stats.waves,remaining:g.units.filter(u=>u.alive&&u.team==='enemy').length,hits}}""")
+        if end['phase'] in ('victory','defeat'):page.locator('#end-overlay').wait_for(state='visible')
+        page.screenshot(path=out/(name+'.png'))
+        result=dict(chromium=browser.version,inputSha=hashlib.sha256(raw.encode()).hexdigest(),actions=actions,end=end,errors=errors)
+        (out/(name+'.json.gz')).write_bytes(gzip.compress(json.dumps(result).encode(),mtime=0))
+        print(name,end['phase'],end['clock'],end['core'],end.get('boss'),errors)
+        browser.close()
