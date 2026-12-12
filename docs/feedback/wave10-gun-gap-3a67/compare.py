@@ -90,7 +90,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, dir
                     built=page.evaluate("ageOfAsh.game.buildings.filter(b=>b.type==='workshop').at(-1).id")
                     if built not in existing: break
             assert built and built not in existing
-            actions.append([save['waveClock'],'new_workshop',built,wx,wy])
+            actions.append([page.evaluate('ageOfAsh.game.waveClock'),'new_workshop',built,wx,wy])
         if name == 'wave':
             workshop(113, (27,25,28,24,29,26,23), (33,35,32,34,31,36))
         if name == 'wave' and variant == 'parallel':
