@@ -1,0 +1,34 @@
+--- probe.py
++++ probe.py
+@@ -110,0 +111 @@
++        reaction_sent = False
+@@ -219,12 +220,6 @@
+-            if 'shield' in sys.argv[7:] and t >= (223 if guard or rendezvous or escort else 215):
+-                covered=page.evaluate('''()=>{const g=ageOfAsh.game,h=g.hero;
+-                    return h?.alive&&h.aegisCd<=0?g.units.filter(u=>u.alive&&u.type==='mangonel'&&u.team==='player'&&
+-                        Math.hypot(u.x-h.x,u.y-h.y)<=5).map(u=>u.id):[]}''')
+-                if rendezvous or escort:
+-                    exposed=page.evaluate('''()=>{const g=ageOfAsh.game,b=g.bossAlive;
+-                        return g.units.filter(u=>u.alive&&u.type==='mangonel'&&
+-                            (b?.target===u||g.zones.some(z=>z.kind==='boss'&&!z.done&&Math.hypot(z.x-u.x,z.y-u.y)<=z.r))).map(u=>u.id)}''')
+-                    covered=[uid for uid in covered if uid in exposed]
+-                if guard:
+-                    # 等待面臨普通攻擊或範圍預警的增援進入五格。
+-                    covered=[uid for uid in covered if uid in (460,461)]
++            if t >= 223 and not reaction_sent:
++                covered=page.evaluate("""()=>{const g=ageOfAsh.game,h=g.hero,b=g.bossAlive;
++                    if(!h?.alive||h.aegisCd>0)return [];
++                    return g.units.filter(u=>u.alive&&u.team==='player'&&u.type==='mangonel'&&
++                        Math.hypot(u.x-h.x,u.y-h.y)<=5&&(b?.target===u||g.zones.some(z=>
++                        z.kind==='boss'&&!z.done&&Math.hypot(z.x-u.x,z.y-u.y)<=z.r))).map(u=>u.id)}""")
+@@ -232,3 +227,7 @@
+-                    page.keyboard.press('e')
+-                    actions.append([t,'late_shield',covered,page.evaluate('ageOfAsh.game.hero.aegisCd')])
+-                    if (guard or rendezvous or escort) and state['boss']:
++                    reaction_sent = True
++                    if 'shield' in sys.argv[7:]:
++                        page.keyboard.press('e')
++                        actions.append([t,'late_shield',covered,page.evaluate('ageOfAsh.game.hero.aegisCd')])
++                    else:
++                        actions.append([t,'withheld_shield',covered])
++                    if state['boss']:
