@@ -2872,18 +2872,19 @@ export class Game {
     const hero = this.hero;
     if (!hero?.alive) { this.sound?.error(); this.toast(t('toast.heroMissing'), 'bad', 2200); return; }
     if (hero.aegisCd > 0) { this.sound?.error(); this.toast(t('toast.aegisCooldown', { seconds: Math.ceil(hero.aegisCd) }), '', 1600); return; }
-    let count = 0;
+    const recipients = new Map();
     for (const u of this.units) {
       if (!u.alive || u.team !== 'player') continue;
       if (dist(u.x, u.y, hero.x, hero.y) > 5) continue;
       u.shield = Math.max(u.shield, 60);
       u.shieldTime = Math.max(u.shieldTime, 5);
-      count++;
+      recipients.set(u.type, (recipients.get(u.type) || 0) + 1);
     }
     hero.aegisCd = 60;
     this.addParticles(hero.x, hero.y, 'ring', 'rgba(147,197,220,ALPHA)', 2.5, 12, 0.8);
     this.sound?.boon();
-    this.toast(t('toast.aegisShields', { count }), 'good', 2600);
+    const units = [...recipients].map(([type, count]) => `${t(`unit.${type}.name`)} ×${count}`).join(' · ');
+    this.toast(t('toast.aegisShields', { units }), 'good', 2600);
   }
 
   toggleHeroControl() {

@@ -625,6 +625,10 @@ export class UI {
     } else {
       const one = game.selection[0];
       if (one) {
+        if (game.selection.length === 1 && !one.w && !one.resource) {
+          const status = this.unitStatus(game, one);
+          if (this.el.selectionSub.textContent !== status) this.el.selectionSub.textContent = status;
+        }
         const ratio = clamp(one.hp / one.maxHp, 0, 1);
         this.el.selectionHp.style.width = `${ratio * 100}%`;
         this.el.selectionHp.style.background = one.team === 'enemy' ? 'linear-gradient(90deg,#7c3028,#c06353)' : ratio < 0.3 ? 'linear-gradient(90deg,#7d3328,#b95043)' : 'linear-gradient(90deg,#3f7145,#79a45d)';
@@ -709,7 +713,14 @@ export class UI {
     if (u.state === 'gather') return t('status.gathering', { resource: t(`resourceType.${u.gatherTarget?.resource || 'resource'}`) });
     if (u.state === 'return') return t('status.hauling');
     if (u.state === 'build') return t('status.building', { name: u.buildTarget?.type ? t(`building.${u.buildTarget.type}.name`) : t('status.structure') });
-    if (u.state === 'attack') return t('status.combat');
+    if (u.state === 'attack') {
+      const target = u.target;
+      if (u.team === 'player' && u.manualAttack && target?.alive && target.team === 'enemy') {
+        const name = t(`${target.w ? 'building' : 'unit'}.${target.type}.name`);
+        return t('status.manualTarget', { name });
+      }
+      return t('status.combat');
+    }
     if (u.state === 'move') return t('status.marching');
     if (u.state === 'hold') return t('status.holding');
     if (u.team === 'enemy') return t('status.raider');
