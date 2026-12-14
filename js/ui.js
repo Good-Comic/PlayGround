@@ -613,10 +613,33 @@ export class UI {
     return game.selection.map(e => `${e.id}:${e.type}:${e.team}`).join('|');
   }
 
+  manualTarget(game, unit) {
+    const target = unit.target;
+    if (unit.team !== 'player' || !unit.alive || !unit.manualAttack || unit.state !== 'attack') return null;
+    if (!target?.alive || target.team !== 'enemy' || game.isVisible?.(target) === false) return null;
+    return target;
+  }
+
+  targetLabel(target) {
+    const name = t(`${target.w ? 'building' : 'unit'}.${target.type}.name`);
+    return t('status.manualTarget', { name });
+  }
+
+  groupTarget(game) {
+    const target = this.manualTarget(game, game.selection[0]);
+    if (!target) return null;
+    const unanimous = game.selection.every(u => u.alive && u.team === 'player' &&
+      u.manualAttack && u.state === 'attack' && u.target === target);
+    return unanimous ? target : null;
+  }
+
   updateSelection(force = false) {
     const game = this.game;
     const sig = this.selectionSignature(game);
     const cmdSig = this.commandSignature(game);
+    const groupTarget = game.selection.length > 1 ? this.groupTarget(game) : null;
+    const changed = groupTarget !== this.lastGroupTarget;
+    this.lastGroupTarget = groupTarget;
     if (force || sig !== this.lastSignature || cmdSig !== this.lastCommandSignature) {
       this.lastSignature = sig;
       this.lastCommandSignature = cmdSig;
@@ -624,6 +647,7 @@ export class UI {
       this.renderCommands(game);
     } else {
       const one = game.selection[0];
+      if (game.selection.length > 1 && changed) this.renderSelection(game);
       if (one) {
         if (game.selection.length === 1 && !one.w && !one.resource) {
           const status = this.unitStatus(game, one);
@@ -656,7 +680,9 @@ export class UI {
       const units = sel.filter(e => e.team === 'player');
       const names = [...new Set(units.map(u => UNIT_TYPES[u.type] ? t(`unit.${u.type}.name`) : null).filter(Boolean))];
       el.selectionName.textContent = t('selection.groupTitle', { count: sel.length });
-      el.selectionSub.textContent = names.slice(0, 3).join(' · ') || t('selection.groupSelected');
+      const target = this.groupTarget(game);
+      el.selectionSub.textContent = target ? this.targetLabel(target)
+        : names.slice(0, 3).join(' · ') || t('selection.groupSelected');
       const hp = units.reduce((s, u) => s + Math.max(0, u.hp), 0);
       const max = units.reduce((s, u) => s + u.maxHp, 0) || 1;
       el.selectionHp.style.width = `${clamp(hp / max, 0, 1) * 100}%`;
@@ -714,11 +740,8 @@ export class UI {
     if (u.state === 'return') return t('status.hauling');
     if (u.state === 'build') return t('status.building', { name: u.buildTarget?.type ? t(`building.${u.buildTarget.type}.name`) : t('status.structure') });
     if (u.state === 'attack') {
-      const target = u.target;
-      if (u.team === 'player' && u.manualAttack && target?.alive && target.team === 'enemy') {
-        const name = t(`${target.w ? 'building' : 'unit'}.${target.type}.name`);
-        return t('status.manualTarget', { name });
-      }
+      const target = this.manualTarget(game, u);
+      if (target) return this.targetLabel(target);
       return t('status.combat');
     }
     if (u.state === 'move') return t('status.marching');

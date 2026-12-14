@@ -8,7 +8,7 @@ const { LOCALES, setLocale, t } = await import('../js/i18n.js');
 for (const locale of LOCALES) {
   setLocale(locale, { persist: false });
   const target = { type: 'horse_archer', alive: true, team: 'enemy' };
-  const unit = { team: 'player', manualAttack: true, state: 'attack', target };
+  const unit = { alive: true, team: 'player', manualAttack: true, state: 'attack', target };
   const status = () => UI.prototype.unitStatus({}, unit);
   assert.ok(status().includes(t('unit.horse_archer.name')));
   unit.target = { ...target, type: 'tower', w: 2 };
@@ -32,3 +32,21 @@ for (const locale of LOCALES) {
   for (const u of units.slice(0, 3)) assert.ok(message.includes(t('unit.' + u.type + '.name') + ' ×1'));
 }
 console.log('PASS：四語指定目標、建築、目標失效、自動交戰、固守、神盾對象與邊界');
+
+const enemy = { alive: true, team: 'enemy', type: 'militia' };
+const actor = { alive: true, team: 'player', state: 'attack', manualAttack: true, target: enemy };
+const game = { selection: [actor, { ...actor }], isVisible: () => true };
+const ui = UI.prototype;
+assert.equal(ui.groupTarget(game), enemy);
+game.isVisible = () => false;
+assert.equal(ui.groupTarget(game), null);
+assert.equal(ui.unitStatus(game, actor), t('status.combat'));
+game.isVisible = () => true;
+for (const change of [{ target: { ...enemy } }, { manualAttack: false }, { team: 'enemy' }, { alive: false }, { state: 'move' }]) {
+  game.selection[1] = { ...actor, ...change };
+  assert.equal(ui.groupTarget(game), null);
+}
+game.selection[1] = { ...actor };
+enemy.alive = false;
+assert.equal(ui.groupTarget(game), null);
+console.log('PASS：共同目標、同種異體、視野介面、失效、混合命令');
