@@ -176,7 +176,11 @@ window.addEventListener('keydown', e => {
   }
   if (ui.boonsOpen) return;
   if (game.inMenu) {
-    if (e.key === 'Enter') { e.preventDefault(); ui.startWithSetup(); }
+    if (e.key !== 'Enter' || e.defaultPrevented || e.isComposing || e.keyCode === 229 || e.repeat) return;
+    // Let the focused control handle Enter instead of starting a new run.
+    if (e.target?.closest?.('button, a[href], input, select, textarea, [contenteditable]:not([contenteditable="false"]), [role="button"]')) return;
+    e.preventDefault();
+    ui.startWithSetup();
     return;
   }
   if (e.key === 'Escape') {
