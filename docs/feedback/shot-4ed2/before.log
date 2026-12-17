@@ -1,0 +1,56 @@
+一般戰鬥 [ [ 'wave', 2.6900000000000546 ] ]
+選牌開啟、幀末、等待一秒 [ 'boon', 3300, true, 25, 27, 530.7000000000651, 121.98428264912218 ] [
+  'boon',
+  3297.31,
+  false,
+  25,
+  27,
+  530.7000000000651,
+  121.98428264912218
+] [
+  'boon',
+  3297.31,
+  false,
+  25,
+  27,
+  530.7000000000651,
+  121.98428264912218
+] [ [ 'boon', 2.6900000000000546 ] ]
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    'boon',
++   3297.31,
++   false,
+-   3300,
+-   true,
+    25,
+    27,
+    530.7000000000651,
+    121.98428264912218
+  ]
+
+    at scenario (file:///workspace/riftwatch-shot-4ed2/docs/feedback/shot-4ed2/edge.mjs:39:10)
+    at file:///workspace/riftwatch-shot-4ed2/docs/feedback/shot-4ed2/edge.mjs:51:30 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'boon',
+    3297.31,
+    false,
+    25,
+    27,
+    530.7000000000651,
+    121.98428264912218
+  ],
+  expected: [ 'boon', 3300, true, 25, 27, 530.7000000000651, 121.98428264912218 ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.19.0

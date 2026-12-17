@@ -823,6 +823,8 @@ export class Game {
     } else if (this.phase === 'wave') {
       this.runTime += dt;
       this.updateWave(dt);
+      // 選牌可能在這一幀開啟，保留飛行中的投射物直到遊戲恢復。
+      if (this.phase === 'boon') return;
     }
 
     this.updateAutoAids(dt);
