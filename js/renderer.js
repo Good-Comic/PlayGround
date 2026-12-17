@@ -376,11 +376,12 @@ export class Renderer {
     for (const zone of game.zones) {
       const p = this.screen(game, zone.x, zone.y);
       const persist = !!zone.persist;
+      const fire = persist && zone.kind === 'fire';
       const progress = persist ? 1 : Math.min(1, zone.elapsed / zone.delay);
       const alpha = persist ? 0.18 : zone.done ? Math.max(0, 1 - (zone.elapsed - zone.delay) / 0.9) : 0.12 + progress * 0.2;
       ctx.save();
       const tint = zone.kind === 'smoke' ? '120,120,120' : zone.kind === 'net' ? '150,120,60' : zone.kind === 'drain' ? '90,150,90' : '171,48,35';
-      ctx.fillStyle = `rgba(${tint},${alpha * 0.5})`;
+      ctx.fillStyle = fire ? 'rgba(244,79,13,0.43)' : `rgba(${tint},${alpha * 0.5})`;
       ctx.strokeStyle = persist ? `rgba(${tint},${alpha + 0.25})` : zone.done ? `rgba(255,198,153,${alpha})` : `rgba(224,92,69,${0.45 + progress * 0.45})`;
       ctx.lineWidth = (zone.done ? 2.4 : 1.6) * z;
       ctx.setLineDash(zone.done || persist ? [] : [8 * z, 5 * z]);
@@ -390,6 +391,18 @@ export class Renderer {
       ctx.fill();
       ctx.stroke();
       ctx.setLineDash([]);
+      if (fire) {
+        // 固定外圈標示危險範圍，亮色弧線隨剩餘時間縮短。
+        ctx.strokeStyle = '#ffdc79';
+        ctx.lineWidth = 3 * z;
+        ctx.beginPath();
+        const start = -Math.PI / 2;
+        ctx.ellipse(p.x, p.y, zone.r * 32 * z, zone.r * 16 * z, 0, start,
+          start + Math.PI * 2 * (1 - zone.elapsed / zone.duration));
+        ctx.stroke();
+        ctx.restore();
+        continue;
+      }
       ctx.strokeStyle = `rgba(245,186,135,${0.5 + progress * 0.4})`;
       ctx.lineWidth = 2.2 * z;
       ctx.beginPath();

@@ -14,6 +14,8 @@ import { clamp, dist, dist2, iso, lerp, mulberry32, pick, pointInRect, rand, ran
 // 容許逐幀累加的浮點誤差，避免火區命中或持續區域到期延後一幀。
 const zoneTimeReached = (elapsed, seconds) => seconds - elapsed <= 1e-9;
 
+const RETREAT_START = 110;
+
 const DEFAULT_EFFECTS = () => ({
   woodMul: 1, foodMul: 1, goldMul: 1, stoneMul: 1, woodYield: 1,
   farmMul: 1, attackSpeedMul: 1, archerDamageMul: 1, archerRange: 0,
@@ -433,7 +435,7 @@ export class Game {
       if (!finite(z, ['x', 'y', 'r', 'delay', 'elapsed', 'damage']) ||
           z.r < 0 || z.delay < 0 || z.elapsed < 0 || z.damage < 0 || typeof z.kind !== 'string') return [];
       const persist = z.persist === true;
-      const duration = Number.isFinite(z.duration) && z.duration > 0 ? z.duration : 60;
+      const duration = z.kind === 'fire' ? 4 : (Number.isFinite(z.duration) && z.duration > 0 ? z.duration : 60);
       if (persist ? zoneTimeReached(z.elapsed, duration) : z.elapsed >= z.delay + .9) return [];
       return [{ x:z.x, y:z.y, r:z.r, delay:z.delay, elapsed:z.elapsed, damage:z.damage, kind:z.kind,
         done:z.done === true, persist, ...(persist ? { duration } : {}), source:combatRef(z.source) }];
@@ -834,8 +836,10 @@ export class Game {
     this.updateHeroLife(dt);
     this.updateBuildings(dt);
     this.updateUnits(dt);
+    // 投射物命中才生成的火區，從下一幀開始累計時間。
+    const existingZones = this.zones.length;
     this.updateProjectiles(dt);
-    this.updateZones(dt);
+    this.updateZones(dt, existingZones);
     this.updateParticles(dt);
     this.updateMarkers(dt);
     this.checkRetreat();
@@ -1849,6 +1853,7 @@ export class Game {
       if (d < 0.24) {
         p.alive = false;
         const source = p.source;
+        if (source?.eventFlags?.includes('fire')) this.igniteFire(source, target);
         this.applyDamage(target, p.damage, source);
         if (source?.typeDef?.family === 'S') {
           let hits = 0;
@@ -1890,29 +1895,68 @@ export class Game {
     this.projectiles = this.projectiles.filter(p => p.alive);
   }
 
-  updateZones(dt) {
-    for (const zone of this.zones) {
+  fireSourceActive(source) {
+    // 舊存檔的撤退旗標可能來自前一波，依本波的非首領撤退時間判斷。
+    return source?.alive && source.team === 'enemy' &&
+      (WAVES[this.waveIndex]?.boss || this.waveClock < RETREAT_START);
+  }
+
+  igniteFire(source, target) {
+    if (!this.waveEventActive || this.phase !== 'wave' || !this.fireSourceActive(source) ||
+        target.team !== 'player' || target.w) return;
+    const group = this.waveSpawns.find(g => g.fireArcherId === source.id);
+    if (!group || group.fireSpent || !this.isWalkable(target.x, target.y, null)) return;
+    const sight = source.typeDef.sight * (this.effects.sandstorm > 0 ? .8 : 1);
+    if (target.type === 'villager' && dist(source.x, source.y, target.x, target.y) > sight) return;
+    group.fireSpent = true;
+    this.zones.push({
+      x: target.x, y: target.y, r: 1, delay: 1, damage: 8, source, kind: 'fire',
+      elapsed: 0, done: false, persist: true, duration: 4,
+    });
+  }
+
+  updateZones(dt, count = this.zones.length) {
+    for (let i = 0; i < count; i++) {
+      const zone = this.zones[i];
+      const previous = zone.elapsed;
       zone.elapsed += dt;
-      if (zone.persist) continue;
+      // 舊存檔的單次火區沒有 persist，仍走原本的單次結算。
+      if (zone.persist) {
+        if (zone.kind !== 'fire') continue;
+        if (!this.fireSourceActive(zone.source)) {
+          zone.elapsed = zone.duration;
+          continue;
+        }
+        // 依累計秒數判斷跨過的每個整秒，不另存倒數或重播已結算的傷害。
+        for (let second = 1; second <= zone.duration; second++) {
+          if (zoneTimeReached(previous, second) || !zoneTimeReached(zone.elapsed, second)) continue;
+          this.damageZone(zone);
+        }
+        continue;
+      }
       const due = zone.kind === 'fire' ? zoneTimeReached(zone.elapsed, zone.delay) : zone.elapsed >= zone.delay;
       if (!zone.done && due) {
         zone.done = true;
-        for (const u of this.units) {
-          if (!u.alive || u.team !== 'player') continue;
-          if (dist(u.x, u.y, zone.x, zone.y) <= zone.r) this.applyDamage(u, zone.damage, zone.source);
-        }
-        for (const b of this.buildings) {
-          if (!b.alive || b.team !== 'player') continue;
-          const dx = Math.max(b.x - zone.x, 0, zone.x - (b.x + b.w));
-          const dy = Math.max(b.y - zone.y, 0, zone.y - (b.y + b.h));
-          if (Math.hypot(dx, dy) <= zone.r) this.applyDamage(b, zone.damage * 0.8, zone.source);
-        }
+        this.damageZone(zone);
         this.addParticles(zone.x, zone.y, 'ring', 'rgba(229,92,68,ALPHA)', 2.2, 12, 0.8);
         this.addParticles(zone.x, zone.y, 'smoke', 'rgba(80,35,29,ALPHA)', 5, 12, 1.1);
         this.sound?.hit();
       }
     }
     this.zones = this.zones.filter(z => z.persist ? !zoneTimeReached(z.elapsed, z.duration || 60) : z.elapsed < z.delay + 0.9);
+  }
+
+  damageZone(zone) {
+    for (const u of this.units) {
+      if (!u.alive || u.team !== 'player') continue;
+      if (dist(u.x, u.y, zone.x, zone.y) <= zone.r) this.applyDamage(u, zone.damage, zone.source);
+    }
+    for (const b of this.buildings) {
+      if (!b.alive || b.team !== 'player') continue;
+      const dx = Math.max(b.x - zone.x, 0, zone.x - (b.x + b.w));
+      const dy = Math.max(b.y - zone.y, 0, zone.y - (b.y + b.h));
+      if (Math.hypot(dx, dy) <= zone.r) this.applyDamage(b, zone.damage * 0.8, zone.source);
+    }
   }
 
   applyDamage(target, amount, source) {
@@ -1946,10 +1990,6 @@ export class Game {
       }
     }
     if (target.team === 'enemy' && source?.team === 'player') this.director.recordDamage(source, damage);
-    if (this.waveEventActive && source?.team === 'enemy' && target.team === 'player' && target.alive && source.eventFlags?.includes('fire') && source.typeDef.category === 'ranged' && (source.eventFireCd || 0) <= 0) {
-      source.eventFireCd = 3;
-      this.zones.push({ x: target.x, y: target.y, r: 1.7, delay: .45, damage: 8, source, kind: 'fire', elapsed: 0, done: false });
-    }
     if (target.team === 'player' && !target.w && target.type !== 'villager' && source?.team === 'enemy' && source.alive && !target.manualAttack && ['idle', 'hold'].includes(target.state) && target.stance !== 'passive') {
       const canReach = !target.hold && target.stance !== 'hold' || this.distanceTo(target, source) <= this.unitRange(target);
       const insideGuard = target.stance !== 'defensive' || !target.guardOrigin || this.distanceTo(target.guardOrigin, source) <= 8;
@@ -2267,7 +2307,7 @@ export class Game {
 
     // Non-boss wave retreat and cleanup (110s retreat, 120s cleanup, 30% carryover)
     if (!isBossWave && this.phase === 'wave') {
-      const retreatStart = 110;
+      const retreatStart = RETREAT_START;
       const cleanupTime = 120;
       const maxCarryoverThreat = 0.30;
 
@@ -2521,6 +2561,10 @@ export class Game {
         if (!u) continue;
         u.eventFlags = [...(group.eventFlags || [])];
         u.spawnGate = group.gate;
+        // 同一出兵編隊只指定一名射手；編隊資料隨 waveSpawns 存讀。
+        if (u.eventFlags.includes('fire') && u.typeDef.category === 'ranged') {
+          group.fireArcherId ??= u.id;
+        }
         if (this.waveEventActive) {
           this.applyEventMods(u);
           u.eventModsApplied = true;

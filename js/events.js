@@ -60,7 +60,7 @@ export const EVENT_MODULES = {
     tags: [], mods: {}, gateMode: 'single',
   },
   FIRE: {
-    id: 'FIRE', name: 'Fire Arrows', desc: 'Ranged hits ignite fire zones.',
+    id: 'FIRE', name: 'Fire Zone', desc: 'One fire zone per squad. Leave the radius of 1 to avoid 8 damage per second for 4 seconds.',
     tags: ['fire'], mods: {},
   },
   RALLY: {
