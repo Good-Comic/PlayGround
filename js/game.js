@@ -293,7 +293,9 @@ export class Game {
     }
     this.resources = { ...snapshot.resources };
     this.effects = { ...snapshot.effects };
-    this.boons = BOONS.filter(boon => snapshot.boons?.includes(boon.id));
+    // Keep acquisition order without replaying effects already stored in the snapshot.
+    const acquired = new Set(Array.isArray(snapshot.boons) ? snapshot.boons : []);
+    this.boons = [...acquired].map(id => BOONS.find(boon => boon.id === id)).filter(Boolean);
     this.stats = { ...snapshot.stats };
     this.buildings = [];
     this.units = [];
@@ -804,12 +806,14 @@ export class Game {
 
   update(dt) {
     const baseDt = Math.max(0, Math.min(dt, 0.05));
-    this.time += baseDt;
     this.updateCamera(baseDt);
-    if (this.inMenu || this.paused) { this.updateParticles(baseDt); return; }
-    if (this.phase === 'victory' || this.phase === 'defeat') { this.updateParticles(baseDt); return; }
+    if (this.inMenu || this.paused || this.phase === 'boon' ||
+        this.phase === 'victory' || this.phase === 'defeat') {
+      this.updateParticles(baseDt);
+      return;
+    }
     dt = baseDt * (this.speed || 1);
-    this.time += baseDt * ((this.speed || 1) - 1);
+    this.time += dt;
     this.updateAgeResearch(dt);
 
     if (this.phase === 'prep') {
