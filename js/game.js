@@ -11,6 +11,9 @@ import { NemesisDirector } from './director.js';
 import { t } from './i18n.js';
 import { clamp, dist, dist2, iso, lerp, mulberry32, pick, pointInRect, rand, randInt, seedFromDate, formatNumber } from './utils.js';
 
+// 容許逐幀累加的浮點誤差，避免火區命中或持續區域到期延後一幀。
+const zoneTimeReached = (elapsed, seconds) => seconds - elapsed <= 1e-9;
+
 const DEFAULT_EFFECTS = () => ({
   woodMul: 1, foodMul: 1, goldMul: 1, stoneMul: 1, woodYield: 1,
   farmMul: 1, attackSpeedMul: 1, archerDamageMul: 1, archerRange: 0,
@@ -431,7 +434,7 @@ export class Game {
           z.r < 0 || z.delay < 0 || z.elapsed < 0 || z.damage < 0 || typeof z.kind !== 'string') return [];
       const persist = z.persist === true;
       const duration = Number.isFinite(z.duration) && z.duration > 0 ? z.duration : 60;
-      if (z.elapsed >= (persist ? duration : z.delay + .9)) return [];
+      if (persist ? zoneTimeReached(z.elapsed, duration) : z.elapsed >= z.delay + .9) return [];
       return [{ x:z.x, y:z.y, r:z.r, delay:z.delay, elapsed:z.elapsed, damage:z.damage, kind:z.kind,
         done:z.done === true, persist, ...(persist ? { duration } : {}), source:combatRef(z.source) }];
     });
@@ -1891,7 +1894,8 @@ export class Game {
     for (const zone of this.zones) {
       zone.elapsed += dt;
       if (zone.persist) continue;
-      if (!zone.done && zone.elapsed >= zone.delay) {
+      const due = zone.kind === 'fire' ? zoneTimeReached(zone.elapsed, zone.delay) : zone.elapsed >= zone.delay;
+      if (!zone.done && due) {
         zone.done = true;
         for (const u of this.units) {
           if (!u.alive || u.team !== 'player') continue;
@@ -1908,7 +1912,7 @@ export class Game {
         this.sound?.hit();
       }
     }
-    this.zones = this.zones.filter(z => z.persist ? z.elapsed < (z.duration || 60) : z.elapsed < z.delay + 0.9);
+    this.zones = this.zones.filter(z => z.persist ? !zoneTimeReached(z.elapsed, z.duration || 60) : z.elapsed < z.delay + 0.9);
   }
 
   applyDamage(target, amount, source) {
