@@ -1185,6 +1185,12 @@ export class Game {
     }
     u.retargetTimer -= dt;
 
+    // FIRE 不得追蹤視距外的工人，失去視野時立即放棄舊目標。
+    const fireRanged = u.typeDef.category === 'ranged' && u.eventFlags?.includes('fire');
+    if (fireRanged && u.target?.type === 'villager' && !this.fireWorkerVisible(u, u.target)) {
+      u.target = null;
+    }
+
     // Stuck handling: 8s no progress -> recalculate, 16s -> escape to gate
     if (u.target && u.targetValid !== false) {
       const prevDist = u._lastTargetDist || Infinity;
@@ -1212,7 +1218,8 @@ export class Game {
     if (!targetValid || u.retargetTimer <= 0) {
       u.retargetTimer = 0.9 + this.rng() * 0.5;
       const tc = this.getTownCenter();
-      const playerUnits = this.units.filter(o => o.alive && o.team === 'player');
+      const playerUnits = this.units.filter(o => o.alive && o.team === 'player' &&
+        (!fireRanged || o.type !== 'villager' || this.fireWorkerVisible(u, o)));
       let priority = null;
       if (flags.includes('breach')) {
         priority = this.buildings
@@ -1895,6 +1902,12 @@ export class Game {
     this.projectiles = this.projectiles.filter(p => p.alive);
   }
 
+  fireWorkerVisible(source, worker) {
+    if (this.canSee) return this.canSee(source, worker);
+    const sight = source.typeDef.sight * (this.effects.sandstorm > 0 ? .8 : 1);
+    return worker.alive && dist(source.x, source.y, worker.x, worker.y) <= sight;
+  }
+
   fireSourceActive(source) {
     // 舊存檔的撤退旗標可能來自前一波，依本波的非首領撤退時間判斷。
     return source?.alive && source.team === 'enemy' &&
@@ -1906,8 +1919,7 @@ export class Game {
         target.team !== 'player' || target.w) return;
     const group = this.waveSpawns.find(g => g.fireArcherId === source.id);
     if (!group || group.fireSpent || !this.isWalkable(target.x, target.y, null)) return;
-    const sight = source.typeDef.sight * (this.effects.sandstorm > 0 ? .8 : 1);
-    if (target.type === 'villager' && dist(source.x, source.y, target.x, target.y) > sight) return;
+    if (target.type === 'villager' && !this.fireWorkerVisible(source, target)) return;
     group.fireSpent = true;
     this.zones.push({
       x: target.x, y: target.y, r: 1, delay: 1, damage: 8, source, kind: 'fire',
