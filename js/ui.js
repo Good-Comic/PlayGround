@@ -206,6 +206,10 @@ export class UI {
   }
 
   showMenu(errorKey = null) {
+    const state = this.callbacks.saveState();
+    if (state === 'empty' && errorKey) errorKey = 'toast.noSave';
+    if (state !== 'empty' && state !== 'ready') errorKey = `save.${state}`;
+    this.el.continueBtn.hidden = state !== 'ready';
     const status = this.$('load-status');
     status.hidden = !errorKey;
     if (errorKey) status.dataset.i18n = errorKey;
@@ -218,7 +222,6 @@ export class UI {
     this.el.hud.setAttribute('aria-hidden', 'true');
     this.closeSettings();
     this.closeGM();
-    if (this.el.continueBtn) this.el.continueBtn.hidden = !this.callbacks.hasSave?.();
   }
 
   hideMenu() {
@@ -266,6 +269,7 @@ export class UI {
 
   saveCurrentRun() {
     const saved = this.callbacks.save?.();
+    if (saved === null) return this.setSaveStatus('save.kept');
     this.setSaveStatus(saved ? 'toast.runSaved' : 'toast.runSaveFailed');
   }
 

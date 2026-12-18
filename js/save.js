@@ -1,19 +1,54 @@
+import { BIOMES, CIVILIZATIONS, RESOURCES, WAVES } from './data.js';
+
 const SAVE_KEY = 'riftwatch.run.v1';
 
-export function hasSavedRun() {
-  try {
-    const raw = localStorage.getItem(SAVE_KEY);
-    if (!raw) return false;
-    const snapshot = JSON.parse(raw);
-    return snapshot?.version === 1 && !!snapshot.seed && !!snapshot.civId && !!snapshot.biomeId;
-  } catch {
-    return false;
+function readSave() {
+  let raw;
+  try { raw = localStorage.getItem(SAVE_KEY); }
+  catch { return { state: 'blocked' }; }
+  if (raw === null) return { state: 'empty' };
+
+  let run;
+  try { run = JSON.parse(raw); }
+  catch { return { state: 'damaged' }; }
+  if (!Number.isInteger(run?.version)) return { state: 'damaged' };
+  if (run.version !== 1) return { state: 'unsupported' };
+  // 只檢查續玩必需的欄位，舊版可選欄位仍交由 restore 補齊。
+  if (!Number.isFinite(run.seed) ||
+      !['x', 'y', 'targetX', 'targetY', 'zoom', 'targetZoom'].every(k => Number.isFinite(run.camera?.[k])) ||
+      !Number.isFinite(run.phase === 'wave' ? run.waveClock : run.prepTimer) ||
+      ![run.worldResources, run.waveReports, run.waveSpawns, run.selection, run.director?.assistLog]
+        .every(list => list == null || (Array.isArray(list) && list.every(entry => entry != null))) ||
+      !run.civId || !run.biomeId ||
+      !['prep', 'wave'].includes(run.phase) || !Number.isInteger(run.waveIndex) ||
+      run.waveIndex < 0 || run.waveIndex >= WAVES.length ||
+      !RESOURCES.every(key => Number.isFinite(run.resources?.[key])) ||
+      !Array.isArray(run.units) || !Array.isArray(run.buildings) ||
+      !run.buildings.some(b => b?.type === 'core') ||
+      ![run.units, run.buildings].every(list => list.every(o =>
+        o?.type && Number.isFinite(o.id) && Number.isFinite(o.x) && Number.isFinite(o.y) && Number.isFinite(o.hp)))) {
+    return { state: 'damaged' };
   }
+  if (!CIVILIZATIONS.some(c => c.id === run.civId) || !BIOMES.some(b => b.id === run.biomeId)) {
+    return { state: 'unsupported' };
+  }
+  return { state: 'ready', run };
 }
 
-export function saveRun(game) {
+export function savedRunState() {
+  return readSave().state;
+}
+
+export function hasSavedRun() {
+  return savedRunState() === 'ready';
+}
+
+export function saveRun(game, confirmReplace) {
   if (!game || game.inMenu) return false;
   try {
+    const state = savedRunState();
+    if (state === 'blocked') return false;
+    if ((state === 'damaged' || state === 'unsupported') && !confirmReplace?.()) return null;
     const snapshot = game.snapshot();
     localStorage.setItem(SAVE_KEY, JSON.stringify(snapshot));
     return true;
@@ -25,11 +60,9 @@ export function saveRun(game) {
 
 export function loadRun(game) {
   try {
-    const raw = localStorage.getItem(SAVE_KEY);
-    if (!raw) return false;
-    const snapshot = JSON.parse(raw);
-    if (snapshot?.version !== 1) return false;
-    game.restore(snapshot);
+    const { run } = readSave();
+    if (!run) return false;
+    game.restore(run);
     return true;
   } catch (error) {
     console.error('Unable to load run', error);
