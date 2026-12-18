@@ -20,7 +20,7 @@ function readSave() {
       ![run.worldResources, run.waveReports, run.waveSpawns, run.selection, run.director?.assistLog]
         .every(list => list == null || (Array.isArray(list) && list.every(entry => entry != null))) ||
       !run.civId || !run.biomeId ||
-      !['prep', 'wave'].includes(run.phase) || !Number.isInteger(run.waveIndex) ||
+      !['prep', 'wave', 'boon'].includes(run.phase) || !Number.isInteger(run.waveIndex) ||
       run.waveIndex < 0 || run.waveIndex >= WAVES.length ||
       !RESOURCES.every(key => Number.isFinite(run.resources?.[key])) ||
       !Array.isArray(run.units) || !Array.isArray(run.buildings) ||
@@ -28,6 +28,16 @@ function readSave() {
       ![run.units, run.buildings].every(list => list.every(o =>
         o?.type && Number.isFinite(o.id) && Number.isFinite(o.x) && Number.isFinite(o.y) && Number.isFinite(o.hp)))) {
     return { state: 'damaged' };
+  }
+  // 部分 v1 測試版能在選恩賜時存檔。本版無法還原該選擇，不能直接進入戰場。
+  if (run.phase === 'boon') {
+    const cards = run.boonChoices;
+    if (!Array.isArray(cards) || cards.length < 1 || cards.length > 3 ||
+        new Set(cards).size !== cards.length || (run.boons != null && !Array.isArray(run.boons)) ||
+        cards.some(id => typeof id !== 'string' || !id.trim() || run.boons?.includes(id))) {
+      return { state: 'damaged' };
+    }
+    return { state: 'unsupported' };
   }
   if (!CIVILIZATIONS.some(c => c.id === run.civId) || !BIOMES.some(b => b.id === run.biomeId)) {
     return { state: 'unsupported' };
