@@ -64,13 +64,11 @@ function restartRun() {
 
 function continueRun() {
   if (!hasSavedRun()) {
-    ui.toast(t('toast.noSave'), 'bad', 2200);
-    ui.showMenu();
+    ui.showMenu('toast.noSave');
     return;
   }
   if (!loadRun(game)) {
-    ui.toast(t('toast.runLoadFailed'), 'bad', 2600);
-    ui.showMenu();
+    ui.showMenu('toast.runLoadFailed');
     return;
   }
   currentSetup = { civ: game.civ.id, biome: game.biome.id };

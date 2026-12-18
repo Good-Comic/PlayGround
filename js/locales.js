@@ -392,7 +392,7 @@ const EN_UI = {
   'toast.stewardEnabled': '{name} enabled.',
   'toast.stewardPaused': '{name} paused.',
   'toast.runSaved': 'Run saved.',
-  'toast.runSaveFailed': 'Unable to save the run.',
+  'toast.runSaveFailed': 'Save failed. Retry before leaving.',
   'toast.runLoaded': 'Run loaded.',
   'toast.noSave': 'No saved run to continue.',
   'toast.runLoadFailed': 'Unable to load the saved run.',

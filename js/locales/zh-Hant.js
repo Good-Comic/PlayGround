@@ -329,7 +329,7 @@ export const ui = {
   'toast.stewardEnabled': '{name}已啟用。',
   'toast.stewardPaused': '{name}已暫停。',
   'toast.runSaved': '遠征已儲存。',
-  'toast.runSaveFailed': '無法儲存遠征。',
+  'toast.runSaveFailed': '儲存失敗。請在離開前重試。',
   'toast.runLoaded': '遠征已載入。',
   'toast.noSave': '沒有可繼續的遠征。',
   'toast.runLoadFailed': '無法載入遠征。',

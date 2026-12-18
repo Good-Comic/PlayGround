@@ -329,7 +329,7 @@ export const ui = {
   'toast.stewardEnabled': '{name}が有効になった。',
   'toast.stewardPaused': '{name}を停止した。',
   'toast.runSaved': '遠征を保存しました。',
-  'toast.runSaveFailed': '遠征を保存できません。',
+  'toast.runSaveFailed': '保存失敗。終了前にもう一度保存してください。',
   'toast.runLoaded': '遠征を読み込みました。',
   'toast.noSave': '続けられる遠征がありません。',
   'toast.runLoadFailed': '遠征を読み込めません。',

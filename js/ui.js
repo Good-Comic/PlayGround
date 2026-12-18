@@ -205,7 +205,13 @@ export class UI {
     this.el.soundIcon.innerHTML = `<use href="#${enabled ? 'i-sound' : 'i-muted'}"/>`;
   }
 
-  showMenu() {
+  showMenu(errorKey = null) {
+    const status = this.$('load-status');
+    status.hidden = !errorKey;
+    if (errorKey) status.dataset.i18n = errorKey;
+    else delete status.dataset.i18n;
+    status.textContent = errorKey ? t(errorKey) : '';
+    if (errorKey) status.scrollIntoView({ block: 'nearest' });
     this.menuVisible = true;
     this.el.menu.classList.remove('is-leaving');
     this.el.hud.classList.add('is-hidden');
@@ -260,7 +266,13 @@ export class UI {
 
   saveCurrentRun() {
     const saved = this.callbacks.save?.();
-    this.toast(t(saved ? 'toast.runSaved' : 'toast.runSaveFailed'), saved ? 'good' : 'bad', 2200);
+    this.setSaveStatus(saved ? 'toast.runSaved' : 'toast.runSaveFailed');
+  }
+
+  setSaveStatus(key) {
+    const status = this.$('save-status');
+    status.dataset.i18n = key;
+    status.textContent = t(key);
   }
 
   openGM() {
@@ -345,6 +357,7 @@ export class UI {
   }
 
   showPause(show) {
+    if (show && !this.pauseOpen) this.setSaveStatus('pause.flavor');
     this.pauseOpen = show;
     this.el.pause.hidden = !show;
     if (show) {

@@ -326,7 +326,7 @@ export const ui = {
   "toast.stewardEnabled": "{name}已启用。",
   "toast.stewardPaused": "{name}已暂停。",
   "toast.runSaved": "远征已保存。",
-  "toast.runSaveFailed": "无法保存远征。",
+  "toast.runSaveFailed": "保存失败。请在离开前重试。",
   "toast.runLoaded": "远征已载入。",
   "toast.noSave": "没有可继续的远征。",
   "toast.runLoadFailed": "无法载入远征。",
