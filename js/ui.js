@@ -78,6 +78,7 @@ export class UI {
       civBlurb: this.$('setup-civ-blurb'), biomeBlurb: this.$('setup-biome-blurb'),
       autoEcon: this.$('auto-econ'), autoMil: this.$('auto-mil'), boonHint: this.$('boon-hint-text'),
       continueBtn: this.$('btn-continue'), saveBtn: this.$('btn-save'),
+      saveStatus: this.$('save-status'),
       settingsOverlay: this.$('settings-overlay'), gmOverlay: this.$('gm-overlay'),
       settingsSpeed: this.$('settings-speed'), settingsAutoEcon: this.$('settings-auto-econ'),
       settingsAutoMil: this.$('settings-auto-mil'), settingsReducedMotion: this.$('settings-reduced-motion'),
@@ -260,7 +261,9 @@ export class UI {
 
   saveCurrentRun() {
     const saved = this.callbacks.save?.();
-    this.toast(t(saved ? 'toast.runSaved' : 'toast.runSaveFailed'), saved ? 'good' : 'bad', 2200);
+    const status = this.el.saveStatus;
+    status.dataset.i18n = saved ? 'toast.runSaved' : 'toast.runSaveFailed';
+    status.textContent = t(status.dataset.i18n);
   }
 
   openGM() {
@@ -345,6 +348,10 @@ export class UI {
   }
 
   showPause(show) {
+    if (show && !this.pauseOpen) {
+      this.el.saveStatus.dataset.i18n = 'pause.flavor';
+      this.el.saveStatus.textContent = t('pause.flavor');
+    }
     this.pauseOpen = show;
     this.el.pause.hidden = !show;
     if (show) {
