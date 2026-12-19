@@ -1,0 +1,2 @@
+# BOON-ROUNDTRIP-F23D
+v775 認領 5049f5e22401ce2aadf4f3582903a7e69aa34f3a。遠端驗證 fdb85c450483ee41b68fc7c9ca92f927477737f3。已定位獨立整合候選 786400c1 的取得順序缺陷，待在其獨立後繼沿用 9a1a6709 的順序修正，核對領牌再讀。未動正式整合分支，跨版遷移與跨波排序 SPEC_DECISION_REQUIRED，封裝 BLOCKED_MAINTAINER_APPROVAL。
