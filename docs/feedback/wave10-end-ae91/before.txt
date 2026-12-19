@@ -1,0 +1,35 @@
+{"t":90,"count":8,"active":false,"warned":true,"calls":0}
+{"t":120,"count":0,"active":true,"warned":true,"calls":0}
+{"t":150,"count":0,"active":true,"warned":true,"calls":1}
+{"t":180,"count":0,"active":true,"warned":true,"calls":2}
+{"t":210,"count":0,"active":true,"warned":true,"calls":3}
+{"t":240,"count":0,"active":true,"warned":true,"calls":3}
+{"phase":"defeat","reports":[{"win":false,"stats":{"waves":9,"kills":278,"gathered":10123.308675373019,"assists":0,"time":1255.433433332597,"civId":"FRK","biomeId":"steppe"}}]}
+新波次 true true 2
+{"phase":"victory","reports":[{"win":true,"stats":{"waves":10,"kills":278,"gathered":10123.308675373019,"assists":0,"time":1255.433433332597,"civId":"FRK","biomeId":"steppe"}}]}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   '出兵 90',
++   '出兵 150',
++   '出兵 180',
++   '出兵 210',
++   '前波狀態殘留'
++ ]
+- []
+
+    at file:///workspace/riftwatch-wave10-end-ae91/docs/feedback/wave10-end-ae91/extension.mjs:76:8 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ '出兵 90', '出兵 150', '出兵 180', '出兵 210', '前波狀態殘留' ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.19.0

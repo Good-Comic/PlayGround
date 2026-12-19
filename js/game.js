@@ -2162,6 +2162,9 @@ export class Game {
     this.waveClock = 0;
     this.waveEnraged = false;
     this.waveEndTimer = 0;
+    this.bossExtensionActive = false;
+    this.bossExtensionWarned = false;
+    this.bossExtensionReinforcements = 0;
     this.waveSpawns = plan.spawns.map(group => ({ ...group, spawned: false }));
     this.waveTotal = plan.totalUnits;
     const tc = this.getTownCenter();
@@ -2468,7 +2471,7 @@ export class Game {
       const angle = (i / 4) * Math.PI * 2;
       const x = boss.x + Math.cos(angle) * 3;
       const y = boss.y + Math.sin(angle) * 3;
-      this.spawnUnit('M', x, y, 'enemy');
+      this.spawnUnit('militia', x, y, 'enemy');
     }
   }
 
