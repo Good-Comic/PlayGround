@@ -287,7 +287,9 @@ export class Game {
     }
     this.resources = { ...snapshot.resources };
     this.effects = { ...snapshot.effects };
-    this.boons = BOONS.filter(boon => snapshot.boons?.includes(boon.id));
+    // 依存檔的取得順序還原，效果已包含在快照中。
+    const acquired = new Set(Array.isArray(snapshot.boons) ? snapshot.boons : []);
+    this.boons = [...acquired].map(id => BOONS.find(boon => boon.id === id)).filter(Boolean);
     this.boonChoices = offered.map(id => BOONS.find(boon => boon.id === id));
     this.boonRerolls = Number.isSafeInteger(snapshot.boonRerolls) && snapshot.boonRerolls >= 0 ? snapshot.boonRerolls : 0;
     this.stats = { ...snapshot.stats };
@@ -779,12 +781,14 @@ export class Game {
 
   update(dt) {
     const baseDt = Math.max(0, Math.min(dt, 0.05));
-    this.time += baseDt;
     this.updateCamera(baseDt);
-    if (this.inMenu || this.paused) { this.updateParticles(baseDt); return; }
-    if (this.phase === 'victory' || this.phase === 'defeat') { this.updateParticles(baseDt); return; }
+    if (this.inMenu || this.paused || this.phase === 'boon' ||
+        this.phase === 'victory' || this.phase === 'defeat') {
+      this.updateParticles(baseDt);
+      return;
+    }
     dt = baseDt * (this.speed || 1);
-    this.time += baseDt * ((this.speed || 1) - 1);
+    this.time += dt;
     this.updateAgeResearch(dt);
 
     if (this.phase === 'prep') {
@@ -794,6 +798,7 @@ export class Game {
     } else if (this.phase === 'wave') {
       this.runTime += dt;
       this.updateWave(dt);
+      if (this.phase === 'boon') return;
     }
 
     this.updateAutoAids(dt);

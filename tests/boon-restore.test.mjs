@@ -38,3 +38,46 @@ test('舊戰鬥存檔可讀；不完整恩賜資料在修改遊戲狀態前拒�
     assert.equal(g.phase, legacy.phase);
   }
 });
+
+test('待選與領取後再讀保留恩賜取得順序，不重複套用效果', () => {
+  const game = new Game();
+  const save = game.snapshot();
+  const [first, second, offered] = BOONS;
+  save.phase = 'boon';
+  save.boons = [second.id, 'unknown', first.id, second.id];
+  save.boonChoices = [offered.id];
+  game.restore(save);
+  assert.deepEqual(game.boons, [second, first]);
+  assert.deepEqual(game.effects, save.effects);
+  game.chooseBoon(game.boonChoices[0]);
+  const next = game.snapshot();
+  const restored = new Game();
+  restored.restore(next);
+  assert.deepEqual(restored.boons, [second, first, offered]);
+  assert.deepEqual(restored.effects, next.effects);
+  assert.equal(restored.waveIndex, save.waveIndex + 1);
+});
+
+test('選牌開啟當幀停止戰場，讀檔等待及準備期暫停不推進時間', () => {
+  const game = new Game();
+  game.inMenu = false;
+  game.phase = 'wave';
+  game.updateWave = () => { game.phase = 'boon'; game.boonChoices = game.pickBoons(); };
+  game.updateAutoAids = () => assert.fail('選牌期間不可繼續自動生產');
+  game.update(.05);
+  const saved = game.snapshot();
+  const copy = new Game();
+  copy.restore(saved);
+  copy.inMenu = false;
+  for (let i = 0; i < 60; i++) copy.update(.05);
+  assert.equal(copy.time, saved.time);
+  assert.deepEqual(copy.resources, saved.resources);
+  assert.equal(copy.rng.state >>> 0, saved.rngState >>> 0);
+  copy.chooseBoon(copy.boonChoices[0]);
+  copy.paused = true;
+  copy.update(.05);
+  assert.equal(copy.time, saved.time);
+  copy.paused = false;
+  copy.update(.05);
+  assert.ok(copy.time > saved.time);
+});
