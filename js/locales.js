@@ -152,6 +152,7 @@ const EN_UI = {
   'selection.hintVillager': 'Right-click a resource to gather · Build with the commands above',
   'selection.hintHero': 'Tab or Control to take direct command · Q mark · E aegis',
   'selection.hintUnit': 'Right-click an enemy to attack · Right-click ground to march',
+  'rally.spawnBlocked': 'Waiting for clear ground to deploy',
   'selection.trainingProgress': 'Training {unit} · {seconds}s',
   'selection.hp': 'hp',
   'selection.pop': 'pop',

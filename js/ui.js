@@ -695,7 +695,7 @@ export class UI {
       let stats = `<span><b>${Math.round(e.maxHp)}</b> ${t('selection.hp')}</span>`;
       if (def.pop) stats += `<span><b>+${def.pop}</b> ${t('selection.pop')}</span>`;
       if (def.attack) stats += `<span><b>${Math.round(def.attack * (e.team === 'player' && e.type === 'tower' ? game.effects.towerDamageMul : 1))}</b> ${t('selection.atk')}</span>`;
-      if (e.queue?.length) stats += `<span><b>${t('selection.training')}</b> ${t(`unit.${e.queue[0].type}.name`)} (${Math.ceil(e.queue[0].remaining)}s)</span>`;
+      if (e.queue?.length) stats += `<span><b>${t('selection.training')}</b> ${t(`unit.${e.queue[0].type}.name`)}</span>`;
       el.selectionStats.innerHTML = stats;
       el.panelHint.textContent = def.dropoff ? t('selection.hintDropoff') : def.pop ? t('selection.hintPop') : e.type === 'core' ? t('selection.hintTownCenter') : t('selection.hintBuilding');
       this.drawPortrait(e);
@@ -880,7 +880,7 @@ export class UI {
       return;
     }
     this.trainingShownFor = one;
-    this.el.selectionSub.textContent = t('selection.trainingProgress', { unit: t(`unit.${first.type}.name`), seconds: Math.ceil(first.remaining) });
+    this.el.selectionSub.textContent = first.remaining <= 0 ? t('rally.spawnBlocked') : t('selection.trainingProgress', { unit: t(`unit.${first.type}.name`), seconds: Math.ceil(first.remaining) });
   }
 
   drawPortrait(entity, selection) {

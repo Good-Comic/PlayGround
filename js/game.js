@@ -569,12 +569,31 @@ export class Game {
   spawnUnit(type, x, y, team = 'player', options = {}) {
     const def = UNIT_TYPES[type];
     if (!def) return null;
+    // 先確認部署位置，避免重試時耗用單位編號及初始化亂數。
+    const probe = { team, typeDef: def };
+    const freeSpawn = (px, py) => this.isWalkable(px, py, probe) && this.units.every(v =>
+      !v.alive || dist(px, py, v.x, v.y) >= (def.radius || .24) + (v.typeDef.radius || .24));
+    let sx = clamp(x, 0.6, this.world.size - 0.6), sy = clamp(y, 0.6, this.world.size - 0.6);
+    if (!freeSpawn(sx, sy)) {
+      let found = false;
+      for (let r = .5; r <= 5 && !found; r += .5) {
+        for (let i = 0; i < 24; i++) {
+          const a = i * Math.PI / 12;
+          sx = x + Math.cos(a) * r;
+          sy = y + Math.sin(a) * r;
+          if (freeSpawn(sx, sy)) { found = true; break; }
+        }
+      }
+      if (!found) return null;
+      x = sx;
+      y = sy;
+    }
     const maxHp = team === 'enemy'
       ? Math.round(def.hp * this.computeUnitHpMul(def, team))
       : this.computeUnitMaxHpFor(def, def.hp);
     const u = {
       id: this.nextId++, kind: 'unit', team, type, typeDef: def, combatAt: -99,
-      x: clamp(x, 0.6, this.world.size - 0.6), y: clamp(y, 0.6, this.world.size - 0.6),
+      x: sx, y: sy,
       hp: maxHp, maxHp, baseMaxHp: def.hp, pop: this.computeUnitPop(def),
       armor: (def.armor || 0) + (team === 'player' && def.category === 'infantry' ? this.effects.infantryArmor : 0),
       attack: def.attack * (team === 'enemy' ? 1 + this.waveIndex * 0.035 : 1),
@@ -591,16 +610,6 @@ export class Game {
       eventRegen: 0, buildingDamageMul: 1, convertResist: false, eventRetreat: 0,
       eventRetreatCd: 0, eventFireCd: 0, duel: false, chargeReady: true, chargeCd: 0,
     };
-    const freeSpawn = (px,py) => this.isWalkable(px,py,u) && this.units.every(v=>!v.alive || dist(px,py,v.x,v.y)>=(u.typeDef.radius||.24)+(v.typeDef.radius||.24));
-    if (!freeSpawn(u.x,u.y)) {
-      let spawn = null;
-      for (let r=.5;r<=5 && !spawn;r+=.5) for(let i=0;i<24;i++) {
-        const a=i*Math.PI/12, px=x+Math.cos(a)*r, py=y+Math.sin(a)*r;
-        if(freeSpawn(px,py)) {spawn={x:px,y:py};break;}
-      }
-      if (!spawn) return null;
-      u.x=spawn.x;u.y=spawn.y;u.guardOrigin={...spawn};
-    }
     this.units.push(u);
     this.crowd?.insert(u);
     if (u.hero && team === 'player') this.hero = u;
@@ -934,7 +943,8 @@ export class Game {
           this.resources.gold += gain;
           this.stats.gathered += gain;
         }
-        continue;
+        // 薩拉森市場產金後仍須處理已付款的訓練佇列。
+        if (!b.queue.length) continue;
       }
       if (b.type === 'shrine' && b.team === 'player') {
         const radius = b.typeDef.healRadius || 5;
@@ -972,6 +982,10 @@ export class Game {
           const sx = b.x + b.w / 2 + Math.cos(angle) * (b.w / 2 + 0.8);
           const sy = b.y + b.h / 2 + Math.sin(angle) * (b.h / 2 + 0.8);
           const unit = this.spawnUnit(item.type, sx, sy, 'player');
+          if (!unit) {
+            item.remaining = 0;
+            continue;
+          }
           this.stats.trained++;
           if (item.type === 'villager') {
             const node = this.findResource('wood', sx, sy) || this.findResource('food', sx, sy);

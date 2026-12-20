@@ -89,6 +89,7 @@ export const ui = {
   'selection.hintVillager': '右鍵資源採集 · 用上方指令建造',
   'selection.hintHero': 'Tab 或 Control 直接操控 · Q 標記 · E 神盾',
   'selection.hintUnit': '右鍵敵人攻擊 · 右鍵地面行軍',
+  'rally.spawnBlocked': '等待可用空間部署',
   'selection.trainingProgress': '訓練 {unit} · {seconds} 秒',
   'selection.hp': '生命',
   'selection.pop': '人口',

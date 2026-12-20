@@ -89,6 +89,7 @@ export const ui = {
   'selection.hintVillager': '右クリックで資源採集 · 上の命令で建設',
   'selection.hintHero': 'Tab または Control で直接操作 · Q 標的 · E イージス',
   'selection.hintUnit': '右クリックで敵を攻撃 · 右クリックで地面を行軍',
+  'rally.spawnBlocked': '配置できる空間を待っています',
   'selection.trainingProgress': '{unit}を訓練中 · {seconds}秒',
   'selection.hp': '体力',
   'selection.pop': '人口',
