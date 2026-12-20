@@ -1,4 +1,4 @@
-import { BOONS, RESOURCES, WAVES } from './data.js';
+import { BOONS, BIOMES, CIVILIZATIONS, RESOURCES, WAVES } from './data.js';
 
 const SAVE_KEY = 'riftwatch.run.v1';
 
@@ -21,6 +21,10 @@ function readSave() {
   let raw;
   try { raw = localStorage.getItem(SAVE_KEY); }
   catch { return { state: 'blocked' }; }
+  return classifySave(raw);
+}
+
+function classifySave(raw) {
   if (raw === null) return { state: 'empty' };
 
   let run;
@@ -58,9 +62,18 @@ export function hasSavedRun() {
   return savedRunState() === 'ready';
 }
 
-export function saveRun(game) {
+export function saveRun(game, confirmReplace) {
   if (!game || game.inMenu) return false;
   try {
+    // 讀取失敗由下方 catch 中止。確認只適用於玩家當時看到的存檔。
+    const raw = localStorage.getItem(SAVE_KEY);
+    const { state, run } = classifySave(raw);
+    const unknownSetup = run && (!CIVILIZATIONS.some(c => c.id === run.civId) ||
+      !BIOMES.some(b => b.id === run.biomeId));
+    if (state === 'damaged' || state === 'unsupported' || unknownSetup) {
+      if (confirmReplace?.() !== true) return null;
+      if (localStorage.getItem(SAVE_KEY) !== raw) return false;
+    }
     const snapshot = game.snapshot();
     localStorage.setItem(SAVE_KEY, JSON.stringify(snapshot));
     return true;

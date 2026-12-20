@@ -333,6 +333,8 @@ export const ui = {
   "save.damaged": "存檔不完整或已損毀，原檔仍保留。",
   "save.unsupported": "目前版本無法載入這份存檔，原檔仍保留。",
   "save.blocked": "無法讀取存檔，請檢查瀏覽器的儲存權限。",
+  "save.replace": "要用目前的遠征覆蓋無法讀取的存檔嗎？覆蓋後無法復原。",
+  "save.kept": "已取消儲存，原檔仍保留。",
   'toast.noSave': '沒有可繼續的遠征。',
   'toast.runLoadFailed': '無法載入遠征。',
   'toast.gmNeedsRun': '請先開始或繼續一場遠征。',

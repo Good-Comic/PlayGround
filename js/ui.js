@@ -271,7 +271,7 @@ export class UI {
   saveCurrentRun() {
     const saved = this.callbacks.save?.();
     const status = this.el.saveStatus;
-    status.dataset.i18n = saved ? 'toast.runSaved' : 'toast.runSaveFailed';
+    status.dataset.i18n = saved === null ? 'save.kept' : saved ? 'toast.runSaved' : 'toast.runSaveFailed';
     status.textContent = t(status.dataset.i18n);
   }
 

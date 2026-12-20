@@ -89,7 +89,7 @@ function continueRun() {
 
 function saveCurrentRun() {
   if (!game || game.inMenu || ['victory', 'defeat'].includes(game.phase)) return false;
-  return saveRun(game);
+  return saveRun(game, () => window.confirm(t('save.replace')));
 }
 
 function quitToMenu() {
