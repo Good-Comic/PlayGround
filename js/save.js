@@ -1,25 +1,61 @@
-import { BOONS } from './data.js';
+import { BOONS, RESOURCES, WAVES } from './data.js';
 
 const SAVE_KEY = 'riftwatch.run.v1';
 
+function pendingBoonState(snapshot) {
+  if (snapshot.phase !== 'boon') return 'ready';
+  const ids = snapshot.boonChoices;
+  const owned = snapshot.boons ?? [];
+  if (!Array.isArray(owned) || !Array.isArray(ids) || ids.length < 1 || ids.length > 3 ||
+      new Set(ids).size !== ids.length ||
+      ids.some(id => typeof id !== 'string' || !id.trim() || owned.includes(id))) return 'damaged';
+  return ids.every(id => BOONS.some(boon => boon.id === id)) ? 'ready' : 'unsupported';
+}
+
 export function pendingBoonIds(snapshot) {
   if (snapshot.phase !== 'boon') return [];
-  const ids = snapshot.boonChoices;
-  const owned = Array.isArray(snapshot.boons) ? snapshot.boons : [];
-  if (!Array.isArray(ids) || ids.length < 1 || ids.length > 3 || new Set(ids).size !== ids.length ||
-      ids.some(id => owned.includes(id) || !BOONS.some(boon => boon.id === id))) return null;
-  return ids;
+  return pendingBoonState(snapshot) === 'ready' ? snapshot.boonChoices : null;
+}
+
+function readSave() {
+  let raw;
+  try { raw = localStorage.getItem(SAVE_KEY); }
+  catch { return { state: 'blocked' }; }
+  if (raw === null) return { state: 'empty' };
+
+  let run;
+  try { run = JSON.parse(raw); }
+  catch { return { state: 'damaged' }; }
+  if (!Number.isInteger(run?.version)) return { state: 'damaged' };
+  if (run.version !== 1) return { state: 'unsupported' };
+  // 只檢查續玩必需的欄位，舊版可選欄位仍交由 restore 補齊。
+  if (!Number.isFinite(run.seed) ||
+      !['x', 'y', 'targetX', 'targetY', 'zoom', 'targetZoom'].every(k => Number.isFinite(run.camera?.[k])) ||
+      !Number.isFinite(run.phase === 'wave' ? run.waveClock : run.prepTimer) ||
+      ![run.worldResources, run.waveReports, run.waveSpawns, run.selection, run.director?.assistLog]
+        .every(list => list == null || (Array.isArray(list) && list.every(entry => entry != null))) ||
+      !run.civId || !run.biomeId ||
+      !['prep', 'wave', 'boon'].includes(run.phase) || !Number.isInteger(run.waveIndex) ||
+      run.waveIndex < 0 || run.waveIndex >= WAVES.length ||
+      !RESOURCES.every(key => Number.isFinite(run.resources?.[key])) ||
+      !Array.isArray(run.units) || !Array.isArray(run.buildings) ||
+      !run.buildings.some(b => b?.type === 'core') ||
+      ![run.units, run.buildings].every(list => list.every(o =>
+        o?.type && Number.isFinite(o.id) && Number.isFinite(o.x) && Number.isFinite(o.y) && Number.isFinite(o.hp)))) {
+    return { state: 'damaged' };
+  }
+
+  // 此分支可還原待選恩賜。區分選項結構損毀與本版沒有的卡牌。
+  const state = pendingBoonState(run);
+  return state === 'ready' ? { state, run } : { state };
+}
+
+export function savedRunState() {
+  return readSave().state;
 }
 
 export function hasSavedRun() {
-  try {
-    const raw = localStorage.getItem(SAVE_KEY);
-    if (!raw) return false;
-    const snapshot = JSON.parse(raw);
-    return snapshot?.version === 1 && !!snapshot.seed && !!snapshot.civId && !!snapshot.biomeId && pendingBoonIds(snapshot) !== null;
-  } catch {
-    return false;
-  }
+  return savedRunState() === 'ready';
 }
 
 export function saveRun(game) {
@@ -36,11 +72,9 @@ export function saveRun(game) {
 
 export function loadRun(game) {
   try {
-    const raw = localStorage.getItem(SAVE_KEY);
-    if (!raw) return false;
-    const snapshot = JSON.parse(raw);
-    if (snapshot?.version !== 1) return false;
-    game.restore(snapshot);
+    const { run } = readSave();
+    if (!run) return false;
+    game.restore(run);
     return true;
   } catch (error) {
     console.error('Unable to load run', error);

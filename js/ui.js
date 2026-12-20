@@ -207,6 +207,9 @@ export class UI {
   }
 
   showMenu(errorKey = null) {
+    const state = this.callbacks.saveState();
+    if (state === 'empty' && errorKey) errorKey = 'toast.noSave';
+    if (state !== 'ready' && state !== 'empty') errorKey = `save.${state}`;
     const status = this.$('load-status');
     status.hidden = !errorKey;
     if (errorKey) status.dataset.i18n = errorKey;
@@ -219,7 +222,7 @@ export class UI {
     this.el.hud.setAttribute('aria-hidden', 'true');
     this.closeSettings();
     this.closeGM();
-    if (this.el.continueBtn) this.el.continueBtn.hidden = !this.callbacks.hasSave?.();
+    if (this.el.continueBtn) this.el.continueBtn.hidden = state !== 'ready';
   }
 
   hideMenu() {

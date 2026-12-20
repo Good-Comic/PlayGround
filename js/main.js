@@ -5,7 +5,7 @@ import { Renderer } from './renderer.js';
 import { UI } from './ui.js';
 import { t } from './i18n.js';
 import { clamp, seedFromDate, seedFromString } from './utils.js';
-import { clearSavedRun, hasSavedRun, loadRun, saveRun } from './save.js';
+import { clearSavedRun, savedRunState, loadRun, saveRun } from './save.js';
 
 const canvas = document.getElementById('game');
 const sound = new Sound();
@@ -63,10 +63,6 @@ function restartRun() {
 
 
 function continueRun() {
-  if (!hasSavedRun()) {
-    ui.showMenu('toast.noSave');
-    return;
-  }
   if (!loadRun(game)) {
     ui.showMenu('toast.runLoadFailed');
     return;
@@ -138,7 +134,7 @@ ui = new UI(game, {
     sound.setEnabled(!sound.enabled);
     return sound.enabled;
   },
-  hasSave: hasSavedRun,
+  saveState: savedRunState,
   save: saveCurrentRun,
   continue: continueRun,
   settings: settings => {
