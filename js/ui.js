@@ -699,10 +699,18 @@ export class UI {
       const side = t(target.team === 'player' ? 'tooltip.teamYou' : 'tooltip.teamEnemy');
       sub = `${side} · ${t('tooltip.hp', { hp: Math.max(0, Math.round(target.hp)), max: Math.round(target.maxHp) })}`;
     }
-    tooltip.innerHTML = `<b>${name}</b><span>${sub}</span>`;
-    const tw = tooltip.offsetWidth, th = tooltip.offsetHeight;
-    tooltip.style.left = `${Math.min(mx + 16, window.innerWidth - tw - 10)}px`;
-    tooltip.style.top = `${Math.min(my + 18, window.innerHeight - th - 10)}px`;
+    // CSS 使用提示框自身尺寸限制位置，避免每幀寫入文字後同步排版。
+    const title = tooltip.firstElementChild, detail = tooltip.lastElementChild;
+    if (title.textContent !== name) title.textContent = name;
+    if (detail.textContent !== sub) detail.textContent = sub;
+    if (mx !== this.hoverX) {
+      tooltip.style.setProperty('--hover-x', `${mx + 16}px`);
+      this.hoverX = mx;
+    }
+    if (my !== this.hoverY) {
+      tooltip.style.setProperty('--hover-y', `${my + 18}px`);
+      this.hoverY = my;
+    }
   }
 
   selectionSignature(game) {

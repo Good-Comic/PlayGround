@@ -186,6 +186,11 @@ svg { display: block; width: 1em; height: 1em; }
 @keyframes toastOut { to { opacity: 0; transform: translateY(-5px); } }
 
 .hover-tooltip {
+  top: 0; left: 0; width: max-content; max-width: calc(100vw - 20px);
+  transform: translate(
+    min(var(--hover-x), 100vw - 100% - 10px),
+    min(var(--hover-y), 100vh - 100% - 10px)
+  );
   position: fixed; z-index: 60; display: none; pointer-events: none; min-width: 150px;
   padding: 7px 10px; background: rgba(16, 14, 10, .94); border: 1px solid rgba(213, 173, 88, .35);
   font-size: calc(10px * var(--ui-scale, 1)); color: #d9c8a4; box-shadow: 0 8px 20px rgba(0, 0, 0, .35);
