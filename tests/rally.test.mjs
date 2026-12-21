@@ -10,3 +10,20 @@ test('rally survives real Game snapshot/restore and older saves without a rally 
 test('unreachable rally is reported without crossing water or dropping orders silently',()=>{const g=arena();g.world.tile=(x,y)=>({terrain:x>=14&&x<16?'water':'grass'});const b=g.addBuilding('barracks',8,10,true);assert.ok(g.setRally(b,25,12));b.queue=[{type:'militia',remaining:0,total:1}];g.updateBuildings(.05);const u=g.units[0];for(let i=0;i<100&&!u.orderFailure;i++){g.time+=.05;g.updateUnits(.05);}assert.equal(u.orderFailure,'unreachable');assert.equal(u.state,'idle');assert.ok(u.x<14);});
 
 test('rally clear does not consume a training shortcut or hide an existing market entry',async()=>{const {UI}=await import('../js/ui.js');const g=arena();g.effects.marketHiresAny=true;const b=g.addBuilding('market',10,10,true);g.setSelection([b]);const before=UI.prototype.getCommands.call({},g).slice(0,6).map(c=>c.id);g.setRally(b,25,25);const after=UI.prototype.getCommands.call({},g).slice(0,6).map(c=>c.id);assert.deepEqual(after,before);assert.ok(before.some(c=>c.startsWith('train:')));assert.ok(!after.includes('rally:clear'));});
+
+test('移動既有旗標不重建訓練按鈕，設旗與清除仍刷新提示', async () => {
+  const { UI } = await import('../js/ui.js');
+  const g = arena();
+  const b = g.addBuilding('barracks', 10, 10, true);
+  g.setSelection([b]);
+  const signature = () => UI.prototype.commandSignature(g);
+  const empty = signature();
+  g.setRally(b, 20, 20);
+  const flagged = signature();
+  assert.notEqual(flagged, empty);
+  g.setRally(b, 24, 21);
+  assert.deepEqual(b.rally, {x:24, y:21});
+  assert.equal(signature(), flagged);
+  g.command('rally:clear');
+  assert.equal(signature(), empty);
+});
