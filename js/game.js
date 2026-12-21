@@ -353,7 +353,10 @@ export class Game {
         gatherTarget: ref(unit.gatherTarget),
         buildTarget: ref(unit.buildTarget),
         dropTarget: ref(unit.dropTarget),
-        targetPos: unit.targetPos ? { ...unit.targetPos } : null,
+        targetPos: unit.targetPos ? {
+          ...unit.targetPos,
+          ...(this.moveCommandFeedback?.get(unit.targetPos)?.rally ? { rallyNotice: true } : {}),
+        } : null,
       })),
       buildings: this.buildings.map(building => pick(building, buildingKeys)),
       projectiles: this.projectiles.map(p => ({
@@ -573,6 +576,8 @@ export class Game {
           if (!unit?.alive || unit.team !== 'player' || unit.state !== 'move' || unit.tacticalOrder) continue;
           const target = unit.targetPos;
           if (target && Number.isFinite(target.x) && Number.isFinite(target.y) && !this.moveCommandFeedback.has(target)) {
+            if (target.rallyNotice === true && ids.length === 1) feedback.rally = true;
+            delete target.rallyNotice;
             this.moveCommandFeedback.set(target, feedback);
           }
         }
@@ -1030,7 +1035,11 @@ export class Game {
       const node=this.world.resources.find(n=>n.id===r.resourceId&&n.alive&&n.amount>0);
       if(node){this.orderGather(unit,node);return true;}
     }
-    this.commandMove([unit],r.x,r.y);return true;
+    this.commandMove([unit], r.x, r.y);
+    // 綁定這次集結的目的地；另下命令後不會誤報舊旗標。
+    this.moveCommandFeedback ??= new WeakMap();
+    this.moveCommandFeedback.set(unit.targetPos, { shown: false, rally: true });
+    return true;
   }
 
   buildingCost(type) {
@@ -1600,7 +1609,10 @@ export class Game {
         if (feedback && !feedback.shown && (u.orderFailure === 'unreachable' ||
             dist(u.x, u.y, u.targetPos.x, u.targetPos.y) >= .08)) {
           feedback.shown = true;
-          const message = u.orderFailure === 'unreachable' ? 'toast.moveUnreachable' : 'toast.moveAlternateEndpoint';
+          const unreachable = u.orderFailure === 'unreachable';
+          const message = feedback.rally
+            ? (unreachable ? 'rally.unreachable' : 'rally.short')
+            : (unreachable ? 'toast.moveUnreachable' : 'toast.moveAlternateEndpoint');
           this.toast(t(message), '', 2400);
         }
         u.state = u.hold ? 'hold' : 'idle';
@@ -3612,7 +3624,12 @@ export class Game {
       const hit=this.pickAt(sx,sy),wp=this.worldAt(sx,sy),resource=hit?.resource?hit:null;
       const x=resource?resource.x:wp.x,y=resource?resource.y:wp.y;
       let changed=false;for(const b of producers)changed=this.setRally(b,x,y,resource)||changed;
-      if(changed){this.sound?.command();this.addCommandMarker(x,y,false);}else this.toast(t('rally.invalid'),'bad',2200);
+      if (changed) {
+        this.sound?.command();
+        this.addCommandMarker(x, y, false);
+      } else {
+        this.toast(t(producers.some(b => b.rally) ? 'rally.kept' : 'rally.invalid'), 'bad', 2400);
+      }
       return;
     }
     const hit = this.pickAt(sx, sy);
