@@ -1025,8 +1025,11 @@ export class Game {
   setRally(b, x, y, resource=null) {
     if(!this.canSetRally(b) || !Number.isFinite(x) || !Number.isFinite(y) || x<0 || y<0 || x>=this.world.size || y>=this.world.size)return false;
     if(!resource && !this.isWalkable(x,y,{team:'player',typeDef:{radius:.3}}))return false;
+    const firstFlag = !b.rally;
     b.rally={x,y,...(resource?.alive && resource.amount>0?{resourceId:resource.id}:{})};
-    this.hooks.selectionChanged?.();return true;
+    // 地圖每幀讀取旗標位置，只有首次設旗需要顯示清除按鈕。
+    if (firstFlag) this.hooks.selectionChanged?.();
+    return true;
   }
 
   applyRally(b,unit) {

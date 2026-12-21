@@ -323,7 +323,9 @@ canvas.addEventListener('pointerdown', e => {
     canvas.setPointerCapture?.(e.pointerId);
     game.grabbing = true;
   } else if (e.button === 2) {
-    game.orderMode=null;ui.updateSelection(true);
+    const settingFlag = !game.orderMode && !game.placement && game.selection.length === 1 && game.canSetRally(game.selection[0]);
+    game.orderMode = null;
+    if (!settingFlag) ui.updateSelection(true);
     e.preventDefault();
     game.issueCommand(pos.x, pos.y);
   } else if (e.button === 1) {

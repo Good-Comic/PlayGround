@@ -17,6 +17,8 @@ test('移動既有旗標不重建訓練按鈕，設旗與清除仍刷新提示',
   const b = g.addBuilding('barracks', 10, 10, true);
   g.setSelection([b]);
   const signature = () => UI.prototype.commandSignature(g);
+  let changes = 0;
+  g.hook("selectionChanged", () => changes++);
   const empty = signature();
   g.setRally(b, 20, 20);
   const flagged = signature();
@@ -24,6 +26,8 @@ test('移動既有旗標不重建訓練按鈕，設旗與清除仍刷新提示',
   g.setRally(b, 24, 21);
   assert.deepEqual(b.rally, {x:24, y:21});
   assert.equal(signature(), flagged);
+  assert.equal(changes, 1);
   g.command('rally:clear');
   assert.equal(signature(), empty);
+  assert.equal(changes, 2);
 });
