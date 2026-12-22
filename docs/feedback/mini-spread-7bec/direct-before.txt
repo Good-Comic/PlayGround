@@ -1,0 +1,24 @@
+✔ 小地圖只重用完全相同的視野，失敗後依實際狀態重繪 (10.573746ms)
+✔ 密集友軍省略被完全覆蓋的視野，移出、死亡和敵軍不會留下舊視野 (53.674103ms)
+✖ 小地圖分散視野直接畫，接近或建築視距涵蓋中心時恢復覆蓋判定 (8.778108ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 114.839783
+
+✖ failing tests:
+
+test at tests/minimap-fog-reuse.test.mjs:51:1
+✖ 小地圖分散視野直接畫，接近或建築視距涵蓋中心時恢復覆蓋判定 (8.778108ms)
+  TypeError: ui.minimapNeedsPruning is not a function
+      at TestContext.<anonymous> (file:///workspace/riftwatch-mini-spread-7bec/tests/minimap-fog-reuse.test.mjs:54:19)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
