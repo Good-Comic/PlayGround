@@ -47,3 +47,15 @@ test('密集友軍省略被完全覆蓋的視野，移出、死亡和敵軍不�
   g.units.length=1;draw();assert.equal(drawn.length,1);
   assert.equal(drawn[0][1],159);
 });
+
+test('小地圖分散視野直接畫，接近或建築視距涵蓋中心時恢復覆蓋判定',()=>{
+  const ui=Object.create(UI.prototype);
+  const shapes=[20,10,12,6, 20,17,12,6, 33,10,12,6];
+  assert.equal(ui.minimapNeedsPruning(shapes,0,12),false);
+  shapes[7]=8;
+  assert.equal(ui.minimapNeedsPruning(shapes,0,12),true);
+  shapes[7]=6;
+  shapes[8]=32;
+  assert.equal(ui.minimapNeedsPruning(shapes,0,12),true);
+  assert.equal(ui.minimapNeedsPruning(shapes,4,12),false);
+});

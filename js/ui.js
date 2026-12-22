@@ -1195,6 +1195,17 @@ export class UI {
     ctx.fillText(text.toUpperCase(), 90, 159);
   }
 
+  minimapNeedsPruning(shapes, start, end) {
+    // 完全覆蓋必須先涵蓋中心。用投影外框排除疏散隊形，可能重疊仍交由原判定。
+    for (let j = start; j < end; j += 4) {
+      for (let k = start; k < j; k += 4) {
+        if (Math.abs(shapes[j] - shapes[k]) <= Math.max(shapes[j+2], shapes[k+2])
+          && Math.abs(shapes[j+1] - shapes[k+1]) <= Math.max(shapes[j+3], shapes[k+3])) return true;
+      }
+    }
+    return false;
+  }
+
   minimapSightLayer(game, width, height) {
     const fog = this.minimapFog ??= document.createElement('canvas');
     const size = game.world.size;
@@ -1231,11 +1242,18 @@ export class UI {
       const axis = width / height;
       const batchSize = 160 * 4;
       for (let start = 0; start < i; start += batchSize) {
-        const batch = [];
-        for (let j = start; j < Math.min(i, start + batchSize); j += 4) {
-          batch.push({ x: shapes[j], y: shapes[j+1] * axis, radius: shapes[j+2], index: j });
+        const end = Math.min(i, start + batchSize);
+        let visible = null;
+        if (this.minimapNeedsPruning(shapes, start, end)) {
+          const batch = [];
+          for (let j = start; j < end; j += 4) {
+            batch.push({ x: shapes[j], y: shapes[j+1] * axis, radius: shapes[j+2], index: j });
+          }
+          visible = pruneVisionCircles(batch, 2 * Math.max(1, axis));
         }
-        for (const { index: j } of pruneVisionCircles(batch, 2 * Math.max(1, axis))) {
+        const count = visible ? visible.length : (end - start) / 4;
+        for (let k = 0; k < count; k++) {
+          const j = visible ? visible[k].index : start + k * 4;
           ctx.beginPath();
           ctx.ellipse(shapes[j], shapes[j+1], shapes[j+2], shapes[j+3], 0, 0, Math.PI * 2);
           ctx.fill();
