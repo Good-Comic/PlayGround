@@ -1194,6 +1194,47 @@ export class UI {
     ctx.fillText(text.toUpperCase(), 90, 159);
   }
 
+  minimapSightLayer(game, width, height) {
+    const fog = this.minimapFog ??= document.createElement('canvas');
+    const size = game.world.size;
+    const shapes = this.minimapSightShapes ??= [];
+    let same = this.minimapSightSource === fog && fog.width === width && fog.height === height;
+    // 僅快取視野遮罩。完整比對每個橢圓的投影與順序，不量化位置或視距。
+    this.minimapSightSource = null;
+    let i = 0;
+    for (const group of [game.units, game.buildings]) {
+      for (const e of group) {
+        if (!e.alive || e.team !== 'player') continue;
+        const x = (e.x + (e.w || 0) / 2) / size * width;
+        const y = (e.y + (e.h || 0) / 2) / size * height;
+        const radius = game.sightRadius(e) / size;
+        const rx = radius * width, ry = radius * height;
+        if (shapes[i] !== x || shapes[i+1] !== y || shapes[i+2] !== rx || shapes[i+3] !== ry) {
+          same = false;
+          shapes[i] = x; shapes[i+1] = y; shapes[i+2] = rx; shapes[i+3] = ry;
+        }
+        i += 4;
+      }
+    }
+    if (!same || shapes.length !== i) {
+      shapes.length = i;
+      if (fog.width !== width) fog.width = width;
+      if (fog.height !== height) fog.height = height;
+      const ctx = fog.getContext('2d');
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = '#10150e';
+      ctx.fillRect(0, 0, width, height);
+      ctx.globalCompositeOperation = 'destination-out';
+      for (let j = 0; j < i; j += 4) {
+        ctx.beginPath();
+        ctx.ellipse(shapes[j], shapes[j+1], shapes[j+2], shapes[j+3], 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    this.minimapSightSource = fog;
+    return fog;
+  }
+
   drawMinimap(game) {
     const ctx = this.miniCtx;
     const W = this.el.minimap.width, H = this.el.minimap.height;
@@ -1256,10 +1297,7 @@ export class UI {
       ctx.fillStyle = '#c14d3e';
       ctx.beginPath(); ctx.moveTo(p.x, p.y - 4); ctx.lineTo(p.x + 4, p.y + 3); ctx.lineTo(p.x - 4, p.y + 3); ctx.closePath(); ctx.fill();
     }
-    const fog=this.minimapFog||(this.minimapFog=document.createElement('canvas'));
-    fog.width=W;fog.height=H;const fc=fog.getContext('2d');fc.fillStyle='#10150e';fc.fillRect(0,0,W,H);fc.globalCompositeOperation='destination-out';
-    for(const e of [...game.units,...game.buildings])if(e.alive&&e.team==='player'){const p=toMap(e.x+(e.w||0)/2,e.y+(e.h||0)/2),r=game.sightRadius(e);fc.beginPath();fc.ellipse(p.x,p.y,r/game.world.size*W,r/game.world.size*H,0,0,Math.PI*2);fc.fill();}
-    ctx.drawImage(fog,0,0);
+    ctx.drawImage(this.minimapSightLayer(game, W, H), 0, 0);
     const alert = game.workerAttackAlert;
     if (alert?.until > game.time && ['prep', 'wave'].includes(game.phase)) {
       const point = toMap(alert.x, alert.y);
