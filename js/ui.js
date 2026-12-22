@@ -1,3 +1,4 @@
+import { pruneVisionCircles } from './vision-mask.js';
 import { trainingHelp, manualTrainingState, trainingQueueText } from './training-feedback.js';
 import { BUILDING_TYPES, UNIT_TYPES, BUILD_OPTIONS, BOONS, MAX_BOONS, WAVES, CIVILIZATIONS, BIOMES, PLAYER_COLORS, ENEMY_COLORS } from './data.js';
 import { difficultyId, DIFFICULTIES } from './campaign.js';
@@ -1225,10 +1226,20 @@ export class UI {
       ctx.fillStyle = '#10150e';
       ctx.fillRect(0, 0, width, height);
       ctx.globalCompositeOperation = 'destination-out';
-      for (let j = 0; j < i; j += 4) {
-        ctx.beginPath();
-        ctx.ellipse(shapes[j], shapes[j+1], shapes[j+2], shapes[j+3], 0, 0, Math.PI * 2);
-        ctx.fill();
+      // 將橢圓轉成同軸圓做覆蓋判定，繪製仍使用原始浮點座標。
+      // 每批限制 160 個視野來源，避免大軍的兩兩比較成本無上限成長。
+      const axis = width / height;
+      const batchSize = 160 * 4;
+      for (let start = 0; start < i; start += batchSize) {
+        const batch = [];
+        for (let j = start; j < Math.min(i, start + batchSize); j += 4) {
+          batch.push({ x: shapes[j], y: shapes[j+1] * axis, radius: shapes[j+2], index: j });
+        }
+        for (const { index: j } of pruneVisionCircles(batch, 2 * Math.max(1, axis))) {
+          ctx.beginPath();
+          ctx.ellipse(shapes[j], shapes[j+1], shapes[j+2], shapes[j+3], 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
     }
     this.minimapSightSource = fog;

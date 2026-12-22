@@ -28,3 +28,22 @@ test('小地圖只重用完全相同的視野，失敗後依實際狀態重繪',
   draw();fails=true;unit.x++;assert.throws(draw,/受控失敗/);
   const n=redraws;fails=false;unit.x--;draw();assert.equal(redraws,n+1);
 });
+
+test('密集友軍省略被完全覆蓋的視野，移出、死亡和敵軍不會留下舊視野',()=>{
+  const drawn=[];
+  const ctx={fillRect(){drawn.length=0},beginPath(){},ellipse(...args){drawn.push(args)},fill(){}};
+  const ui=Object.create(UI.prototype);
+  ui.minimapFog={width:456,height:318,getContext:()=>ctx};
+  const unit=(x,y,r)=>({alive:true,team:'player',x,y,r});
+  const scout=unit(8,8,3),tower=unit(8,8,7);
+  const g={world:{size:50},units:[scout,...Array.from({length:100},()=>unit(8,8,4))],
+    buildings:[tower],sightRadius:e=>e.r};
+  const draw=()=>ui.minimapSightLayer(g,456,318);
+  draw();assert.equal(drawn.length,1);
+  scout.y=25;draw();assert.equal(drawn.length,2);
+  assert.equal(drawn[0][1],159);
+  tower.alive=false;draw();assert.equal(drawn.length,101);
+  tower.alive=true;tower.team='enemy';draw();assert.equal(drawn.length,101);
+  g.units.length=1;draw();assert.equal(drawn.length,1);
+  assert.equal(drawn[0][1],159);
+});
