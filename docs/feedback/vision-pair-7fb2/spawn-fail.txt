@@ -1,0 +1,30 @@
+輸出物件與順序、輸入不變 PASS 2029
+node:internal/child_process:1160
+    result.error = new ErrnoException(result.error, 'spawnSync ' + options.file);
+                   ^
+
+<ref *1> Error: spawnSync /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node EPERM
+    at Object.spawnSync (node:internal/child_process:1160:20)
+    at spawnSync (node:child_process:928:24)
+    at execFileSync (node:child_process:971:15)
+    at file:///workspace/riftwatch-vision-pair-7fb2/docs/feedback/vision-pair-7fb2/probe.mjs:77:45
+    at Array.flatMap (<anonymous>)
+    at file:///workspace/riftwatch-vision-pair-7fb2/docs/feedback/vision-pair-7fb2/probe.mjs:77:20 {
+  errno: -1,
+  code: 'EPERM',
+  syscall: 'spawnSync /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node',
+  path: '/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node',
+  spawnargs: [
+    '/workspace/riftwatch-vision-pair-7fb2/docs/feedback/vision-pair-7fb2/probe.mjs',
+    '0'
+  ],
+  error: [Circular *1],
+  status: 0,
+  signal: null,
+  output: [ null, Buffer(0) [Uint8Array] [], Buffer(0) [Uint8Array] [] ],
+  pid: 160898,
+  stdout: Buffer(0) [Uint8Array] [],
+  stderr: Buffer(0) [Uint8Array] []
+}
+
+Node.js v24.19.0
